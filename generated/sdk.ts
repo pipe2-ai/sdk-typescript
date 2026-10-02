@@ -975,6 +975,8 @@ export type Credit_Grants = {
   remaining_mc: Scalars['bigint']['output'];
   source: Scalars['String']['output'];
   status: Scalars['String']['output'];
+  /** An object relationship */
+  user: Users;
 };
 
 /** Boolean expression to filter rows from the table "credit_grants". All fields are combined with a logical 'AND'. */
@@ -989,6 +991,7 @@ export type Credit_Grants_Bool_Exp = {
   remaining_mc?: InputMaybe<Bigint_Comparison_Exp>;
   source?: InputMaybe<String_Comparison_Exp>;
   status?: InputMaybe<String_Comparison_Exp>;
+  user?: InputMaybe<Users_Bool_Exp>;
 };
 
 /** Ordering options when selecting data from "credit_grants". */
@@ -1000,6 +1003,7 @@ export type Credit_Grants_Order_By = {
   remaining_mc?: InputMaybe<Order_By>;
   source?: InputMaybe<Order_By>;
   status?: InputMaybe<Order_By>;
+  user?: InputMaybe<Users_Order_By>;
 };
 
 /** select columns of table "credit_grants" */
@@ -7612,7 +7616,7 @@ export type PipelineModelsQueryVariables = Exact<{
 }>;
 
 
-export type PipelineModelsQuery = { __typename?: 'query_root', pipeline_models: Array<{ __typename?: 'pipeline_models', model_slug: string, sort_order: number, input_schema: any, auto_route_order?: number | null, model: { __typename?: 'models', slug: string, label: string, public_name?: string | null, description: string, provider: string, icon_url?: string | null, provider_info: { __typename?: 'providers', label?: string | null }, translations: Array<{ __typename?: 'model_translations', locale: string, description?: string | null }> } }> };
+export type PipelineModelsQuery = { __typename?: 'query_root', pipeline_models: Array<{ __typename?: 'pipeline_models', model_slug: string, sort_order: number, input_schema: any, auto_route_order?: number | null, model: { __typename?: 'models', slug: string, label: string, public_name?: string | null, description: string, long_description?: string | null, provider: string, quality_score?: any | null, icon_url?: string | null, capabilities: Array<{ __typename?: 'model_capabilities', capability_slug: string }>, provider_info: { __typename?: 'providers', label?: string | null }, translations: Array<{ __typename?: 'model_translations', locale: string, description?: string | null }> } }> };
 
 export type PipelinePricingQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -8600,7 +8604,12 @@ export const PipelineModelsDocument = gql`
       label
       public_name
       description
+      long_description
       provider
+      quality_score
+      capabilities {
+        capability_slug
+      }
       provider_info {
         label
       }
