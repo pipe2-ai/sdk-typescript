@@ -16,6 +16,7 @@ export type Scalars = {
   Float: { input: number; output: number; }
   bigint: { input: any; output: any; }
   bpchar: { input: any; output: any; }
+  date: { input: any; output: any; }
   jsonb: { input: any; output: any; }
   numeric: { input: any; output: any; }
   smallint: { input: any; output: any; }
@@ -234,16 +235,62 @@ export type Affiliate_Codes_Updates = {
   where: Affiliate_Codes_Bool_Exp;
 };
 
+/** The terms of the affiliate program. The row standard holds the rate every affiliate earns unless an admin gives them one of their own. */
+export type Affiliate_Terms = {
+  __typename?: 'affiliate_terms';
+  /** The share of the price of every pack a referred person buys, in percent. */
+  commission_percent: Scalars['Int']['output'];
+  slug: Scalars['String']['output'];
+};
+
+/** Boolean expression to filter rows from the table "affiliate_terms". All fields are combined with a logical 'AND'. */
+export type Affiliate_Terms_Bool_Exp = {
+  _and?: InputMaybe<Array<Affiliate_Terms_Bool_Exp>>;
+  _not?: InputMaybe<Affiliate_Terms_Bool_Exp>;
+  _or?: InputMaybe<Array<Affiliate_Terms_Bool_Exp>>;
+  commission_percent?: InputMaybe<Int_Comparison_Exp>;
+  slug?: InputMaybe<String_Comparison_Exp>;
+};
+
+/** Ordering options when selecting data from "affiliate_terms". */
+export type Affiliate_Terms_Order_By = {
+  commission_percent?: InputMaybe<Order_By>;
+  slug?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "affiliate_terms" */
+export enum Affiliate_Terms_Select_Column {
+  /** column name */
+  CommissionPercent = 'commission_percent',
+  /** column name */
+  Slug = 'slug'
+}
+
+/** Streaming cursor of the table "affiliate_terms" */
+export type Affiliate_Terms_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Affiliate_Terms_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Affiliate_Terms_Stream_Cursor_Value_Input = {
+  /** The share of the price of every pack a referred person buys, in percent. */
+  commission_percent?: InputMaybe<Scalars['Int']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
+};
+
 /** columns and relationships of "affiliates" */
 export type Affiliates = {
   __typename?: 'affiliates';
   /** An array relationship */
   codes: Array<Affiliate_Codes>;
+  /** The rate the affiliate earns, in percent of the price of every pack the people they brought buy - their own, or the standard one. */
   commission_percent?: Maybe<Scalars['Int']['output']>;
   created_at?: Maybe<Scalars['timestamptz']['output']>;
   id: Scalars['uuid']['output'];
   is_active?: Maybe<Scalars['Boolean']['output']>;
-  whop_affiliate_id?: Maybe<Scalars['String']['output']>;
 };
 
 
@@ -266,7 +313,6 @@ export type Affiliates_Bool_Exp = {
   created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
   id?: InputMaybe<Uuid_Comparison_Exp>;
   is_active?: InputMaybe<Boolean_Comparison_Exp>;
-  whop_affiliate_id?: InputMaybe<String_Comparison_Exp>;
 };
 
 /** Ordering options when selecting data from "affiliates". */
@@ -276,21 +322,16 @@ export type Affiliates_Order_By = {
   created_at?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
   is_active?: InputMaybe<Order_By>;
-  whop_affiliate_id?: InputMaybe<Order_By>;
 };
 
 /** select columns of table "affiliates" */
 export enum Affiliates_Select_Column {
   /** column name */
-  CommissionPercent = 'commission_percent',
-  /** column name */
   CreatedAt = 'created_at',
   /** column name */
   Id = 'id',
   /** column name */
-  IsActive = 'is_active',
-  /** column name */
-  WhopAffiliateId = 'whop_affiliate_id'
+  IsActive = 'is_active'
 }
 
 /** Streaming cursor of the table "affiliates" */
@@ -303,11 +344,9 @@ export type Affiliates_Stream_Cursor_Input = {
 
 /** Initial value of the column from where the streaming should start */
 export type Affiliates_Stream_Cursor_Value_Input = {
-  commission_percent?: InputMaybe<Scalars['Int']['input']>;
   created_at?: InputMaybe<Scalars['timestamptz']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
-  whop_affiliate_id?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** columns and relationships of "asset_imports" */
@@ -448,18 +487,288 @@ export type Asset_Imports_Updates = {
   where: Asset_Imports_Bool_Exp;
 };
 
+/** The number of assets that carry each tag, per media type. */
+export type Asset_Tag_Counts = {
+  __typename?: 'asset_tag_counts';
+  asset_count?: Maybe<Scalars['Int']['output']>;
+  tag?: Maybe<Scalars['String']['output']>;
+  type?: Maybe<Scalars['String']['output']>;
+};
+
+/** aggregated selection of "asset_tag_counts" */
+export type Asset_Tag_Counts_Aggregate = {
+  __typename?: 'asset_tag_counts_aggregate';
+  aggregate?: Maybe<Asset_Tag_Counts_Aggregate_Fields>;
+  nodes: Array<Asset_Tag_Counts>;
+};
+
+/** aggregate fields of "asset_tag_counts" */
+export type Asset_Tag_Counts_Aggregate_Fields = {
+  __typename?: 'asset_tag_counts_aggregate_fields';
+  avg?: Maybe<Asset_Tag_Counts_Avg_Fields>;
+  count: Scalars['Int']['output'];
+  max?: Maybe<Asset_Tag_Counts_Max_Fields>;
+  min?: Maybe<Asset_Tag_Counts_Min_Fields>;
+  stddev?: Maybe<Asset_Tag_Counts_Stddev_Fields>;
+  stddev_pop?: Maybe<Asset_Tag_Counts_Stddev_Pop_Fields>;
+  stddev_samp?: Maybe<Asset_Tag_Counts_Stddev_Samp_Fields>;
+  sum?: Maybe<Asset_Tag_Counts_Sum_Fields>;
+  var_pop?: Maybe<Asset_Tag_Counts_Var_Pop_Fields>;
+  var_samp?: Maybe<Asset_Tag_Counts_Var_Samp_Fields>;
+  variance?: Maybe<Asset_Tag_Counts_Variance_Fields>;
+};
+
+
+/** aggregate fields of "asset_tag_counts" */
+export type Asset_Tag_Counts_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<Asset_Tag_Counts_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** aggregate avg on columns */
+export type Asset_Tag_Counts_Avg_Fields = {
+  __typename?: 'asset_tag_counts_avg_fields';
+  asset_count?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Boolean expression to filter rows from the table "asset_tag_counts". All fields are combined with a logical 'AND'. */
+export type Asset_Tag_Counts_Bool_Exp = {
+  _and?: InputMaybe<Array<Asset_Tag_Counts_Bool_Exp>>;
+  _not?: InputMaybe<Asset_Tag_Counts_Bool_Exp>;
+  _or?: InputMaybe<Array<Asset_Tag_Counts_Bool_Exp>>;
+  asset_count?: InputMaybe<Int_Comparison_Exp>;
+  tag?: InputMaybe<String_Comparison_Exp>;
+  type?: InputMaybe<String_Comparison_Exp>;
+};
+
+/** aggregate max on columns */
+export type Asset_Tag_Counts_Max_Fields = {
+  __typename?: 'asset_tag_counts_max_fields';
+  asset_count?: Maybe<Scalars['Int']['output']>;
+  tag?: Maybe<Scalars['String']['output']>;
+  type?: Maybe<Scalars['String']['output']>;
+};
+
+/** aggregate min on columns */
+export type Asset_Tag_Counts_Min_Fields = {
+  __typename?: 'asset_tag_counts_min_fields';
+  asset_count?: Maybe<Scalars['Int']['output']>;
+  tag?: Maybe<Scalars['String']['output']>;
+  type?: Maybe<Scalars['String']['output']>;
+};
+
+/** Ordering options when selecting data from "asset_tag_counts". */
+export type Asset_Tag_Counts_Order_By = {
+  asset_count?: InputMaybe<Order_By>;
+  tag?: InputMaybe<Order_By>;
+  type?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "asset_tag_counts" */
+export enum Asset_Tag_Counts_Select_Column {
+  /** column name */
+  AssetCount = 'asset_count',
+  /** column name */
+  Tag = 'tag',
+  /** column name */
+  Type = 'type'
+}
+
+/** aggregate stddev on columns */
+export type Asset_Tag_Counts_Stddev_Fields = {
+  __typename?: 'asset_tag_counts_stddev_fields';
+  asset_count?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_pop on columns */
+export type Asset_Tag_Counts_Stddev_Pop_Fields = {
+  __typename?: 'asset_tag_counts_stddev_pop_fields';
+  asset_count?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_samp on columns */
+export type Asset_Tag_Counts_Stddev_Samp_Fields = {
+  __typename?: 'asset_tag_counts_stddev_samp_fields';
+  asset_count?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Streaming cursor of the table "asset_tag_counts" */
+export type Asset_Tag_Counts_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Asset_Tag_Counts_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Asset_Tag_Counts_Stream_Cursor_Value_Input = {
+  asset_count?: InputMaybe<Scalars['Int']['input']>;
+  tag?: InputMaybe<Scalars['String']['input']>;
+  type?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregate sum on columns */
+export type Asset_Tag_Counts_Sum_Fields = {
+  __typename?: 'asset_tag_counts_sum_fields';
+  asset_count?: Maybe<Scalars['Int']['output']>;
+};
+
+/** aggregate var_pop on columns */
+export type Asset_Tag_Counts_Var_Pop_Fields = {
+  __typename?: 'asset_tag_counts_var_pop_fields';
+  asset_count?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate var_samp on columns */
+export type Asset_Tag_Counts_Var_Samp_Fields = {
+  __typename?: 'asset_tag_counts_var_samp_fields';
+  asset_count?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate variance on columns */
+export type Asset_Tag_Counts_Variance_Fields = {
+  __typename?: 'asset_tag_counts_variance_fields';
+  asset_count?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Tags attached to assets, searchable and filterable by media type. */
+export type Asset_Tags = {
+  __typename?: 'asset_tags';
+  asset_id?: Maybe<Scalars['uuid']['output']>;
+  tag?: Maybe<Scalars['String']['output']>;
+  type?: Maybe<Scalars['String']['output']>;
+};
+
+/** aggregated selection of "asset_tags" */
+export type Asset_Tags_Aggregate = {
+  __typename?: 'asset_tags_aggregate';
+  aggregate?: Maybe<Asset_Tags_Aggregate_Fields>;
+  nodes: Array<Asset_Tags>;
+};
+
+export type Asset_Tags_Aggregate_Bool_Exp = {
+  count?: InputMaybe<Asset_Tags_Aggregate_Bool_Exp_Count>;
+};
+
+export type Asset_Tags_Aggregate_Bool_Exp_Count = {
+  arguments?: InputMaybe<Array<Asset_Tags_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+  filter?: InputMaybe<Asset_Tags_Bool_Exp>;
+  predicate: Int_Comparison_Exp;
+};
+
+/** aggregate fields of "asset_tags" */
+export type Asset_Tags_Aggregate_Fields = {
+  __typename?: 'asset_tags_aggregate_fields';
+  count: Scalars['Int']['output'];
+  max?: Maybe<Asset_Tags_Max_Fields>;
+  min?: Maybe<Asset_Tags_Min_Fields>;
+};
+
+
+/** aggregate fields of "asset_tags" */
+export type Asset_Tags_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<Asset_Tags_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** order by aggregate values of table "asset_tags" */
+export type Asset_Tags_Aggregate_Order_By = {
+  count?: InputMaybe<Order_By>;
+  max?: InputMaybe<Asset_Tags_Max_Order_By>;
+  min?: InputMaybe<Asset_Tags_Min_Order_By>;
+};
+
+/** Boolean expression to filter rows from the table "asset_tags". All fields are combined with a logical 'AND'. */
+export type Asset_Tags_Bool_Exp = {
+  _and?: InputMaybe<Array<Asset_Tags_Bool_Exp>>;
+  _not?: InputMaybe<Asset_Tags_Bool_Exp>;
+  _or?: InputMaybe<Array<Asset_Tags_Bool_Exp>>;
+  asset_id?: InputMaybe<Uuid_Comparison_Exp>;
+  tag?: InputMaybe<String_Comparison_Exp>;
+  type?: InputMaybe<String_Comparison_Exp>;
+};
+
+/** aggregate max on columns */
+export type Asset_Tags_Max_Fields = {
+  __typename?: 'asset_tags_max_fields';
+  asset_id?: Maybe<Scalars['uuid']['output']>;
+  tag?: Maybe<Scalars['String']['output']>;
+  type?: Maybe<Scalars['String']['output']>;
+};
+
+/** order by max() on columns of table "asset_tags" */
+export type Asset_Tags_Max_Order_By = {
+  asset_id?: InputMaybe<Order_By>;
+  tag?: InputMaybe<Order_By>;
+  type?: InputMaybe<Order_By>;
+};
+
+/** aggregate min on columns */
+export type Asset_Tags_Min_Fields = {
+  __typename?: 'asset_tags_min_fields';
+  asset_id?: Maybe<Scalars['uuid']['output']>;
+  tag?: Maybe<Scalars['String']['output']>;
+  type?: Maybe<Scalars['String']['output']>;
+};
+
+/** order by min() on columns of table "asset_tags" */
+export type Asset_Tags_Min_Order_By = {
+  asset_id?: InputMaybe<Order_By>;
+  tag?: InputMaybe<Order_By>;
+  type?: InputMaybe<Order_By>;
+};
+
+/** Ordering options when selecting data from "asset_tags". */
+export type Asset_Tags_Order_By = {
+  asset_id?: InputMaybe<Order_By>;
+  tag?: InputMaybe<Order_By>;
+  type?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "asset_tags" */
+export enum Asset_Tags_Select_Column {
+  /** column name */
+  AssetId = 'asset_id',
+  /** column name */
+  Tag = 'tag',
+  /** column name */
+  Type = 'type'
+}
+
+/** Streaming cursor of the table "asset_tags" */
+export type Asset_Tags_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Asset_Tags_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Asset_Tags_Stream_Cursor_Value_Input = {
+  asset_id?: InputMaybe<Scalars['uuid']['input']>;
+  tag?: InputMaybe<Scalars['String']['input']>;
+  type?: InputMaybe<Scalars['String']['input']>;
+};
+
 /** columns and relationships of "assets" */
 export type Assets = {
   __typename?: 'assets';
   created_at: Scalars['timestamptz']['output'];
   duration_sec?: Maybe<Scalars['numeric']['output']>;
+  hidden_in_library: Scalars['Boolean']['output'];
   id: Scalars['uuid']['output'];
+  last_used_at: Scalars['timestamptz']['output'];
   metadata?: Maybe<Scalars['jsonb']['output']>;
   /** An object relationship */
   pipeline_run?: Maybe<Pipeline_Runs>;
   pipeline_run_id?: Maybe<Scalars['uuid']['output']>;
   preview_frames?: Maybe<Array<Scalars['String']['output']>>;
   size_bytes: Scalars['bigint']['output'];
+  /** An array relationship */
+  tag_rows: Array<Asset_Tags>;
+  /** An aggregate relationship */
+  tag_rows_aggregate: Asset_Tags_Aggregate;
   tags: Array<Scalars['String']['output']>;
   thumbnail_url?: Maybe<Scalars['String']['output']>;
   type: Scalars['String']['output'];
@@ -474,22 +783,31 @@ export type AssetsMetadataArgs = {
   path?: InputMaybe<Scalars['String']['input']>;
 };
 
+
+/** columns and relationships of "assets" */
+export type AssetsTag_RowsArgs = {
+  distinct_on?: InputMaybe<Array<Asset_Tags_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Asset_Tags_Order_By>>;
+  where?: InputMaybe<Asset_Tags_Bool_Exp>;
+};
+
+
+/** columns and relationships of "assets" */
+export type AssetsTag_Rows_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Asset_Tags_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Asset_Tags_Order_By>>;
+  where?: InputMaybe<Asset_Tags_Bool_Exp>;
+};
+
 /** aggregated selection of "assets" */
 export type Assets_Aggregate = {
   __typename?: 'assets_aggregate';
   aggregate?: Maybe<Assets_Aggregate_Fields>;
   nodes: Array<Assets>;
-};
-
-export type Assets_Aggregate_Bool_Exp = {
-  count?: InputMaybe<Assets_Aggregate_Bool_Exp_Count>;
-};
-
-export type Assets_Aggregate_Bool_Exp_Count = {
-  arguments?: InputMaybe<Array<Assets_Select_Column>>;
-  distinct?: InputMaybe<Scalars['Boolean']['input']>;
-  filter?: InputMaybe<Assets_Bool_Exp>;
-  predicate: Int_Comparison_Exp;
 };
 
 /** aggregate fields of "assets" */
@@ -550,12 +868,16 @@ export type Assets_Bool_Exp = {
   _or?: InputMaybe<Array<Assets_Bool_Exp>>;
   created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
   duration_sec?: InputMaybe<Numeric_Comparison_Exp>;
+  hidden_in_library?: InputMaybe<Boolean_Comparison_Exp>;
   id?: InputMaybe<Uuid_Comparison_Exp>;
+  last_used_at?: InputMaybe<Timestamptz_Comparison_Exp>;
   metadata?: InputMaybe<Jsonb_Comparison_Exp>;
   pipeline_run?: InputMaybe<Pipeline_Runs_Bool_Exp>;
   pipeline_run_id?: InputMaybe<Uuid_Comparison_Exp>;
   preview_frames?: InputMaybe<String_Array_Comparison_Exp>;
   size_bytes?: InputMaybe<Bigint_Comparison_Exp>;
+  tag_rows?: InputMaybe<Asset_Tags_Bool_Exp>;
+  tag_rows_aggregate?: InputMaybe<Asset_Tags_Aggregate_Bool_Exp>;
   tags?: InputMaybe<String_Array_Comparison_Exp>;
   thumbnail_url?: InputMaybe<String_Comparison_Exp>;
   type?: InputMaybe<String_Comparison_Exp>;
@@ -569,6 +891,7 @@ export type Assets_Max_Fields = {
   created_at?: Maybe<Scalars['timestamptz']['output']>;
   duration_sec?: Maybe<Scalars['numeric']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
+  last_used_at?: Maybe<Scalars['timestamptz']['output']>;
   pipeline_run_id?: Maybe<Scalars['uuid']['output']>;
   preview_frames?: Maybe<Array<Scalars['String']['output']>>;
   size_bytes?: Maybe<Scalars['bigint']['output']>;
@@ -583,6 +906,7 @@ export type Assets_Max_Order_By = {
   created_at?: InputMaybe<Order_By>;
   duration_sec?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
+  last_used_at?: InputMaybe<Order_By>;
   pipeline_run_id?: InputMaybe<Order_By>;
   preview_frames?: InputMaybe<Order_By>;
   size_bytes?: InputMaybe<Order_By>;
@@ -598,6 +922,7 @@ export type Assets_Min_Fields = {
   created_at?: Maybe<Scalars['timestamptz']['output']>;
   duration_sec?: Maybe<Scalars['numeric']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
+  last_used_at?: Maybe<Scalars['timestamptz']['output']>;
   pipeline_run_id?: Maybe<Scalars['uuid']['output']>;
   preview_frames?: Maybe<Array<Scalars['String']['output']>>;
   size_bytes?: Maybe<Scalars['bigint']['output']>;
@@ -612,6 +937,7 @@ export type Assets_Min_Order_By = {
   created_at?: InputMaybe<Order_By>;
   duration_sec?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
+  last_used_at?: InputMaybe<Order_By>;
   pipeline_run_id?: InputMaybe<Order_By>;
   preview_frames?: InputMaybe<Order_By>;
   size_bytes?: InputMaybe<Order_By>;
@@ -634,12 +960,15 @@ export type Assets_Mutation_Response = {
 export type Assets_Order_By = {
   created_at?: InputMaybe<Order_By>;
   duration_sec?: InputMaybe<Order_By>;
+  hidden_in_library?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
+  last_used_at?: InputMaybe<Order_By>;
   metadata?: InputMaybe<Order_By>;
   pipeline_run?: InputMaybe<Pipeline_Runs_Order_By>;
   pipeline_run_id?: InputMaybe<Order_By>;
   preview_frames?: InputMaybe<Order_By>;
   size_bytes?: InputMaybe<Order_By>;
+  tag_rows_aggregate?: InputMaybe<Asset_Tags_Aggregate_Order_By>;
   tags?: InputMaybe<Order_By>;
   thumbnail_url?: InputMaybe<Order_By>;
   type?: InputMaybe<Order_By>;
@@ -659,7 +988,11 @@ export enum Assets_Select_Column {
   /** column name */
   DurationSec = 'duration_sec',
   /** column name */
+  HiddenInLibrary = 'hidden_in_library',
+  /** column name */
   Id = 'id',
+  /** column name */
+  LastUsedAt = 'last_used_at',
   /** column name */
   Metadata = 'metadata',
   /** column name */
@@ -734,7 +1067,9 @@ export type Assets_Stream_Cursor_Input = {
 export type Assets_Stream_Cursor_Value_Input = {
   created_at?: InputMaybe<Scalars['timestamptz']['input']>;
   duration_sec?: InputMaybe<Scalars['numeric']['input']>;
+  hidden_in_library?: InputMaybe<Scalars['Boolean']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
+  last_used_at?: InputMaybe<Scalars['timestamptz']['input']>;
   metadata?: InputMaybe<Scalars['jsonb']['input']>;
   pipeline_run_id?: InputMaybe<Scalars['uuid']['input']>;
   preview_frames?: InputMaybe<Array<Scalars['String']['input']>>;
@@ -804,6 +1139,732 @@ export type Assets_Variance_Order_By = {
   size_bytes?: InputMaybe<Order_By>;
 };
 
+export type Assistant_Answer_Plan_Output = {
+  __typename?: 'assistant_answer_plan_output';
+  plan_message_id: Scalars['uuid']['output'];
+  /** True when the host asked for the price again and it had gone up: nothing was started, and the plan holds the new figures for the next answer. */
+  price_changed: Scalars['Boolean']['output'];
+  /** The plan after the answer: declined, running, or pending when the price had gone up and nothing ran. */
+  status: Scalars['String']['output'];
+};
+
+export type Assistant_Answer_Schedule_Output = {
+  __typename?: 'assistant_answer_schedule_output';
+  message_id: Scalars['uuid']['output'];
+  schedule_id: Scalars['uuid']['output'];
+  /** saved, declined, or stale (the task changed after this review was prepared). */
+  status: Scalars['String']['output'];
+};
+
+export type Assistant_Cancel_Turn_Output = {
+  __typename?: 'assistant_cancel_turn_output';
+  success: Scalars['Boolean']['output'];
+};
+
+export type Assistant_Change_Step_Files_Output = {
+  __typename?: 'assistant_change_step_files_output';
+  plan_message_id: Scalars['uuid']['output'];
+  /** The plan after the change: pending, still waiting for a yes. */
+  status: Scalars['String']['output'];
+};
+
+export type Assistant_Change_Step_Model_Output = {
+  __typename?: 'assistant_change_step_model_output';
+  plan_message_id: Scalars['uuid']['output'];
+  /** The plan after the model change: pending, still waiting for a yes. */
+  status: Scalars['String']['output'];
+};
+
+export type Assistant_Edit_Checkpoint_Output = {
+  __typename?: 'assistant_edit_checkpoint_output';
+  plan_message_id: Scalars['uuid']['output'];
+  status: Scalars['String']['output'];
+};
+
+export type Assistant_Edit_Overage_Output = {
+  __typename?: 'assistant_edit_overage_output';
+  plan_message_id: Scalars['uuid']['output'];
+  status: Scalars['String']['output'];
+};
+
+/** columns and relationships of "assistant_memory" */
+export type Assistant_Memory = {
+  __typename?: 'assistant_memory';
+  created_at: Scalars['timestamptz']['output'];
+  id: Scalars['uuid']['output'];
+  source_message_id?: Maybe<Scalars['uuid']['output']>;
+  text: Scalars['String']['output'];
+};
+
+/** aggregated selection of "assistant_memory" */
+export type Assistant_Memory_Aggregate = {
+  __typename?: 'assistant_memory_aggregate';
+  aggregate?: Maybe<Assistant_Memory_Aggregate_Fields>;
+  nodes: Array<Assistant_Memory>;
+};
+
+/** aggregate fields of "assistant_memory" */
+export type Assistant_Memory_Aggregate_Fields = {
+  __typename?: 'assistant_memory_aggregate_fields';
+  count: Scalars['Int']['output'];
+  max?: Maybe<Assistant_Memory_Max_Fields>;
+  min?: Maybe<Assistant_Memory_Min_Fields>;
+};
+
+
+/** aggregate fields of "assistant_memory" */
+export type Assistant_Memory_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<Assistant_Memory_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** Boolean expression to filter rows from the table "assistant_memory". All fields are combined with a logical 'AND'. */
+export type Assistant_Memory_Bool_Exp = {
+  _and?: InputMaybe<Array<Assistant_Memory_Bool_Exp>>;
+  _not?: InputMaybe<Assistant_Memory_Bool_Exp>;
+  _or?: InputMaybe<Array<Assistant_Memory_Bool_Exp>>;
+  created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  id?: InputMaybe<Uuid_Comparison_Exp>;
+  source_message_id?: InputMaybe<Uuid_Comparison_Exp>;
+  text?: InputMaybe<String_Comparison_Exp>;
+};
+
+/** aggregate max on columns */
+export type Assistant_Memory_Max_Fields = {
+  __typename?: 'assistant_memory_max_fields';
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  source_message_id?: Maybe<Scalars['uuid']['output']>;
+  text?: Maybe<Scalars['String']['output']>;
+};
+
+/** aggregate min on columns */
+export type Assistant_Memory_Min_Fields = {
+  __typename?: 'assistant_memory_min_fields';
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  source_message_id?: Maybe<Scalars['uuid']['output']>;
+  text?: Maybe<Scalars['String']['output']>;
+};
+
+/** response of any mutation on the table "assistant_memory" */
+export type Assistant_Memory_Mutation_Response = {
+  __typename?: 'assistant_memory_mutation_response';
+  /** number of rows affected by the mutation */
+  affected_rows: Scalars['Int']['output'];
+  /** data from the rows affected by the mutation */
+  returning: Array<Assistant_Memory>;
+};
+
+/** Ordering options when selecting data from "assistant_memory". */
+export type Assistant_Memory_Order_By = {
+  created_at?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  source_message_id?: InputMaybe<Order_By>;
+  text?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "assistant_memory" */
+export enum Assistant_Memory_Select_Column {
+  /** column name */
+  CreatedAt = 'created_at',
+  /** column name */
+  Id = 'id',
+  /** column name */
+  SourceMessageId = 'source_message_id',
+  /** column name */
+  Text = 'text'
+}
+
+/** Streaming cursor of the table "assistant_memory" */
+export type Assistant_Memory_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Assistant_Memory_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Assistant_Memory_Stream_Cursor_Value_Input = {
+  created_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  source_message_id?: InputMaybe<Scalars['uuid']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Assistant_Patch_Project_Output = {
+  __typename?: 'assistant_patch_project_output';
+  audio_only: Scalars['Boolean']['output'];
+  project_id: Scalars['uuid']['output'];
+  run_id: Scalars['uuid']['output'];
+  status: Scalars['String']['output'];
+};
+
+export type Assistant_Rollback_Project_Output = {
+  __typename?: 'assistant_rollback_project_output';
+  project_id: Scalars['uuid']['output'];
+  run_id: Scalars['uuid']['output'];
+  status: Scalars['String']['output'];
+  version: Scalars['Int']['output'];
+};
+
+export type Assistant_Save_Schedule_Output = {
+  __typename?: 'assistant_save_schedule_output';
+  id: Scalars['uuid']['output'];
+  /** When the task is due next, in UTC; null while it is paused. */
+  next_run_at?: Maybe<Scalars['String']['output']>;
+  /** active, or paused (a task that was paused stays paused when it is changed). */
+  status: Scalars['String']['output'];
+};
+
+/** columns and relationships of "assistant_schedules" */
+export type Assistant_Schedules = {
+  __typename?: 'assistant_schedules';
+  asset_ids: Array<Scalars['uuid']['output']>;
+  at_time: Scalars['String']['output'];
+  cadence: Scalars['String']['output'];
+  /** An object relationship */
+  conversation?: Maybe<Conversations>;
+  conversation_id?: Maybe<Scalars['uuid']['output']>;
+  created_at: Scalars['timestamptz']['output'];
+  id: Scalars['uuid']['output'];
+  last_run_at?: Maybe<Scalars['timestamptz']['output']>;
+  /** A computed field, executes function "assistant_schedule_last_status" */
+  last_status?: Maybe<Scalars['String']['output']>;
+  max_month_mc: Scalars['bigint']['output'];
+  max_run_mc: Scalars['bigint']['output'];
+  month_day?: Maybe<Scalars['smallint']['output']>;
+  /** A computed field, executes function "assistant_schedule_month_spent_mc" */
+  month_spent_mc?: Maybe<Scalars['bigint']['output']>;
+  next_run_at?: Maybe<Scalars['timestamptz']['output']>;
+  paused_reason?: Maybe<Scalars['String']['output']>;
+  status: Scalars['String']['output'];
+  task: Scalars['String']['output'];
+  timezone: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  /** An array relationship */
+  turns: Array<Turns>;
+  /** An aggregate relationship */
+  turns_aggregate: Turns_Aggregate;
+  updated_at: Scalars['timestamptz']['output'];
+  /** An object relationship */
+  user: Users;
+  weekday?: Maybe<Scalars['smallint']['output']>;
+};
+
+
+/** columns and relationships of "assistant_schedules" */
+export type Assistant_SchedulesTurnsArgs = {
+  distinct_on?: InputMaybe<Array<Turns_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Turns_Order_By>>;
+  where?: InputMaybe<Turns_Bool_Exp>;
+};
+
+
+/** columns and relationships of "assistant_schedules" */
+export type Assistant_SchedulesTurns_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Turns_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Turns_Order_By>>;
+  where?: InputMaybe<Turns_Bool_Exp>;
+};
+
+/** aggregated selection of "assistant_schedules" */
+export type Assistant_Schedules_Aggregate = {
+  __typename?: 'assistant_schedules_aggregate';
+  aggregate?: Maybe<Assistant_Schedules_Aggregate_Fields>;
+  nodes: Array<Assistant_Schedules>;
+};
+
+/** aggregate fields of "assistant_schedules" */
+export type Assistant_Schedules_Aggregate_Fields = {
+  __typename?: 'assistant_schedules_aggregate_fields';
+  avg?: Maybe<Assistant_Schedules_Avg_Fields>;
+  count: Scalars['Int']['output'];
+  max?: Maybe<Assistant_Schedules_Max_Fields>;
+  min?: Maybe<Assistant_Schedules_Min_Fields>;
+  stddev?: Maybe<Assistant_Schedules_Stddev_Fields>;
+  stddev_pop?: Maybe<Assistant_Schedules_Stddev_Pop_Fields>;
+  stddev_samp?: Maybe<Assistant_Schedules_Stddev_Samp_Fields>;
+  sum?: Maybe<Assistant_Schedules_Sum_Fields>;
+  var_pop?: Maybe<Assistant_Schedules_Var_Pop_Fields>;
+  var_samp?: Maybe<Assistant_Schedules_Var_Samp_Fields>;
+  variance?: Maybe<Assistant_Schedules_Variance_Fields>;
+};
+
+
+/** aggregate fields of "assistant_schedules" */
+export type Assistant_Schedules_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<Assistant_Schedules_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** aggregate avg on columns */
+export type Assistant_Schedules_Avg_Fields = {
+  __typename?: 'assistant_schedules_avg_fields';
+  max_month_mc?: Maybe<Scalars['Float']['output']>;
+  max_run_mc?: Maybe<Scalars['Float']['output']>;
+  month_day?: Maybe<Scalars['Float']['output']>;
+  /** A computed field, executes function "assistant_schedule_month_spent_mc" */
+  month_spent_mc?: Maybe<Scalars['bigint']['output']>;
+  weekday?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Boolean expression to filter rows from the table "assistant_schedules". All fields are combined with a logical 'AND'. */
+export type Assistant_Schedules_Bool_Exp = {
+  _and?: InputMaybe<Array<Assistant_Schedules_Bool_Exp>>;
+  _not?: InputMaybe<Assistant_Schedules_Bool_Exp>;
+  _or?: InputMaybe<Array<Assistant_Schedules_Bool_Exp>>;
+  asset_ids?: InputMaybe<Uuid_Array_Comparison_Exp>;
+  at_time?: InputMaybe<String_Comparison_Exp>;
+  cadence?: InputMaybe<String_Comparison_Exp>;
+  conversation?: InputMaybe<Conversations_Bool_Exp>;
+  conversation_id?: InputMaybe<Uuid_Comparison_Exp>;
+  created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  id?: InputMaybe<Uuid_Comparison_Exp>;
+  last_run_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  last_status?: InputMaybe<String_Comparison_Exp>;
+  max_month_mc?: InputMaybe<Bigint_Comparison_Exp>;
+  max_run_mc?: InputMaybe<Bigint_Comparison_Exp>;
+  month_day?: InputMaybe<Smallint_Comparison_Exp>;
+  month_spent_mc?: InputMaybe<Bigint_Comparison_Exp>;
+  next_run_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  paused_reason?: InputMaybe<String_Comparison_Exp>;
+  status?: InputMaybe<String_Comparison_Exp>;
+  task?: InputMaybe<String_Comparison_Exp>;
+  timezone?: InputMaybe<String_Comparison_Exp>;
+  title?: InputMaybe<String_Comparison_Exp>;
+  turns?: InputMaybe<Turns_Bool_Exp>;
+  turns_aggregate?: InputMaybe<Turns_Aggregate_Bool_Exp>;
+  updated_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  user?: InputMaybe<Users_Bool_Exp>;
+  weekday?: InputMaybe<Smallint_Comparison_Exp>;
+};
+
+/** aggregate max on columns */
+export type Assistant_Schedules_Max_Fields = {
+  __typename?: 'assistant_schedules_max_fields';
+  asset_ids?: Maybe<Array<Scalars['uuid']['output']>>;
+  at_time?: Maybe<Scalars['String']['output']>;
+  cadence?: Maybe<Scalars['String']['output']>;
+  conversation_id?: Maybe<Scalars['uuid']['output']>;
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  last_run_at?: Maybe<Scalars['timestamptz']['output']>;
+  /** A computed field, executes function "assistant_schedule_last_status" */
+  last_status?: Maybe<Scalars['String']['output']>;
+  max_month_mc?: Maybe<Scalars['bigint']['output']>;
+  max_run_mc?: Maybe<Scalars['bigint']['output']>;
+  month_day?: Maybe<Scalars['smallint']['output']>;
+  /** A computed field, executes function "assistant_schedule_month_spent_mc" */
+  month_spent_mc?: Maybe<Scalars['bigint']['output']>;
+  next_run_at?: Maybe<Scalars['timestamptz']['output']>;
+  paused_reason?: Maybe<Scalars['String']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  task?: Maybe<Scalars['String']['output']>;
+  timezone?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+  updated_at?: Maybe<Scalars['timestamptz']['output']>;
+  weekday?: Maybe<Scalars['smallint']['output']>;
+};
+
+/** aggregate min on columns */
+export type Assistant_Schedules_Min_Fields = {
+  __typename?: 'assistant_schedules_min_fields';
+  asset_ids?: Maybe<Array<Scalars['uuid']['output']>>;
+  at_time?: Maybe<Scalars['String']['output']>;
+  cadence?: Maybe<Scalars['String']['output']>;
+  conversation_id?: Maybe<Scalars['uuid']['output']>;
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  last_run_at?: Maybe<Scalars['timestamptz']['output']>;
+  /** A computed field, executes function "assistant_schedule_last_status" */
+  last_status?: Maybe<Scalars['String']['output']>;
+  max_month_mc?: Maybe<Scalars['bigint']['output']>;
+  max_run_mc?: Maybe<Scalars['bigint']['output']>;
+  month_day?: Maybe<Scalars['smallint']['output']>;
+  /** A computed field, executes function "assistant_schedule_month_spent_mc" */
+  month_spent_mc?: Maybe<Scalars['bigint']['output']>;
+  next_run_at?: Maybe<Scalars['timestamptz']['output']>;
+  paused_reason?: Maybe<Scalars['String']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  task?: Maybe<Scalars['String']['output']>;
+  timezone?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+  updated_at?: Maybe<Scalars['timestamptz']['output']>;
+  weekday?: Maybe<Scalars['smallint']['output']>;
+};
+
+/** response of any mutation on the table "assistant_schedules" */
+export type Assistant_Schedules_Mutation_Response = {
+  __typename?: 'assistant_schedules_mutation_response';
+  /** number of rows affected by the mutation */
+  affected_rows: Scalars['Int']['output'];
+  /** data from the rows affected by the mutation */
+  returning: Array<Assistant_Schedules>;
+};
+
+/** Ordering options when selecting data from "assistant_schedules". */
+export type Assistant_Schedules_Order_By = {
+  asset_ids?: InputMaybe<Order_By>;
+  at_time?: InputMaybe<Order_By>;
+  cadence?: InputMaybe<Order_By>;
+  conversation?: InputMaybe<Conversations_Order_By>;
+  conversation_id?: InputMaybe<Order_By>;
+  created_at?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  last_run_at?: InputMaybe<Order_By>;
+  last_status?: InputMaybe<Order_By>;
+  max_month_mc?: InputMaybe<Order_By>;
+  max_run_mc?: InputMaybe<Order_By>;
+  month_day?: InputMaybe<Order_By>;
+  month_spent_mc?: InputMaybe<Order_By>;
+  next_run_at?: InputMaybe<Order_By>;
+  paused_reason?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  task?: InputMaybe<Order_By>;
+  timezone?: InputMaybe<Order_By>;
+  title?: InputMaybe<Order_By>;
+  turns_aggregate?: InputMaybe<Turns_Aggregate_Order_By>;
+  updated_at?: InputMaybe<Order_By>;
+  user?: InputMaybe<Users_Order_By>;
+  weekday?: InputMaybe<Order_By>;
+};
+
+/** primary key columns input for table: assistant_schedules */
+export type Assistant_Schedules_Pk_Columns_Input = {
+  id: Scalars['uuid']['input'];
+};
+
+/** select columns of table "assistant_schedules" */
+export enum Assistant_Schedules_Select_Column {
+  /** column name */
+  AssetIds = 'asset_ids',
+  /** column name */
+  AtTime = 'at_time',
+  /** column name */
+  Cadence = 'cadence',
+  /** column name */
+  ConversationId = 'conversation_id',
+  /** column name */
+  CreatedAt = 'created_at',
+  /** column name */
+  Id = 'id',
+  /** column name */
+  LastRunAt = 'last_run_at',
+  /** column name */
+  MaxMonthMc = 'max_month_mc',
+  /** column name */
+  MaxRunMc = 'max_run_mc',
+  /** column name */
+  MonthDay = 'month_day',
+  /** column name */
+  NextRunAt = 'next_run_at',
+  /** column name */
+  PausedReason = 'paused_reason',
+  /** column name */
+  Status = 'status',
+  /** column name */
+  Task = 'task',
+  /** column name */
+  Timezone = 'timezone',
+  /** column name */
+  Title = 'title',
+  /** column name */
+  UpdatedAt = 'updated_at',
+  /** column name */
+  Weekday = 'weekday'
+}
+
+/** input type for updating data in table "assistant_schedules" */
+export type Assistant_Schedules_Set_Input = {
+  next_run_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  paused_reason?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregate stddev on columns */
+export type Assistant_Schedules_Stddev_Fields = {
+  __typename?: 'assistant_schedules_stddev_fields';
+  max_month_mc?: Maybe<Scalars['Float']['output']>;
+  max_run_mc?: Maybe<Scalars['Float']['output']>;
+  month_day?: Maybe<Scalars['Float']['output']>;
+  /** A computed field, executes function "assistant_schedule_month_spent_mc" */
+  month_spent_mc?: Maybe<Scalars['bigint']['output']>;
+  weekday?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_pop on columns */
+export type Assistant_Schedules_Stddev_Pop_Fields = {
+  __typename?: 'assistant_schedules_stddev_pop_fields';
+  max_month_mc?: Maybe<Scalars['Float']['output']>;
+  max_run_mc?: Maybe<Scalars['Float']['output']>;
+  month_day?: Maybe<Scalars['Float']['output']>;
+  /** A computed field, executes function "assistant_schedule_month_spent_mc" */
+  month_spent_mc?: Maybe<Scalars['bigint']['output']>;
+  weekday?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_samp on columns */
+export type Assistant_Schedules_Stddev_Samp_Fields = {
+  __typename?: 'assistant_schedules_stddev_samp_fields';
+  max_month_mc?: Maybe<Scalars['Float']['output']>;
+  max_run_mc?: Maybe<Scalars['Float']['output']>;
+  month_day?: Maybe<Scalars['Float']['output']>;
+  /** A computed field, executes function "assistant_schedule_month_spent_mc" */
+  month_spent_mc?: Maybe<Scalars['bigint']['output']>;
+  weekday?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Streaming cursor of the table "assistant_schedules" */
+export type Assistant_Schedules_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Assistant_Schedules_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Assistant_Schedules_Stream_Cursor_Value_Input = {
+  asset_ids?: InputMaybe<Array<Scalars['uuid']['input']>>;
+  at_time?: InputMaybe<Scalars['String']['input']>;
+  cadence?: InputMaybe<Scalars['String']['input']>;
+  conversation_id?: InputMaybe<Scalars['uuid']['input']>;
+  created_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  last_run_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  max_month_mc?: InputMaybe<Scalars['bigint']['input']>;
+  max_run_mc?: InputMaybe<Scalars['bigint']['input']>;
+  month_day?: InputMaybe<Scalars['smallint']['input']>;
+  next_run_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  paused_reason?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  task?: InputMaybe<Scalars['String']['input']>;
+  timezone?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  weekday?: InputMaybe<Scalars['smallint']['input']>;
+};
+
+/** aggregate sum on columns */
+export type Assistant_Schedules_Sum_Fields = {
+  __typename?: 'assistant_schedules_sum_fields';
+  max_month_mc?: Maybe<Scalars['bigint']['output']>;
+  max_run_mc?: Maybe<Scalars['bigint']['output']>;
+  month_day?: Maybe<Scalars['smallint']['output']>;
+  /** A computed field, executes function "assistant_schedule_month_spent_mc" */
+  month_spent_mc?: Maybe<Scalars['bigint']['output']>;
+  weekday?: Maybe<Scalars['smallint']['output']>;
+};
+
+export type Assistant_Schedules_Updates = {
+  /** sets the columns of the filtered rows to the given values */
+  _set?: InputMaybe<Assistant_Schedules_Set_Input>;
+  /** filter the rows which have to be updated */
+  where: Assistant_Schedules_Bool_Exp;
+};
+
+/** aggregate var_pop on columns */
+export type Assistant_Schedules_Var_Pop_Fields = {
+  __typename?: 'assistant_schedules_var_pop_fields';
+  max_month_mc?: Maybe<Scalars['Float']['output']>;
+  max_run_mc?: Maybe<Scalars['Float']['output']>;
+  month_day?: Maybe<Scalars['Float']['output']>;
+  /** A computed field, executes function "assistant_schedule_month_spent_mc" */
+  month_spent_mc?: Maybe<Scalars['bigint']['output']>;
+  weekday?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate var_samp on columns */
+export type Assistant_Schedules_Var_Samp_Fields = {
+  __typename?: 'assistant_schedules_var_samp_fields';
+  max_month_mc?: Maybe<Scalars['Float']['output']>;
+  max_run_mc?: Maybe<Scalars['Float']['output']>;
+  month_day?: Maybe<Scalars['Float']['output']>;
+  /** A computed field, executes function "assistant_schedule_month_spent_mc" */
+  month_spent_mc?: Maybe<Scalars['bigint']['output']>;
+  weekday?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate variance on columns */
+export type Assistant_Schedules_Variance_Fields = {
+  __typename?: 'assistant_schedules_variance_fields';
+  max_month_mc?: Maybe<Scalars['Float']['output']>;
+  max_run_mc?: Maybe<Scalars['Float']['output']>;
+  month_day?: Maybe<Scalars['Float']['output']>;
+  /** A computed field, executes function "assistant_schedule_month_spent_mc" */
+  month_spent_mc?: Maybe<Scalars['bigint']['output']>;
+  weekday?: Maybe<Scalars['Float']['output']>;
+};
+
+export type Assistant_Send_Message_Output = {
+  __typename?: 'assistant_send_message_output';
+  conversation_id: Scalars['uuid']['output'];
+  message_id: Scalars['uuid']['output'];
+  turn_id: Scalars['uuid']['output'];
+};
+
+/** columns and relationships of "assistant_settings" */
+export type Assistant_Settings = {
+  __typename?: 'assistant_settings';
+  memory_enabled: Scalars['Boolean']['output'];
+  no_ask_mc: Scalars['bigint']['output'];
+  plan_cap_mc: Scalars['bigint']['output'];
+  updated_at: Scalars['timestamptz']['output'];
+};
+
+/** Boolean expression to filter rows from the table "assistant_settings". All fields are combined with a logical 'AND'. */
+export type Assistant_Settings_Bool_Exp = {
+  _and?: InputMaybe<Array<Assistant_Settings_Bool_Exp>>;
+  _not?: InputMaybe<Assistant_Settings_Bool_Exp>;
+  _or?: InputMaybe<Array<Assistant_Settings_Bool_Exp>>;
+  memory_enabled?: InputMaybe<Boolean_Comparison_Exp>;
+  no_ask_mc?: InputMaybe<Bigint_Comparison_Exp>;
+  plan_cap_mc?: InputMaybe<Bigint_Comparison_Exp>;
+  updated_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+};
+
+/** unique or primary key constraints on table "assistant_settings" */
+export enum Assistant_Settings_Constraint {
+  /** unique or primary key constraint on columns "user_id" */
+  AssistantSettingsPkey = 'assistant_settings_pkey'
+}
+
+/** input type for incrementing numeric columns in table "assistant_settings" */
+export type Assistant_Settings_Inc_Input = {
+  no_ask_mc?: InputMaybe<Scalars['bigint']['input']>;
+  plan_cap_mc?: InputMaybe<Scalars['bigint']['input']>;
+};
+
+/** input type for inserting data into table "assistant_settings" */
+export type Assistant_Settings_Insert_Input = {
+  memory_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  no_ask_mc?: InputMaybe<Scalars['bigint']['input']>;
+  plan_cap_mc?: InputMaybe<Scalars['bigint']['input']>;
+};
+
+/** response of any mutation on the table "assistant_settings" */
+export type Assistant_Settings_Mutation_Response = {
+  __typename?: 'assistant_settings_mutation_response';
+  /** number of rows affected by the mutation */
+  affected_rows: Scalars['Int']['output'];
+  /** data from the rows affected by the mutation */
+  returning: Array<Assistant_Settings>;
+};
+
+/** on_conflict condition type for table "assistant_settings" */
+export type Assistant_Settings_On_Conflict = {
+  constraint: Assistant_Settings_Constraint;
+  update_columns?: Array<Assistant_Settings_Update_Column>;
+  where?: InputMaybe<Assistant_Settings_Bool_Exp>;
+};
+
+/** Ordering options when selecting data from "assistant_settings". */
+export type Assistant_Settings_Order_By = {
+  memory_enabled?: InputMaybe<Order_By>;
+  no_ask_mc?: InputMaybe<Order_By>;
+  plan_cap_mc?: InputMaybe<Order_By>;
+  updated_at?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "assistant_settings" */
+export enum Assistant_Settings_Select_Column {
+  /** column name */
+  MemoryEnabled = 'memory_enabled',
+  /** column name */
+  NoAskMc = 'no_ask_mc',
+  /** column name */
+  PlanCapMc = 'plan_cap_mc',
+  /** column name */
+  UpdatedAt = 'updated_at'
+}
+
+/** input type for updating data in table "assistant_settings" */
+export type Assistant_Settings_Set_Input = {
+  memory_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  no_ask_mc?: InputMaybe<Scalars['bigint']['input']>;
+  plan_cap_mc?: InputMaybe<Scalars['bigint']['input']>;
+};
+
+/** Streaming cursor of the table "assistant_settings" */
+export type Assistant_Settings_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Assistant_Settings_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Assistant_Settings_Stream_Cursor_Value_Input = {
+  memory_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  no_ask_mc?: InputMaybe<Scalars['bigint']['input']>;
+  plan_cap_mc?: InputMaybe<Scalars['bigint']['input']>;
+  updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
+};
+
+/** update columns of table "assistant_settings" */
+export enum Assistant_Settings_Update_Column {
+  /** column name */
+  MemoryEnabled = 'memory_enabled',
+  /** column name */
+  NoAskMc = 'no_ask_mc',
+  /** column name */
+  PlanCapMc = 'plan_cap_mc'
+}
+
+export type Assistant_Settings_Updates = {
+  /** increments the numeric columns with given value of the filtered values */
+  _inc?: InputMaybe<Assistant_Settings_Inc_Input>;
+  /** sets the columns of the filtered rows to the given values */
+  _set?: InputMaybe<Assistant_Settings_Set_Input>;
+  /** filter the rows which have to be updated */
+  where: Assistant_Settings_Bool_Exp;
+};
+
+export type Assistant_Step_Model_Option = {
+  __typename?: 'assistant_step_model_option';
+  ceiling_mc: Scalars['Int']['output'];
+  compatible: Scalars['Boolean']['output'];
+  description?: Maybe<Scalars['String']['output']>;
+  estimate_mc: Scalars['Int']['output'];
+  incompatible_reason?: Maybe<Scalars['String']['output']>;
+  is_auto: Scalars['Boolean']['output'];
+  label: Scalars['String']['output'];
+  may_refuse: Scalars['Boolean']['output'];
+  over_plan_limit: Scalars['Boolean']['output'];
+  partial: Scalars['Boolean']['output'];
+  provider?: Maybe<Scalars['String']['output']>;
+  routed_model?: Maybe<Scalars['String']['output']>;
+  routed_model_label?: Maybe<Scalars['String']['output']>;
+  slug: Scalars['String']['output'];
+};
+
+export type Assistant_Step_Models_Output = {
+  __typename?: 'assistant_step_models_output';
+  current_model: Scalars['String']['output'];
+  group_size: Scalars['Int']['output'];
+  options: Array<Assistant_Step_Model_Option>;
+  pipeline: Scalars['String']['output'];
+  plan_message_id: Scalars['uuid']['output'];
+  routed_model?: Maybe<Scalars['String']['output']>;
+  routed_model_label?: Maybe<Scalars['String']['output']>;
+  step: Scalars['String']['output'];
+};
+
+export type Assistant_Stop_Plan_Output = {
+  __typename?: 'assistant_stop_plan_output';
+  /** The plan after the stop: stopped, or the status it had already reached. */
+  status: Scalars['String']['output'];
+};
+
+export type Assistant_Transcribe_Output = {
+  __typename?: 'assistant_transcribe_output';
+  text: Scalars['String']['output'];
+};
+
 export type Auth_Flow = {
   __typename?: 'auth_flow';
   csrf_token: Scalars['String']['output'];
@@ -812,7 +1873,6 @@ export type Auth_Flow = {
 
 export type Auth_Result = {
   __typename?: 'auth_result';
-  affiliate_id?: Maybe<Scalars['String']['output']>;
   message: Scalars['String']['output'];
   success: Scalars['Boolean']['output'];
   token?: Maybe<Scalars['String']['output']>;
@@ -842,19 +1902,6 @@ export type Cancel_Pipeline_Run_Output = {
   success: Scalars['Boolean']['output'];
 };
 
-export type Cancel_Subscription_Output = {
-  __typename?: 'cancel_subscription_output';
-  cancel_at_period_end: Scalars['Boolean']['output'];
-  message: Scalars['String']['output'];
-  success: Scalars['Boolean']['output'];
-};
-
-export type Cancel_Subscription_Plan_Change_Output = {
-  __typename?: 'cancel_subscription_plan_change_output';
-  cancelled: Scalars['Boolean']['output'];
-  success: Scalars['Boolean']['output'];
-};
-
 export type Change_Avatar_Output = {
   __typename?: 'change_avatar_output';
   avatar_url: Scalars['String']['output'];
@@ -880,6 +1927,370 @@ export type Confirm_Account_Deletion_Output = {
   effective_at: Scalars['String']['output'];
   message: Scalars['String']['output'];
   success: Scalars['Boolean']['output'];
+};
+
+/** columns and relationships of "content_restrictions" */
+export type Content_Restrictions = {
+  __typename?: 'content_restrictions';
+  applies_to: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  slug: Scalars['String']['output'];
+};
+
+/** Boolean expression to filter rows from the table "content_restrictions". All fields are combined with a logical 'AND'. */
+export type Content_Restrictions_Bool_Exp = {
+  _and?: InputMaybe<Array<Content_Restrictions_Bool_Exp>>;
+  _not?: InputMaybe<Content_Restrictions_Bool_Exp>;
+  _or?: InputMaybe<Array<Content_Restrictions_Bool_Exp>>;
+  applies_to?: InputMaybe<String_Comparison_Exp>;
+  description?: InputMaybe<String_Comparison_Exp>;
+  slug?: InputMaybe<String_Comparison_Exp>;
+};
+
+/** Ordering options when selecting data from "content_restrictions". */
+export type Content_Restrictions_Order_By = {
+  applies_to?: InputMaybe<Order_By>;
+  description?: InputMaybe<Order_By>;
+  slug?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "content_restrictions" */
+export enum Content_Restrictions_Select_Column {
+  /** column name */
+  AppliesTo = 'applies_to',
+  /** column name */
+  Description = 'description',
+  /** column name */
+  Slug = 'slug'
+}
+
+/** Streaming cursor of the table "content_restrictions" */
+export type Content_Restrictions_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Content_Restrictions_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Content_Restrictions_Stream_Cursor_Value_Input = {
+  applies_to?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** columns and relationships of "conversations" */
+export type Conversations = {
+  __typename?: 'conversations';
+  archived_at?: Maybe<Scalars['timestamptz']['output']>;
+  created_at: Scalars['timestamptz']['output'];
+  /** A computed field, executes function "conversation_credits_mc" */
+  credits_mc?: Maybe<Scalars['bigint']['output']>;
+  /** A computed field, executes function "conversation_files_count" */
+  files?: Maybe<Scalars['bigint']['output']>;
+  id: Scalars['uuid']['output'];
+  last_line: Scalars['String']['output'];
+  last_message_at: Scalars['timestamptz']['output'];
+  last_seen_at?: Maybe<Scalars['timestamptz']['output']>;
+  /** An array relationship */
+  messages: Array<Messages>;
+  /** An aggregate relationship */
+  messages_aggregate: Messages_Aggregate;
+  /** A computed field, executes function "conversation_waiting" */
+  status?: Maybe<Scalars['String']['output']>;
+  title: Scalars['String']['output'];
+  /** An array relationship */
+  turns: Array<Turns>;
+  /** An aggregate relationship */
+  turns_aggregate: Turns_Aggregate;
+  updated_at: Scalars['timestamptz']['output'];
+};
+
+
+/** columns and relationships of "conversations" */
+export type ConversationsMessagesArgs = {
+  distinct_on?: InputMaybe<Array<Messages_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Messages_Order_By>>;
+  where?: InputMaybe<Messages_Bool_Exp>;
+};
+
+
+/** columns and relationships of "conversations" */
+export type ConversationsMessages_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Messages_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Messages_Order_By>>;
+  where?: InputMaybe<Messages_Bool_Exp>;
+};
+
+
+/** columns and relationships of "conversations" */
+export type ConversationsTurnsArgs = {
+  distinct_on?: InputMaybe<Array<Turns_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Turns_Order_By>>;
+  where?: InputMaybe<Turns_Bool_Exp>;
+};
+
+
+/** columns and relationships of "conversations" */
+export type ConversationsTurns_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Turns_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Turns_Order_By>>;
+  where?: InputMaybe<Turns_Bool_Exp>;
+};
+
+/** aggregated selection of "conversations" */
+export type Conversations_Aggregate = {
+  __typename?: 'conversations_aggregate';
+  aggregate?: Maybe<Conversations_Aggregate_Fields>;
+  nodes: Array<Conversations>;
+};
+
+/** aggregate fields of "conversations" */
+export type Conversations_Aggregate_Fields = {
+  __typename?: 'conversations_aggregate_fields';
+  avg?: Maybe<Conversations_Avg_Fields>;
+  count: Scalars['Int']['output'];
+  max?: Maybe<Conversations_Max_Fields>;
+  min?: Maybe<Conversations_Min_Fields>;
+  stddev?: Maybe<Conversations_Stddev_Fields>;
+  stddev_pop?: Maybe<Conversations_Stddev_Pop_Fields>;
+  stddev_samp?: Maybe<Conversations_Stddev_Samp_Fields>;
+  sum?: Maybe<Conversations_Sum_Fields>;
+  var_pop?: Maybe<Conversations_Var_Pop_Fields>;
+  var_samp?: Maybe<Conversations_Var_Samp_Fields>;
+  variance?: Maybe<Conversations_Variance_Fields>;
+};
+
+
+/** aggregate fields of "conversations" */
+export type Conversations_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<Conversations_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** aggregate avg on columns */
+export type Conversations_Avg_Fields = {
+  __typename?: 'conversations_avg_fields';
+  /** A computed field, executes function "conversation_credits_mc" */
+  credits_mc?: Maybe<Scalars['bigint']['output']>;
+  /** A computed field, executes function "conversation_files_count" */
+  files?: Maybe<Scalars['bigint']['output']>;
+};
+
+/** Boolean expression to filter rows from the table "conversations". All fields are combined with a logical 'AND'. */
+export type Conversations_Bool_Exp = {
+  _and?: InputMaybe<Array<Conversations_Bool_Exp>>;
+  _not?: InputMaybe<Conversations_Bool_Exp>;
+  _or?: InputMaybe<Array<Conversations_Bool_Exp>>;
+  archived_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  credits_mc?: InputMaybe<Bigint_Comparison_Exp>;
+  files?: InputMaybe<Bigint_Comparison_Exp>;
+  id?: InputMaybe<Uuid_Comparison_Exp>;
+  last_line?: InputMaybe<String_Comparison_Exp>;
+  last_message_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  last_seen_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  messages?: InputMaybe<Messages_Bool_Exp>;
+  messages_aggregate?: InputMaybe<Messages_Aggregate_Bool_Exp>;
+  status?: InputMaybe<String_Comparison_Exp>;
+  title?: InputMaybe<String_Comparison_Exp>;
+  turns?: InputMaybe<Turns_Bool_Exp>;
+  turns_aggregate?: InputMaybe<Turns_Aggregate_Bool_Exp>;
+  updated_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+};
+
+/** aggregate max on columns */
+export type Conversations_Max_Fields = {
+  __typename?: 'conversations_max_fields';
+  archived_at?: Maybe<Scalars['timestamptz']['output']>;
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  /** A computed field, executes function "conversation_credits_mc" */
+  credits_mc?: Maybe<Scalars['bigint']['output']>;
+  /** A computed field, executes function "conversation_files_count" */
+  files?: Maybe<Scalars['bigint']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  last_line?: Maybe<Scalars['String']['output']>;
+  last_message_at?: Maybe<Scalars['timestamptz']['output']>;
+  last_seen_at?: Maybe<Scalars['timestamptz']['output']>;
+  /** A computed field, executes function "conversation_waiting" */
+  status?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+  updated_at?: Maybe<Scalars['timestamptz']['output']>;
+};
+
+/** aggregate min on columns */
+export type Conversations_Min_Fields = {
+  __typename?: 'conversations_min_fields';
+  archived_at?: Maybe<Scalars['timestamptz']['output']>;
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  /** A computed field, executes function "conversation_credits_mc" */
+  credits_mc?: Maybe<Scalars['bigint']['output']>;
+  /** A computed field, executes function "conversation_files_count" */
+  files?: Maybe<Scalars['bigint']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  last_line?: Maybe<Scalars['String']['output']>;
+  last_message_at?: Maybe<Scalars['timestamptz']['output']>;
+  last_seen_at?: Maybe<Scalars['timestamptz']['output']>;
+  /** A computed field, executes function "conversation_waiting" */
+  status?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+  updated_at?: Maybe<Scalars['timestamptz']['output']>;
+};
+
+/** response of any mutation on the table "conversations" */
+export type Conversations_Mutation_Response = {
+  __typename?: 'conversations_mutation_response';
+  /** number of rows affected by the mutation */
+  affected_rows: Scalars['Int']['output'];
+  /** data from the rows affected by the mutation */
+  returning: Array<Conversations>;
+};
+
+/** Ordering options when selecting data from "conversations". */
+export type Conversations_Order_By = {
+  archived_at?: InputMaybe<Order_By>;
+  created_at?: InputMaybe<Order_By>;
+  credits_mc?: InputMaybe<Order_By>;
+  files?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  last_line?: InputMaybe<Order_By>;
+  last_message_at?: InputMaybe<Order_By>;
+  last_seen_at?: InputMaybe<Order_By>;
+  messages_aggregate?: InputMaybe<Messages_Aggregate_Order_By>;
+  status?: InputMaybe<Order_By>;
+  title?: InputMaybe<Order_By>;
+  turns_aggregate?: InputMaybe<Turns_Aggregate_Order_By>;
+  updated_at?: InputMaybe<Order_By>;
+};
+
+/** primary key columns input for table: conversations */
+export type Conversations_Pk_Columns_Input = {
+  id: Scalars['uuid']['input'];
+};
+
+/** select columns of table "conversations" */
+export enum Conversations_Select_Column {
+  /** column name */
+  ArchivedAt = 'archived_at',
+  /** column name */
+  CreatedAt = 'created_at',
+  /** column name */
+  Id = 'id',
+  /** column name */
+  LastLine = 'last_line',
+  /** column name */
+  LastMessageAt = 'last_message_at',
+  /** column name */
+  LastSeenAt = 'last_seen_at',
+  /** column name */
+  Title = 'title',
+  /** column name */
+  UpdatedAt = 'updated_at'
+}
+
+/** input type for updating data in table "conversations" */
+export type Conversations_Set_Input = {
+  archived_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  last_seen_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregate stddev on columns */
+export type Conversations_Stddev_Fields = {
+  __typename?: 'conversations_stddev_fields';
+  /** A computed field, executes function "conversation_credits_mc" */
+  credits_mc?: Maybe<Scalars['bigint']['output']>;
+  /** A computed field, executes function "conversation_files_count" */
+  files?: Maybe<Scalars['bigint']['output']>;
+};
+
+/** aggregate stddev_pop on columns */
+export type Conversations_Stddev_Pop_Fields = {
+  __typename?: 'conversations_stddev_pop_fields';
+  /** A computed field, executes function "conversation_credits_mc" */
+  credits_mc?: Maybe<Scalars['bigint']['output']>;
+  /** A computed field, executes function "conversation_files_count" */
+  files?: Maybe<Scalars['bigint']['output']>;
+};
+
+/** aggregate stddev_samp on columns */
+export type Conversations_Stddev_Samp_Fields = {
+  __typename?: 'conversations_stddev_samp_fields';
+  /** A computed field, executes function "conversation_credits_mc" */
+  credits_mc?: Maybe<Scalars['bigint']['output']>;
+  /** A computed field, executes function "conversation_files_count" */
+  files?: Maybe<Scalars['bigint']['output']>;
+};
+
+/** Streaming cursor of the table "conversations" */
+export type Conversations_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Conversations_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Conversations_Stream_Cursor_Value_Input = {
+  archived_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  created_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  last_line?: InputMaybe<Scalars['String']['input']>;
+  last_message_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  last_seen_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
+};
+
+/** aggregate sum on columns */
+export type Conversations_Sum_Fields = {
+  __typename?: 'conversations_sum_fields';
+  /** A computed field, executes function "conversation_credits_mc" */
+  credits_mc?: Maybe<Scalars['bigint']['output']>;
+  /** A computed field, executes function "conversation_files_count" */
+  files?: Maybe<Scalars['bigint']['output']>;
+};
+
+export type Conversations_Updates = {
+  /** sets the columns of the filtered rows to the given values */
+  _set?: InputMaybe<Conversations_Set_Input>;
+  /** filter the rows which have to be updated */
+  where: Conversations_Bool_Exp;
+};
+
+/** aggregate var_pop on columns */
+export type Conversations_Var_Pop_Fields = {
+  __typename?: 'conversations_var_pop_fields';
+  /** A computed field, executes function "conversation_credits_mc" */
+  credits_mc?: Maybe<Scalars['bigint']['output']>;
+  /** A computed field, executes function "conversation_files_count" */
+  files?: Maybe<Scalars['bigint']['output']>;
+};
+
+/** aggregate var_samp on columns */
+export type Conversations_Var_Samp_Fields = {
+  __typename?: 'conversations_var_samp_fields';
+  /** A computed field, executes function "conversation_credits_mc" */
+  credits_mc?: Maybe<Scalars['bigint']['output']>;
+  /** A computed field, executes function "conversation_files_count" */
+  files?: Maybe<Scalars['bigint']['output']>;
+};
+
+/** aggregate variance on columns */
+export type Conversations_Variance_Fields = {
+  __typename?: 'conversations_variance_fields';
+  /** A computed field, executes function "conversation_credits_mc" */
+  credits_mc?: Maybe<Scalars['bigint']['output']>;
+  /** A computed field, executes function "conversation_files_count" */
+  files?: Maybe<Scalars['bigint']['output']>;
 };
 
 /** ISO 3166-1 alpha-2, plus a literal '*' row meaning "any country". */
@@ -1046,6 +2457,7 @@ export type Credit_Grants_Stream_Cursor_Value_Input = {
 export type Credit_History_Entry = {
   __typename?: 'credit_history_entry';
   amount: Scalars['Int']['output'];
+  conversation_id?: Maybe<Scalars['String']['output']>;
   created_at: Scalars['String']['output'];
   description: Scalars['String']['output'];
   pipeline_name?: Maybe<Scalars['String']['output']>;
@@ -1148,7 +2560,6 @@ export type Credit_Pack_Versions = {
   is_current: Scalars['Boolean']['output'];
   price_cents: Scalars['Int']['output'];
   version: Scalars['Int']['output'];
-  whop_plan_id?: Maybe<Scalars['String']['output']>;
 };
 
 /** order by aggregate values of table "credit_pack_versions" */
@@ -1187,7 +2598,6 @@ export type Credit_Pack_Versions_Bool_Exp = {
   is_current?: InputMaybe<Boolean_Comparison_Exp>;
   price_cents?: InputMaybe<Int_Comparison_Exp>;
   version?: InputMaybe<Int_Comparison_Exp>;
-  whop_plan_id?: InputMaybe<String_Comparison_Exp>;
 };
 
 /** order by max() on columns of table "credit_pack_versions" */
@@ -1199,7 +2609,6 @@ export type Credit_Pack_Versions_Max_Order_By = {
   id?: InputMaybe<Order_By>;
   price_cents?: InputMaybe<Order_By>;
   version?: InputMaybe<Order_By>;
-  whop_plan_id?: InputMaybe<Order_By>;
 };
 
 /** order by min() on columns of table "credit_pack_versions" */
@@ -1211,7 +2620,6 @@ export type Credit_Pack_Versions_Min_Order_By = {
   id?: InputMaybe<Order_By>;
   price_cents?: InputMaybe<Order_By>;
   version?: InputMaybe<Order_By>;
-  whop_plan_id?: InputMaybe<Order_By>;
 };
 
 /** Ordering options when selecting data from "credit_pack_versions". */
@@ -1225,7 +2633,6 @@ export type Credit_Pack_Versions_Order_By = {
   is_current?: InputMaybe<Order_By>;
   price_cents?: InputMaybe<Order_By>;
   version?: InputMaybe<Order_By>;
-  whop_plan_id?: InputMaybe<Order_By>;
 };
 
 /** select columns of table "credit_pack_versions" */
@@ -1245,9 +2652,7 @@ export enum Credit_Pack_Versions_Select_Column {
   /** column name */
   PriceCents = 'price_cents',
   /** column name */
-  Version = 'version',
-  /** column name */
-  WhopPlanId = 'whop_plan_id'
+  Version = 'version'
 }
 
 /** order by stddev() on columns of table "credit_pack_versions" */
@@ -1289,7 +2694,6 @@ export type Credit_Pack_Versions_Stream_Cursor_Value_Input = {
   is_current?: InputMaybe<Scalars['Boolean']['input']>;
   price_cents?: InputMaybe<Scalars['Int']['input']>;
   version?: InputMaybe<Scalars['Int']['input']>;
-  whop_plan_id?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** order by sum() on columns of table "credit_pack_versions" */
@@ -1509,6 +2913,19 @@ export enum Cursor_Ordering {
   Desc = 'DESC'
 }
 
+/** Boolean expression to compare columns of type "date". All fields are combined with logical 'AND'. */
+export type Date_Comparison_Exp = {
+  _eq?: InputMaybe<Scalars['date']['input']>;
+  _gt?: InputMaybe<Scalars['date']['input']>;
+  _gte?: InputMaybe<Scalars['date']['input']>;
+  _in?: InputMaybe<Array<Scalars['date']['input']>>;
+  _is_null?: InputMaybe<Scalars['Boolean']['input']>;
+  _lt?: InputMaybe<Scalars['date']['input']>;
+  _lte?: InputMaybe<Scalars['date']['input']>;
+  _neq?: InputMaybe<Scalars['date']['input']>;
+  _nin?: InputMaybe<Array<Scalars['date']['input']>>;
+};
+
 export type Delete_Asset_Output = {
   __typename?: 'delete_asset_output';
   success: Scalars['Boolean']['output'];
@@ -1596,9 +3013,15 @@ export type Ensure_Affiliate_Output = {
 
 export type Estimate_Pipeline_Cost_Output = {
   __typename?: 'estimate_pipeline_cost_output';
+  /** Set for a run that holds its credits step by step instead of all at once: the most the run can hold in total. reservation_mc is then what it holds to start, and estimated_mc what a whole run usually costs. Such a run stops when the credits run out and keeps what it finished. */
+  ceiling_mc?: Maybe<Scalars['Int']['output']>;
+  /** True when estimated_mc is what a run usually costs and not a full quote: a run that needs more work costs more. reservation_mc is the most the run can cost. */
+  estimate_is_partial: Scalars['Boolean']['output'];
   estimated_mc: Scalars['Int']['output'];
   incompatible_models?: Maybe<Scalars['jsonb']['output']>;
   is_metered: Scalars['Boolean']['output'];
+  /** True when the price goes by the length of the input file and that length is not known: the input names no file, or one that is not in your library. The figures are then those of the longest file the pipeline takes. */
+  length_unknown: Scalars['Boolean']['output'];
   model_input_schema?: Maybe<Scalars['jsonb']['output']>;
   pipeline_slug: Scalars['String']['output'];
   reservation_mc: Scalars['Int']['output'];
@@ -1677,6 +3100,7 @@ export type Fx_Rates_Stream_Cursor_Value_Input = {
 
 export type Get_My_Referrals_Output = {
   __typename?: 'get_my_referrals_output';
+  /** Referred people who have bought credits. */
   active_referrals: Scalars['Int']['output'];
   referrals: Array<Referral_Entry>;
   total_commission_cents: Scalars['Int']['output'];
@@ -1687,6 +3111,11 @@ export type Import_Media_Output = {
   __typename?: 'import_media_output';
   import_id: Scalars['String']['output'];
   status: Scalars['String']['output'];
+};
+
+export type Improve_Prompt_Output = {
+  __typename?: 'improve_prompt_output';
+  text: Scalars['String']['output'];
 };
 
 export type Jsonb_Cast_Exp = {
@@ -1779,7 +3208,7 @@ export type Locales_Stream_Cursor_Value_Input = {
   sort_order?: InputMaybe<Scalars['Int']['input']>;
 };
 
-/** Indicative local display prices for current public plans and credit packs. Provider quotes remain authoritative for settlement. */
+/** Indicative local display prices for the current public credit packs. Provider quotes remain authoritative for settlement. */
 export type Localized_Product_Prices = {
   __typename?: 'localized_product_prices';
   converted_price?: Maybe<Scalars['numeric']['output']>;
@@ -1852,6 +3281,468 @@ export type Logout_Output = {
   success: Scalars['Boolean']['output'];
 };
 
+/** columns and relationships of "message_chunks" */
+export type Message_Chunks = {
+  __typename?: 'message_chunks';
+  created_at: Scalars['timestamptz']['output'];
+  seq: Scalars['Int']['output'];
+  text: Scalars['String']['output'];
+  turn_id: Scalars['uuid']['output'];
+};
+
+/** Boolean expression to filter rows from the table "message_chunks". All fields are combined with a logical 'AND'. */
+export type Message_Chunks_Bool_Exp = {
+  _and?: InputMaybe<Array<Message_Chunks_Bool_Exp>>;
+  _not?: InputMaybe<Message_Chunks_Bool_Exp>;
+  _or?: InputMaybe<Array<Message_Chunks_Bool_Exp>>;
+  created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  seq?: InputMaybe<Int_Comparison_Exp>;
+  text?: InputMaybe<String_Comparison_Exp>;
+  turn_id?: InputMaybe<Uuid_Comparison_Exp>;
+};
+
+/** Ordering options when selecting data from "message_chunks". */
+export type Message_Chunks_Order_By = {
+  created_at?: InputMaybe<Order_By>;
+  seq?: InputMaybe<Order_By>;
+  text?: InputMaybe<Order_By>;
+  turn_id?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "message_chunks" */
+export enum Message_Chunks_Select_Column {
+  /** column name */
+  CreatedAt = 'created_at',
+  /** column name */
+  Seq = 'seq',
+  /** column name */
+  Text = 'text',
+  /** column name */
+  TurnId = 'turn_id'
+}
+
+/** Streaming cursor of the table "message_chunks" */
+export type Message_Chunks_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Message_Chunks_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Message_Chunks_Stream_Cursor_Value_Input = {
+  created_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  seq?: InputMaybe<Scalars['Int']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+  turn_id?: InputMaybe<Scalars['uuid']['input']>;
+};
+
+/** columns and relationships of "message_ratings" */
+export type Message_Ratings = {
+  __typename?: 'message_ratings';
+  created_at: Scalars['timestamptz']['output'];
+  /** An object relationship */
+  message: Messages;
+  message_id: Scalars['uuid']['output'];
+  rating: Scalars['String']['output'];
+  updated_at: Scalars['timestamptz']['output'];
+};
+
+/** Boolean expression to filter rows from the table "message_ratings". All fields are combined with a logical 'AND'. */
+export type Message_Ratings_Bool_Exp = {
+  _and?: InputMaybe<Array<Message_Ratings_Bool_Exp>>;
+  _not?: InputMaybe<Message_Ratings_Bool_Exp>;
+  _or?: InputMaybe<Array<Message_Ratings_Bool_Exp>>;
+  created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  message?: InputMaybe<Messages_Bool_Exp>;
+  message_id?: InputMaybe<Uuid_Comparison_Exp>;
+  rating?: InputMaybe<String_Comparison_Exp>;
+  updated_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+};
+
+/** unique or primary key constraints on table "message_ratings" */
+export enum Message_Ratings_Constraint {
+  /** unique or primary key constraint on columns "user_id", "message_id" */
+  MessageRatingsPkey = 'message_ratings_pkey'
+}
+
+/** input type for inserting data into table "message_ratings" */
+export type Message_Ratings_Insert_Input = {
+  message_id?: InputMaybe<Scalars['uuid']['input']>;
+  rating?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** response of any mutation on the table "message_ratings" */
+export type Message_Ratings_Mutation_Response = {
+  __typename?: 'message_ratings_mutation_response';
+  /** number of rows affected by the mutation */
+  affected_rows: Scalars['Int']['output'];
+  /** data from the rows affected by the mutation */
+  returning: Array<Message_Ratings>;
+};
+
+/** on_conflict condition type for table "message_ratings" */
+export type Message_Ratings_On_Conflict = {
+  constraint: Message_Ratings_Constraint;
+  update_columns?: Array<Message_Ratings_Update_Column>;
+  where?: InputMaybe<Message_Ratings_Bool_Exp>;
+};
+
+/** Ordering options when selecting data from "message_ratings". */
+export type Message_Ratings_Order_By = {
+  created_at?: InputMaybe<Order_By>;
+  message?: InputMaybe<Messages_Order_By>;
+  message_id?: InputMaybe<Order_By>;
+  rating?: InputMaybe<Order_By>;
+  updated_at?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "message_ratings" */
+export enum Message_Ratings_Select_Column {
+  /** column name */
+  CreatedAt = 'created_at',
+  /** column name */
+  MessageId = 'message_id',
+  /** column name */
+  Rating = 'rating',
+  /** column name */
+  UpdatedAt = 'updated_at'
+}
+
+/** input type for updating data in table "message_ratings" */
+export type Message_Ratings_Set_Input = {
+  rating?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** Streaming cursor of the table "message_ratings" */
+export type Message_Ratings_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Message_Ratings_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Message_Ratings_Stream_Cursor_Value_Input = {
+  created_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  message_id?: InputMaybe<Scalars['uuid']['input']>;
+  rating?: InputMaybe<Scalars['String']['input']>;
+  updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
+};
+
+/** update columns of table "message_ratings" */
+export enum Message_Ratings_Update_Column {
+  /** column name */
+  Rating = 'rating'
+}
+
+export type Message_Ratings_Updates = {
+  /** sets the columns of the filtered rows to the given values */
+  _set?: InputMaybe<Message_Ratings_Set_Input>;
+  /** filter the rows which have to be updated */
+  where: Message_Ratings_Bool_Exp;
+};
+
+/** columns and relationships of "messages" */
+export type Messages = {
+  __typename?: 'messages';
+  /** An object relationship */
+  conversation: Conversations;
+  conversation_id: Scalars['uuid']['output'];
+  created_at: Scalars['timestamptz']['output'];
+  id: Scalars['uuid']['output'];
+  kind: Scalars['String']['output'];
+  parts: Scalars['jsonb']['output'];
+  role: Scalars['String']['output'];
+  seq: Scalars['bigint']['output'];
+  status?: Maybe<Scalars['String']['output']>;
+  text: Scalars['String']['output'];
+  turn_id?: Maybe<Scalars['uuid']['output']>;
+};
+
+
+/** columns and relationships of "messages" */
+export type MessagesPartsArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregated selection of "messages" */
+export type Messages_Aggregate = {
+  __typename?: 'messages_aggregate';
+  aggregate?: Maybe<Messages_Aggregate_Fields>;
+  nodes: Array<Messages>;
+};
+
+export type Messages_Aggregate_Bool_Exp = {
+  count?: InputMaybe<Messages_Aggregate_Bool_Exp_Count>;
+};
+
+export type Messages_Aggregate_Bool_Exp_Count = {
+  arguments?: InputMaybe<Array<Messages_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+  filter?: InputMaybe<Messages_Bool_Exp>;
+  predicate: Int_Comparison_Exp;
+};
+
+/** aggregate fields of "messages" */
+export type Messages_Aggregate_Fields = {
+  __typename?: 'messages_aggregate_fields';
+  avg?: Maybe<Messages_Avg_Fields>;
+  count: Scalars['Int']['output'];
+  max?: Maybe<Messages_Max_Fields>;
+  min?: Maybe<Messages_Min_Fields>;
+  stddev?: Maybe<Messages_Stddev_Fields>;
+  stddev_pop?: Maybe<Messages_Stddev_Pop_Fields>;
+  stddev_samp?: Maybe<Messages_Stddev_Samp_Fields>;
+  sum?: Maybe<Messages_Sum_Fields>;
+  var_pop?: Maybe<Messages_Var_Pop_Fields>;
+  var_samp?: Maybe<Messages_Var_Samp_Fields>;
+  variance?: Maybe<Messages_Variance_Fields>;
+};
+
+
+/** aggregate fields of "messages" */
+export type Messages_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<Messages_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** order by aggregate values of table "messages" */
+export type Messages_Aggregate_Order_By = {
+  avg?: InputMaybe<Messages_Avg_Order_By>;
+  count?: InputMaybe<Order_By>;
+  max?: InputMaybe<Messages_Max_Order_By>;
+  min?: InputMaybe<Messages_Min_Order_By>;
+  stddev?: InputMaybe<Messages_Stddev_Order_By>;
+  stddev_pop?: InputMaybe<Messages_Stddev_Pop_Order_By>;
+  stddev_samp?: InputMaybe<Messages_Stddev_Samp_Order_By>;
+  sum?: InputMaybe<Messages_Sum_Order_By>;
+  var_pop?: InputMaybe<Messages_Var_Pop_Order_By>;
+  var_samp?: InputMaybe<Messages_Var_Samp_Order_By>;
+  variance?: InputMaybe<Messages_Variance_Order_By>;
+};
+
+/** aggregate avg on columns */
+export type Messages_Avg_Fields = {
+  __typename?: 'messages_avg_fields';
+  seq?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by avg() on columns of table "messages" */
+export type Messages_Avg_Order_By = {
+  seq?: InputMaybe<Order_By>;
+};
+
+/** Boolean expression to filter rows from the table "messages". All fields are combined with a logical 'AND'. */
+export type Messages_Bool_Exp = {
+  _and?: InputMaybe<Array<Messages_Bool_Exp>>;
+  _not?: InputMaybe<Messages_Bool_Exp>;
+  _or?: InputMaybe<Array<Messages_Bool_Exp>>;
+  conversation?: InputMaybe<Conversations_Bool_Exp>;
+  conversation_id?: InputMaybe<Uuid_Comparison_Exp>;
+  created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  id?: InputMaybe<Uuid_Comparison_Exp>;
+  kind?: InputMaybe<String_Comparison_Exp>;
+  parts?: InputMaybe<Jsonb_Comparison_Exp>;
+  role?: InputMaybe<String_Comparison_Exp>;
+  seq?: InputMaybe<Bigint_Comparison_Exp>;
+  status?: InputMaybe<String_Comparison_Exp>;
+  text?: InputMaybe<String_Comparison_Exp>;
+  turn_id?: InputMaybe<Uuid_Comparison_Exp>;
+};
+
+/** aggregate max on columns */
+export type Messages_Max_Fields = {
+  __typename?: 'messages_max_fields';
+  conversation_id?: Maybe<Scalars['uuid']['output']>;
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  kind?: Maybe<Scalars['String']['output']>;
+  role?: Maybe<Scalars['String']['output']>;
+  seq?: Maybe<Scalars['bigint']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  text?: Maybe<Scalars['String']['output']>;
+  turn_id?: Maybe<Scalars['uuid']['output']>;
+};
+
+/** order by max() on columns of table "messages" */
+export type Messages_Max_Order_By = {
+  conversation_id?: InputMaybe<Order_By>;
+  created_at?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  kind?: InputMaybe<Order_By>;
+  role?: InputMaybe<Order_By>;
+  seq?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  text?: InputMaybe<Order_By>;
+  turn_id?: InputMaybe<Order_By>;
+};
+
+/** aggregate min on columns */
+export type Messages_Min_Fields = {
+  __typename?: 'messages_min_fields';
+  conversation_id?: Maybe<Scalars['uuid']['output']>;
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  kind?: Maybe<Scalars['String']['output']>;
+  role?: Maybe<Scalars['String']['output']>;
+  seq?: Maybe<Scalars['bigint']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  text?: Maybe<Scalars['String']['output']>;
+  turn_id?: Maybe<Scalars['uuid']['output']>;
+};
+
+/** order by min() on columns of table "messages" */
+export type Messages_Min_Order_By = {
+  conversation_id?: InputMaybe<Order_By>;
+  created_at?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  kind?: InputMaybe<Order_By>;
+  role?: InputMaybe<Order_By>;
+  seq?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  text?: InputMaybe<Order_By>;
+  turn_id?: InputMaybe<Order_By>;
+};
+
+/** Ordering options when selecting data from "messages". */
+export type Messages_Order_By = {
+  conversation?: InputMaybe<Conversations_Order_By>;
+  conversation_id?: InputMaybe<Order_By>;
+  created_at?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  kind?: InputMaybe<Order_By>;
+  parts?: InputMaybe<Order_By>;
+  role?: InputMaybe<Order_By>;
+  seq?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  text?: InputMaybe<Order_By>;
+  turn_id?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "messages" */
+export enum Messages_Select_Column {
+  /** column name */
+  ConversationId = 'conversation_id',
+  /** column name */
+  CreatedAt = 'created_at',
+  /** column name */
+  Id = 'id',
+  /** column name */
+  Kind = 'kind',
+  /** column name */
+  Parts = 'parts',
+  /** column name */
+  Role = 'role',
+  /** column name */
+  Seq = 'seq',
+  /** column name */
+  Status = 'status',
+  /** column name */
+  Text = 'text',
+  /** column name */
+  TurnId = 'turn_id'
+}
+
+/** aggregate stddev on columns */
+export type Messages_Stddev_Fields = {
+  __typename?: 'messages_stddev_fields';
+  seq?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by stddev() on columns of table "messages" */
+export type Messages_Stddev_Order_By = {
+  seq?: InputMaybe<Order_By>;
+};
+
+/** aggregate stddev_pop on columns */
+export type Messages_Stddev_Pop_Fields = {
+  __typename?: 'messages_stddev_pop_fields';
+  seq?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by stddev_pop() on columns of table "messages" */
+export type Messages_Stddev_Pop_Order_By = {
+  seq?: InputMaybe<Order_By>;
+};
+
+/** aggregate stddev_samp on columns */
+export type Messages_Stddev_Samp_Fields = {
+  __typename?: 'messages_stddev_samp_fields';
+  seq?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by stddev_samp() on columns of table "messages" */
+export type Messages_Stddev_Samp_Order_By = {
+  seq?: InputMaybe<Order_By>;
+};
+
+/** Streaming cursor of the table "messages" */
+export type Messages_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Messages_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Messages_Stream_Cursor_Value_Input = {
+  conversation_id?: InputMaybe<Scalars['uuid']['input']>;
+  created_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  kind?: InputMaybe<Scalars['String']['input']>;
+  parts?: InputMaybe<Scalars['jsonb']['input']>;
+  role?: InputMaybe<Scalars['String']['input']>;
+  seq?: InputMaybe<Scalars['bigint']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+  turn_id?: InputMaybe<Scalars['uuid']['input']>;
+};
+
+/** aggregate sum on columns */
+export type Messages_Sum_Fields = {
+  __typename?: 'messages_sum_fields';
+  seq?: Maybe<Scalars['bigint']['output']>;
+};
+
+/** order by sum() on columns of table "messages" */
+export type Messages_Sum_Order_By = {
+  seq?: InputMaybe<Order_By>;
+};
+
+/** aggregate var_pop on columns */
+export type Messages_Var_Pop_Fields = {
+  __typename?: 'messages_var_pop_fields';
+  seq?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by var_pop() on columns of table "messages" */
+export type Messages_Var_Pop_Order_By = {
+  seq?: InputMaybe<Order_By>;
+};
+
+/** aggregate var_samp on columns */
+export type Messages_Var_Samp_Fields = {
+  __typename?: 'messages_var_samp_fields';
+  seq?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by var_samp() on columns of table "messages" */
+export type Messages_Var_Samp_Order_By = {
+  seq?: InputMaybe<Order_By>;
+};
+
+/** aggregate variance on columns */
+export type Messages_Variance_Fields = {
+  __typename?: 'messages_variance_fields';
+  seq?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by variance() on columns of table "messages" */
+export type Messages_Variance_Order_By = {
+  seq?: InputMaybe<Order_By>;
+};
+
 /** columns and relationships of "model_capabilities" */
 export type Model_Capabilities = {
   __typename?: 'model_capabilities';
@@ -1917,6 +3808,93 @@ export type Model_Capabilities_Stream_Cursor_Input = {
 export type Model_Capabilities_Stream_Cursor_Value_Input = {
   capability_slug?: InputMaybe<Scalars['String']['input']>;
   model_slug?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** columns and relationships of "model_content_restrictions" */
+export type Model_Content_Restrictions = {
+  __typename?: 'model_content_restrictions';
+  /** An object relationship */
+  model: Models;
+  model_slug: Scalars['String']['output'];
+  /** An object relationship */
+  restriction: Content_Restrictions;
+  restriction_slug: Scalars['String']['output'];
+  source_url: Scalars['String']['output'];
+  verified_at: Scalars['date']['output'];
+};
+
+/** order by aggregate values of table "model_content_restrictions" */
+export type Model_Content_Restrictions_Aggregate_Order_By = {
+  count?: InputMaybe<Order_By>;
+  max?: InputMaybe<Model_Content_Restrictions_Max_Order_By>;
+  min?: InputMaybe<Model_Content_Restrictions_Min_Order_By>;
+};
+
+/** Boolean expression to filter rows from the table "model_content_restrictions". All fields are combined with a logical 'AND'. */
+export type Model_Content_Restrictions_Bool_Exp = {
+  _and?: InputMaybe<Array<Model_Content_Restrictions_Bool_Exp>>;
+  _not?: InputMaybe<Model_Content_Restrictions_Bool_Exp>;
+  _or?: InputMaybe<Array<Model_Content_Restrictions_Bool_Exp>>;
+  model?: InputMaybe<Models_Bool_Exp>;
+  model_slug?: InputMaybe<String_Comparison_Exp>;
+  restriction?: InputMaybe<Content_Restrictions_Bool_Exp>;
+  restriction_slug?: InputMaybe<String_Comparison_Exp>;
+  source_url?: InputMaybe<String_Comparison_Exp>;
+  verified_at?: InputMaybe<Date_Comparison_Exp>;
+};
+
+/** order by max() on columns of table "model_content_restrictions" */
+export type Model_Content_Restrictions_Max_Order_By = {
+  model_slug?: InputMaybe<Order_By>;
+  restriction_slug?: InputMaybe<Order_By>;
+  source_url?: InputMaybe<Order_By>;
+  verified_at?: InputMaybe<Order_By>;
+};
+
+/** order by min() on columns of table "model_content_restrictions" */
+export type Model_Content_Restrictions_Min_Order_By = {
+  model_slug?: InputMaybe<Order_By>;
+  restriction_slug?: InputMaybe<Order_By>;
+  source_url?: InputMaybe<Order_By>;
+  verified_at?: InputMaybe<Order_By>;
+};
+
+/** Ordering options when selecting data from "model_content_restrictions". */
+export type Model_Content_Restrictions_Order_By = {
+  model?: InputMaybe<Models_Order_By>;
+  model_slug?: InputMaybe<Order_By>;
+  restriction?: InputMaybe<Content_Restrictions_Order_By>;
+  restriction_slug?: InputMaybe<Order_By>;
+  source_url?: InputMaybe<Order_By>;
+  verified_at?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "model_content_restrictions" */
+export enum Model_Content_Restrictions_Select_Column {
+  /** column name */
+  ModelSlug = 'model_slug',
+  /** column name */
+  RestrictionSlug = 'restriction_slug',
+  /** column name */
+  SourceUrl = 'source_url',
+  /** column name */
+  VerifiedAt = 'verified_at'
+}
+
+/** Streaming cursor of the table "model_content_restrictions" */
+export type Model_Content_Restrictions_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Model_Content_Restrictions_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Model_Content_Restrictions_Stream_Cursor_Value_Input = {
+  model_slug?: InputMaybe<Scalars['String']['input']>;
+  restriction_slug?: InputMaybe<Scalars['String']['input']>;
+  source_url?: InputMaybe<Scalars['String']['input']>;
+  verified_at?: InputMaybe<Scalars['date']['input']>;
 };
 
 /** columns and relationships of "model_translations" */
@@ -2016,6 +3994,8 @@ export type Models = {
   aliases: Array<Scalars['String']['output']>;
   /** An array relationship */
   capabilities: Array<Model_Capabilities>;
+  /** An array relationship */
+  content_restrictions: Array<Model_Content_Restrictions>;
   description: Scalars['String']['output'];
   featured: Scalars['Boolean']['output'];
   icon_url?: Maybe<Scalars['String']['output']>;
@@ -2050,6 +4030,16 @@ export type ModelsCapabilitiesArgs = {
 
 
 /** columns and relationships of "models" */
+export type ModelsContent_RestrictionsArgs = {
+  distinct_on?: InputMaybe<Array<Model_Content_Restrictions_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Model_Content_Restrictions_Order_By>>;
+  where?: InputMaybe<Model_Content_Restrictions_Bool_Exp>;
+};
+
+
+/** columns and relationships of "models" */
 export type ModelsPipeline_ModelsArgs = {
   distinct_on?: InputMaybe<Array<Pipeline_Models_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -2075,6 +4065,7 @@ export type Models_Bool_Exp = {
   _or?: InputMaybe<Array<Models_Bool_Exp>>;
   aliases?: InputMaybe<String_Array_Comparison_Exp>;
   capabilities?: InputMaybe<Model_Capabilities_Bool_Exp>;
+  content_restrictions?: InputMaybe<Model_Content_Restrictions_Bool_Exp>;
   description?: InputMaybe<String_Comparison_Exp>;
   featured?: InputMaybe<Boolean_Comparison_Exp>;
   icon_url?: InputMaybe<String_Comparison_Exp>;
@@ -2097,6 +4088,7 @@ export type Models_Bool_Exp = {
 export type Models_Order_By = {
   aliases?: InputMaybe<Order_By>;
   capabilities_aggregate?: InputMaybe<Model_Capabilities_Aggregate_Order_By>;
+  content_restrictions_aggregate?: InputMaybe<Model_Content_Restrictions_Aggregate_Order_By>;
   description?: InputMaybe<Order_By>;
   featured?: InputMaybe<Order_By>;
   icon_url?: InputMaybe<Order_By>;
@@ -2192,16 +4184,42 @@ export type Mutation_Root = {
   abort_multipart_upload: Abort_Multipart_Upload_Output;
   /** Add a new primary affiliate code */
   add_affiliate_code: Add_Affiliate_Code_Output;
+  /** Say yes or no to a plan the assistant proposed. A yes asks for the price again; at the same price or a lower one the plan runs, and at a higher one nothing runs and the plan shows the new price. */
+  assistant_answer_plan: Assistant_Answer_Plan_Output;
+  /** Confirm or decline the exact schedule review shown in your chat. Creation and edits require a browser session; an edit that has changed since review is not applied. Confirmation does not run the task immediately. */
+  assistant_answer_schedule: Assistant_Answer_Schedule_Output;
+  /** Stop a turn of the assistant that is in progress; what it used so far is charged, the rest of its hold returns. */
+  assistant_cancel_turn: Assistant_Cancel_Turn_Output;
+  /** Choose other files of the chat for one step of a plan that is waiting for a yes, in the order the step should take them. The step is priced again and the plan shows the new price. Nothing runs. */
+  assistant_change_step_files: Assistant_Change_Step_Files_Output;
+  /** Switch the model of one pending plan step (and its batch group), re-quote affected steps, and re-seal the plan without calling an LLM. */
+  assistant_change_step_model: Assistant_Change_Step_Model_Output;
+  /** Approve or decline a high-cost edit storyboard checkpoint in chat to resume or stop EditAgentWorkflow. */
+  assistant_edit_checkpoint: Assistant_Edit_Checkpoint_Output;
+  /** Approve or decline additional credits requested mid-edit by EditAgentWorkflow. */
+  assistant_edit_overage: Assistant_Edit_Overage_Output;
+  /** Apply deterministic virtual-timeline patch operations directly to a project without an LLM round-trip. */
+  assistant_patch_project: Assistant_Patch_Project_Output;
+  /** Restore a prior project timeline version directly without an LLM round-trip. */
+  assistant_rollback_project: Assistant_Rollback_Project_Output;
+  /** Run a scheduled task now, as one of its runs. It counts against the month's limit and writes into the task's chat; the next time the task is due does not change. Returns at once. */
+  assistant_run_schedule: Assistant_Send_Message_Output;
+  /** Make a scheduled task, or change one (the id is the person's to choose, so a save repeated is the same save). A task is a message the assistant answers again at a time of day, every day, week or month, within a limit for each run and for each month. A task that is saved is due at the next time its rhythm names. */
+  assistant_save_schedule: Assistant_Save_Schedule_Output;
+  /** Say something to the assistant; a null conversation starts a chat. With unattended true nobody is there to answer, so the assistant asks no question, opens no form and decides from what it has; its plans still wait for a yes. Returns at once, the answer comes through the subscriptions of the chat. */
+  assistant_send_message: Assistant_Send_Message_Output;
+  /** Resume a scheduled task (status must be active). Checks that there are enough credits and the task's files are still in the library, then schedules the next run. */
+  assistant_set_schedule_status: Assistant_Save_Schedule_Output;
+  /** Stop a plan that is running. Steps that have not started never start, the running ones are cancelled and refund as a cancelled run does, and the finished ones keep their result. */
+  assistant_stop_plan: Assistant_Stop_Plan_Output;
+  /** Turn a recording of the person's voice (up to 60 seconds, base64) into the words they said, to put in the box of the assistant. The recording is not kept. */
+  assistant_transcribe: Assistant_Transcribe_Output;
   /** Cancel a scheduled account deletion during the grace period. */
   cancel_account_deletion: Cancel_Account_Deletion_Output;
   /** Stop a running background import */
   cancel_media_import: Import_Media_Output;
-  /** Cancel a running pipeline and refund credits */
+  /** Stop a pending or running pipeline run. It is charged for the work it already did, and the rest of the credits held for it are returned */
   cancel_pipeline_run?: Maybe<Cancel_Pipeline_Run_Output>;
-  /** Cancel your subscription at the end of the current billing period */
-  cancel_subscription: Cancel_Subscription_Output;
-  /** Cancel the current user's pending downgrade */
-  cancel_subscription_plan_change: Cancel_Subscription_Plan_Change_Output;
   /** Update your profile picture */
   change_avatar: Change_Avatar_Output;
   /** Update your display name */
@@ -2222,18 +4240,54 @@ export type Mutation_Root = {
   create_personal_access_token: Create_Personal_Access_Token_Output;
   /** Delete an asset */
   delete_asset: Delete_Asset_Output;
+  /** delete data from the table: "assistant_memory" */
+  delete_assistant_memory?: Maybe<Assistant_Memory_Mutation_Response>;
+  /** delete single row from the table: "assistant_memory" */
+  delete_assistant_memory_by_pk?: Maybe<Assistant_Memory>;
+  /** delete data from the table: "assistant_schedules" */
+  delete_assistant_schedules?: Maybe<Assistant_Schedules_Mutation_Response>;
+  /** delete single row from the table: "assistant_schedules" */
+  delete_assistant_schedules_by_pk?: Maybe<Assistant_Schedules>;
+  /** delete data from the table: "conversations" */
+  delete_conversations?: Maybe<Conversations_Mutation_Response>;
+  /** delete single row from the table: "conversations" */
+  delete_conversations_by_pk?: Maybe<Conversations>;
+  /** delete data from the table: "message_ratings" */
+  delete_message_ratings?: Maybe<Message_Ratings_Mutation_Response>;
   /** delete data from the table: "notifications" */
   delete_notifications?: Maybe<Notifications_Mutation_Response>;
   /** delete single row from the table: "notifications" */
   delete_notifications_by_pk?: Maybe<Notifications>;
+  /** delete data from the table: "projects" */
+  delete_projects?: Maybe<Projects_Mutation_Response>;
+  /** delete single row from the table: "projects" */
+  delete_projects_by_pk?: Maybe<Projects>;
+  /** delete data from the table: "style_kits" */
+  delete_style_kits?: Maybe<Style_Kits_Mutation_Response>;
+  /** delete single row from the table: "style_kits" */
+  delete_style_kits_by_pk?: Maybe<Style_Kits>;
   /** Create an affiliate profile and referral code for the current user if missing */
   ensure_affiliate: Ensure_Affiliate_Output;
   /** Exchange a one-time authentication handoff code */
   exchange_auth_handoff_code: Exchange_Auth_Handoff_Code_Output;
   /** Start a background import of a remote link */
   import_media_url: Import_Media_Output;
+  /** Rewrite the text of a generator form's box the way the chosen model reads it best, with that model's prompt guide. Free; each person may use it 10 times a minute and 100 times a day. The text is not kept. */
+  improve_prompt: Improve_Prompt_Output;
   /** Begin email verification */
   init_verification_flow: Auth_Flow;
+  /** insert data into the table: "assistant_settings" */
+  insert_assistant_settings?: Maybe<Assistant_Settings_Mutation_Response>;
+  /** insert a single row into the table: "assistant_settings" */
+  insert_assistant_settings_one?: Maybe<Assistant_Settings>;
+  /** insert data into the table: "message_ratings" */
+  insert_message_ratings?: Maybe<Message_Ratings_Mutation_Response>;
+  /** insert a single row into the table: "message_ratings" */
+  insert_message_ratings_one?: Maybe<Message_Ratings>;
+  /** insert data into the table: "style_kits" */
+  insert_style_kits?: Maybe<Style_Kits_Mutation_Response>;
+  /** insert a single row into the table: "style_kits" */
+  insert_style_kits_one?: Maybe<Style_Kits>;
   /** Sign in with email and password */
   login: Auth_Result;
   /** Revoke all Kratos sessions for the current user */
@@ -2256,8 +4310,6 @@ export type Mutation_Root = {
   revoke_personal_access_token: Revoke_Personal_Access_Token_Output;
   /** Start a pipeline run */
   run_pipeline?: Maybe<Run_Pipeline_Output>;
-  /** Schedule a subscription downgrade for the next billing boundary */
-  schedule_subscription_plan_change: Subscription_Plan_Change_Output;
   /** Submit an email verification code */
   submit_verification_code: Auth_Result;
   /** update data of the table: "affiliate_codes" */
@@ -2278,6 +4330,26 @@ export type Mutation_Root = {
   update_assets_by_pk?: Maybe<Assets>;
   /** update multiples rows of table: "assets" */
   update_assets_many?: Maybe<Array<Maybe<Assets_Mutation_Response>>>;
+  /** update data of the table: "assistant_schedules" */
+  update_assistant_schedules?: Maybe<Assistant_Schedules_Mutation_Response>;
+  /** update single row of the table: "assistant_schedules" */
+  update_assistant_schedules_by_pk?: Maybe<Assistant_Schedules>;
+  /** update multiples rows of table: "assistant_schedules" */
+  update_assistant_schedules_many?: Maybe<Array<Maybe<Assistant_Schedules_Mutation_Response>>>;
+  /** update data of the table: "assistant_settings" */
+  update_assistant_settings?: Maybe<Assistant_Settings_Mutation_Response>;
+  /** update multiples rows of table: "assistant_settings" */
+  update_assistant_settings_many?: Maybe<Array<Maybe<Assistant_Settings_Mutation_Response>>>;
+  /** update data of the table: "conversations" */
+  update_conversations?: Maybe<Conversations_Mutation_Response>;
+  /** update single row of the table: "conversations" */
+  update_conversations_by_pk?: Maybe<Conversations>;
+  /** update multiples rows of table: "conversations" */
+  update_conversations_many?: Maybe<Array<Maybe<Conversations_Mutation_Response>>>;
+  /** update data of the table: "message_ratings" */
+  update_message_ratings?: Maybe<Message_Ratings_Mutation_Response>;
+  /** update multiples rows of table: "message_ratings" */
+  update_message_ratings_many?: Maybe<Array<Maybe<Message_Ratings_Mutation_Response>>>;
   /** update data of the table: "notifications" */
   update_notifications?: Maybe<Notifications_Mutation_Response>;
   /** update single row of the table: "notifications" */
@@ -2290,6 +4362,12 @@ export type Mutation_Root = {
   update_pipeline_runs_by_pk?: Maybe<Pipeline_Runs>;
   /** update multiples rows of table: "pipeline_runs" */
   update_pipeline_runs_many?: Maybe<Array<Maybe<Pipeline_Runs_Mutation_Response>>>;
+  /** update data of the table: "style_kits" */
+  update_style_kits?: Maybe<Style_Kits_Mutation_Response>;
+  /** update single row of the table: "style_kits" */
+  update_style_kits_by_pk?: Maybe<Style_Kits>;
+  /** update multiples rows of table: "style_kits" */
+  update_style_kits_many?: Maybe<Array<Maybe<Style_Kits_Mutation_Response>>>;
 };
 
 
@@ -2304,6 +4382,133 @@ export type Mutation_RootAbort_Multipart_UploadArgs = {
 export type Mutation_RootAdd_Affiliate_CodeArgs = {
   code: Scalars['String']['input'];
   redirect_path?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+/** mutation root */
+export type Mutation_RootAssistant_Answer_PlanArgs = {
+  approve: Scalars['Boolean']['input'];
+  idempotency_key: Scalars['String']['input'];
+  plan_message_id: Scalars['uuid']['input'];
+  plan_revision?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+/** mutation root */
+export type Mutation_RootAssistant_Answer_ScheduleArgs = {
+  approve: Scalars['Boolean']['input'];
+  message_id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootAssistant_Cancel_TurnArgs = {
+  turn_id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootAssistant_Change_Step_FilesArgs = {
+  numbers: Array<Scalars['Int']['input']>;
+  plan_message_id: Scalars['uuid']['input'];
+  step: Scalars['String']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootAssistant_Change_Step_ModelArgs = {
+  model: Scalars['String']['input'];
+  plan_message_id: Scalars['uuid']['input'];
+  step: Scalars['String']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootAssistant_Edit_CheckpointArgs = {
+  approve: Scalars['Boolean']['input'];
+  approved_keyframe_urls?: InputMaybe<Array<Scalars['String']['input']>>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  plan_message_id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootAssistant_Edit_OverageArgs = {
+  additional_cap_mc?: InputMaybe<Scalars['Int']['input']>;
+  approve: Scalars['Boolean']['input'];
+  note?: InputMaybe<Scalars['String']['input']>;
+  plan_message_id: Scalars['uuid']['input'];
+  request_id: Scalars['String']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootAssistant_Patch_ProjectArgs = {
+  idempotency_key?: InputMaybe<Scalars['String']['input']>;
+  ops: Scalars['jsonb']['input'];
+  project_id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootAssistant_Rollback_ProjectArgs = {
+  idempotency_key?: InputMaybe<Scalars['String']['input']>;
+  project_id: Scalars['uuid']['input'];
+  version: Scalars['Int']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootAssistant_Run_ScheduleArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootAssistant_Save_ScheduleArgs = {
+  asset_ids?: InputMaybe<Array<Scalars['uuid']['input']>>;
+  at_time: Scalars['String']['input'];
+  cadence: Scalars['String']['input'];
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  max_month_mc: Scalars['Int']['input'];
+  max_run_mc: Scalars['Int']['input'];
+  month_day?: InputMaybe<Scalars['Int']['input']>;
+  task: Scalars['String']['input'];
+  timezone: Scalars['String']['input'];
+  title: Scalars['String']['input'];
+  weekday?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+/** mutation root */
+export type Mutation_RootAssistant_Send_MessageArgs = {
+  asset_ids?: InputMaybe<Array<Scalars['uuid']['input']>>;
+  conversation_id?: InputMaybe<Scalars['uuid']['input']>;
+  idempotency_key: Scalars['String']['input'];
+  references?: InputMaybe<Scalars['jsonb']['input']>;
+  style_kit_id?: InputMaybe<Scalars['uuid']['input']>;
+  text: Scalars['String']['input'];
+  unattended?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+/** mutation root */
+export type Mutation_RootAssistant_Set_Schedule_StatusArgs = {
+  id: Scalars['uuid']['input'];
+  status: Scalars['String']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootAssistant_Stop_PlanArgs = {
+  plan_message_id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootAssistant_TranscribeArgs = {
+  audio: Scalars['String']['input'];
+  mime_type: Scalars['String']['input'];
 };
 
 
@@ -2372,11 +4577,9 @@ export type Mutation_RootCreate_Auth_Handoff_CodeArgs = {
 export type Mutation_RootCreate_PaymentArgs = {
   attempt_id: Scalars['uuid']['input'];
   country?: InputMaybe<Scalars['String']['input']>;
-  credit_pack_slug?: InputMaybe<Scalars['String']['input']>;
+  credit_pack_slug: Scalars['String']['input'];
   currency_id?: InputMaybe<Scalars['String']['input']>;
-  plan_slug?: InputMaybe<Scalars['String']['input']>;
   provider: Scalars['String']['input'];
-  recurring_consent?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -2397,6 +4600,48 @@ export type Mutation_RootDelete_AssetArgs = {
 
 
 /** mutation root */
+export type Mutation_RootDelete_Assistant_MemoryArgs = {
+  where: Assistant_Memory_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Assistant_Memory_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Assistant_SchedulesArgs = {
+  where: Assistant_Schedules_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Assistant_Schedules_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_ConversationsArgs = {
+  where: Conversations_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Conversations_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Message_RatingsArgs = {
+  where: Message_Ratings_Bool_Exp;
+};
+
+
+/** mutation root */
 export type Mutation_RootDelete_NotificationsArgs = {
   where: Notifications_Bool_Exp;
 };
@@ -2404,6 +4649,30 @@ export type Mutation_RootDelete_NotificationsArgs = {
 
 /** mutation root */
 export type Mutation_RootDelete_Notifications_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_ProjectsArgs = {
+  where: Projects_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Projects_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Style_KitsArgs = {
+  where: Style_Kits_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootDelete_Style_Kits_By_PkArgs = {
   id: Scalars['uuid']['input'];
 };
 
@@ -2424,9 +4693,61 @@ export type Mutation_RootImport_Media_UrlArgs = {
 
 
 /** mutation root */
+export type Mutation_RootImprove_PromptArgs = {
+  mode?: InputMaybe<Scalars['String']['input']>;
+  model?: InputMaybe<Scalars['String']['input']>;
+  pipeline: Scalars['String']['input'];
+  references?: InputMaybe<Array<Scalars['String']['input']>>;
+  text: Scalars['String']['input'];
+};
+
+
+/** mutation root */
 export type Mutation_RootInit_Verification_FlowArgs = {
   email?: InputMaybe<Scalars['String']['input']>;
   force?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_Assistant_SettingsArgs = {
+  objects: Array<Assistant_Settings_Insert_Input>;
+  on_conflict?: InputMaybe<Assistant_Settings_On_Conflict>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_Assistant_Settings_OneArgs = {
+  object: Assistant_Settings_Insert_Input;
+  on_conflict?: InputMaybe<Assistant_Settings_On_Conflict>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_Message_RatingsArgs = {
+  objects: Array<Message_Ratings_Insert_Input>;
+  on_conflict?: InputMaybe<Message_Ratings_On_Conflict>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_Message_Ratings_OneArgs = {
+  object: Message_Ratings_Insert_Input;
+  on_conflict?: InputMaybe<Message_Ratings_On_Conflict>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_Style_KitsArgs = {
+  objects: Array<Style_Kits_Insert_Input>;
+  on_conflict?: InputMaybe<Style_Kits_On_Conflict>;
+};
+
+
+/** mutation root */
+export type Mutation_RootInsert_Style_Kits_OneArgs = {
+  object: Style_Kits_Insert_Input;
+  on_conflict?: InputMaybe<Style_Kits_On_Conflict>;
 };
 
 
@@ -2494,12 +4815,6 @@ export type Mutation_RootRevoke_Personal_Access_TokenArgs = {
 export type Mutation_RootRun_PipelineArgs = {
   input: Scalars['jsonb']['input'];
   pipeline_slug: Scalars['String']['input'];
-};
-
-
-/** mutation root */
-export type Mutation_RootSchedule_Subscription_Plan_ChangeArgs = {
-  plan_slug: Scalars['String']['input'];
 };
 
 
@@ -2572,6 +4887,73 @@ export type Mutation_RootUpdate_Assets_ManyArgs = {
 
 
 /** mutation root */
+export type Mutation_RootUpdate_Assistant_SchedulesArgs = {
+  _set?: InputMaybe<Assistant_Schedules_Set_Input>;
+  where: Assistant_Schedules_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Assistant_Schedules_By_PkArgs = {
+  _set?: InputMaybe<Assistant_Schedules_Set_Input>;
+  pk_columns: Assistant_Schedules_Pk_Columns_Input;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Assistant_Schedules_ManyArgs = {
+  updates: Array<Assistant_Schedules_Updates>;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Assistant_SettingsArgs = {
+  _inc?: InputMaybe<Assistant_Settings_Inc_Input>;
+  _set?: InputMaybe<Assistant_Settings_Set_Input>;
+  where: Assistant_Settings_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Assistant_Settings_ManyArgs = {
+  updates: Array<Assistant_Settings_Updates>;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_ConversationsArgs = {
+  _set?: InputMaybe<Conversations_Set_Input>;
+  where: Conversations_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Conversations_By_PkArgs = {
+  _set?: InputMaybe<Conversations_Set_Input>;
+  pk_columns: Conversations_Pk_Columns_Input;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Conversations_ManyArgs = {
+  updates: Array<Conversations_Updates>;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Message_RatingsArgs = {
+  _set?: InputMaybe<Message_Ratings_Set_Input>;
+  where: Message_Ratings_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Message_Ratings_ManyArgs = {
+  updates: Array<Message_Ratings_Updates>;
+};
+
+
+/** mutation root */
 export type Mutation_RootUpdate_NotificationsArgs = {
   _set?: InputMaybe<Notifications_Set_Input>;
   where: Notifications_Bool_Exp;
@@ -2608,6 +4990,36 @@ export type Mutation_RootUpdate_Pipeline_Runs_By_PkArgs = {
 /** mutation root */
 export type Mutation_RootUpdate_Pipeline_Runs_ManyArgs = {
   updates: Array<Pipeline_Runs_Updates>;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Style_KitsArgs = {
+  _append?: InputMaybe<Style_Kits_Append_Input>;
+  _delete_at_path?: InputMaybe<Style_Kits_Delete_At_Path_Input>;
+  _delete_elem?: InputMaybe<Style_Kits_Delete_Elem_Input>;
+  _delete_key?: InputMaybe<Style_Kits_Delete_Key_Input>;
+  _prepend?: InputMaybe<Style_Kits_Prepend_Input>;
+  _set?: InputMaybe<Style_Kits_Set_Input>;
+  where: Style_Kits_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Style_Kits_By_PkArgs = {
+  _append?: InputMaybe<Style_Kits_Append_Input>;
+  _delete_at_path?: InputMaybe<Style_Kits_Delete_At_Path_Input>;
+  _delete_elem?: InputMaybe<Style_Kits_Delete_Elem_Input>;
+  _delete_key?: InputMaybe<Style_Kits_Delete_Key_Input>;
+  _prepend?: InputMaybe<Style_Kits_Prepend_Input>;
+  _set?: InputMaybe<Style_Kits_Set_Input>;
+  pk_columns: Style_Kits_Pk_Columns_Input;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Style_Kits_ManyArgs = {
+  updates: Array<Style_Kits_Updates>;
 };
 
 /** columns and relationships of "notifications" */
@@ -2827,7 +5239,6 @@ export type Payment_Provider_Resolved_Row = {
   price_source?: Maybe<Scalars['String']['output']>;
   slug?: Maybe<Scalars['String']['output']>;
   sort_order?: Maybe<Scalars['Int']['output']>;
-  supports_recurring?: Maybe<Scalars['Boolean']['output']>;
 };
 
 /** Boolean expression to filter rows from the table "payment_provider_resolved_row". All fields are combined with a logical 'AND'. */
@@ -2842,7 +5253,6 @@ export type Payment_Provider_Resolved_Row_Bool_Exp = {
   price_source?: InputMaybe<String_Comparison_Exp>;
   slug?: InputMaybe<String_Comparison_Exp>;
   sort_order?: InputMaybe<Int_Comparison_Exp>;
-  supports_recurring?: InputMaybe<Boolean_Comparison_Exp>;
 };
 
 /** Ordering options when selecting data from "payment_provider_resolved_row". */
@@ -2854,7 +5264,6 @@ export type Payment_Provider_Resolved_Row_Order_By = {
   price_source?: InputMaybe<Order_By>;
   slug?: InputMaybe<Order_By>;
   sort_order?: InputMaybe<Order_By>;
-  supports_recurring?: InputMaybe<Order_By>;
 };
 
 /** select columns of table "payment_provider_resolved_row" */
@@ -2872,9 +5281,7 @@ export enum Payment_Provider_Resolved_Row_Select_Column {
   /** column name */
   Slug = 'slug',
   /** column name */
-  SortOrder = 'sort_order',
-  /** column name */
-  SupportsRecurring = 'supports_recurring'
+  SortOrder = 'sort_order'
 }
 
 /** Streaming cursor of the table "payment_provider_resolved_row" */
@@ -2894,7 +5301,6 @@ export type Payment_Provider_Resolved_Row_Stream_Cursor_Value_Input = {
   price_source?: InputMaybe<Scalars['String']['input']>;
   slug?: InputMaybe<Scalars['String']['input']>;
   sort_order?: InputMaybe<Scalars['Int']['input']>;
-  supports_recurring?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 /** columns and relationships of "payment_providers" */
@@ -2909,8 +5315,6 @@ export type Payment_Providers = {
   price_source: Scalars['String']['output'];
   slug: Scalars['String']['output'];
   sort_order: Scalars['Int']['output'];
-  /** Provider integration can automatically renew subscriptions. One-time packs do not require this capability. */
-  supports_recurring: Scalars['Boolean']['output'];
 };
 
 /** Boolean expression to filter rows from the table "payment_providers". All fields are combined with a logical 'AND'. */
@@ -2926,7 +5330,6 @@ export type Payment_Providers_Bool_Exp = {
   price_source?: InputMaybe<String_Comparison_Exp>;
   slug?: InputMaybe<String_Comparison_Exp>;
   sort_order?: InputMaybe<Int_Comparison_Exp>;
-  supports_recurring?: InputMaybe<Boolean_Comparison_Exp>;
 };
 
 /** Ordering options when selecting data from "payment_providers". */
@@ -2939,7 +5342,6 @@ export type Payment_Providers_Order_By = {
   price_source?: InputMaybe<Order_By>;
   slug?: InputMaybe<Order_By>;
   sort_order?: InputMaybe<Order_By>;
-  supports_recurring?: InputMaybe<Order_By>;
 };
 
 /** select columns of table "payment_providers" */
@@ -2959,9 +5361,7 @@ export enum Payment_Providers_Select_Column {
   /** column name */
   Slug = 'slug',
   /** column name */
-  SortOrder = 'sort_order',
-  /** column name */
-  SupportsRecurring = 'supports_recurring'
+  SortOrder = 'sort_order'
 }
 
 /** Streaming cursor of the table "payment_providers" */
@@ -2983,8 +5383,6 @@ export type Payment_Providers_Stream_Cursor_Value_Input = {
   price_source?: InputMaybe<Scalars['String']['input']>;
   slug?: InputMaybe<Scalars['String']['input']>;
   sort_order?: InputMaybe<Scalars['Int']['input']>;
-  /** Provider integration can automatically renew subscriptions. One-time packs do not require this capability. */
-  supports_recurring?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 /** columns and relationships of "personal_access_tokens" */
@@ -3239,344 +5637,6 @@ export type Personal_Access_Tokens_Variance_Fields = {
   window_used_mc?: Maybe<Scalars['Float']['output']>;
 };
 
-/** columns and relationships of "pipeline_examples" */
-export type Pipeline_Examples = {
-  __typename?: 'pipeline_examples';
-  caption?: Maybe<Scalars['String']['output']>;
-  content?: Maybe<Scalars['String']['output']>;
-  created_at: Scalars['timestamptz']['output'];
-  id: Scalars['uuid']['output'];
-  input_kind?: Maybe<Scalars['String']['output']>;
-  input_url?: Maybe<Scalars['String']['output']>;
-  inputs?: Maybe<Scalars['jsonb']['output']>;
-  is_active: Scalars['Boolean']['output'];
-  /** An object relationship */
-  model?: Maybe<Models>;
-  model_slug?: Maybe<Scalars['String']['output']>;
-  output_kind: Scalars['String']['output'];
-  output_url?: Maybe<Scalars['String']['output']>;
-  /** An object relationship */
-  pipeline: Pipelines;
-  pipeline_id: Scalars['uuid']['output'];
-  sort_order: Scalars['Int']['output'];
-  thumbnail_url?: Maybe<Scalars['String']['output']>;
-  title: Scalars['String']['output'];
-  /** An array relationship */
-  translations: Array<Pipeline_Examples_Translations>;
-  updated_at: Scalars['timestamptz']['output'];
-};
-
-
-/** columns and relationships of "pipeline_examples" */
-export type Pipeline_ExamplesInputsArgs = {
-  path?: InputMaybe<Scalars['String']['input']>;
-};
-
-
-/** columns and relationships of "pipeline_examples" */
-export type Pipeline_ExamplesTranslationsArgs = {
-  distinct_on?: InputMaybe<Array<Pipeline_Examples_Translations_Select_Column>>;
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Pipeline_Examples_Translations_Order_By>>;
-  where?: InputMaybe<Pipeline_Examples_Translations_Bool_Exp>;
-};
-
-/** order by aggregate values of table "pipeline_examples" */
-export type Pipeline_Examples_Aggregate_Order_By = {
-  avg?: InputMaybe<Pipeline_Examples_Avg_Order_By>;
-  count?: InputMaybe<Order_By>;
-  max?: InputMaybe<Pipeline_Examples_Max_Order_By>;
-  min?: InputMaybe<Pipeline_Examples_Min_Order_By>;
-  stddev?: InputMaybe<Pipeline_Examples_Stddev_Order_By>;
-  stddev_pop?: InputMaybe<Pipeline_Examples_Stddev_Pop_Order_By>;
-  stddev_samp?: InputMaybe<Pipeline_Examples_Stddev_Samp_Order_By>;
-  sum?: InputMaybe<Pipeline_Examples_Sum_Order_By>;
-  var_pop?: InputMaybe<Pipeline_Examples_Var_Pop_Order_By>;
-  var_samp?: InputMaybe<Pipeline_Examples_Var_Samp_Order_By>;
-  variance?: InputMaybe<Pipeline_Examples_Variance_Order_By>;
-};
-
-/** order by avg() on columns of table "pipeline_examples" */
-export type Pipeline_Examples_Avg_Order_By = {
-  sort_order?: InputMaybe<Order_By>;
-};
-
-/** Boolean expression to filter rows from the table "pipeline_examples". All fields are combined with a logical 'AND'. */
-export type Pipeline_Examples_Bool_Exp = {
-  _and?: InputMaybe<Array<Pipeline_Examples_Bool_Exp>>;
-  _not?: InputMaybe<Pipeline_Examples_Bool_Exp>;
-  _or?: InputMaybe<Array<Pipeline_Examples_Bool_Exp>>;
-  caption?: InputMaybe<String_Comparison_Exp>;
-  content?: InputMaybe<String_Comparison_Exp>;
-  created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
-  id?: InputMaybe<Uuid_Comparison_Exp>;
-  input_kind?: InputMaybe<String_Comparison_Exp>;
-  input_url?: InputMaybe<String_Comparison_Exp>;
-  inputs?: InputMaybe<Jsonb_Comparison_Exp>;
-  is_active?: InputMaybe<Boolean_Comparison_Exp>;
-  model?: InputMaybe<Models_Bool_Exp>;
-  model_slug?: InputMaybe<String_Comparison_Exp>;
-  output_kind?: InputMaybe<String_Comparison_Exp>;
-  output_url?: InputMaybe<String_Comparison_Exp>;
-  pipeline?: InputMaybe<Pipelines_Bool_Exp>;
-  pipeline_id?: InputMaybe<Uuid_Comparison_Exp>;
-  sort_order?: InputMaybe<Int_Comparison_Exp>;
-  thumbnail_url?: InputMaybe<String_Comparison_Exp>;
-  title?: InputMaybe<String_Comparison_Exp>;
-  translations?: InputMaybe<Pipeline_Examples_Translations_Bool_Exp>;
-  updated_at?: InputMaybe<Timestamptz_Comparison_Exp>;
-};
-
-/** order by max() on columns of table "pipeline_examples" */
-export type Pipeline_Examples_Max_Order_By = {
-  caption?: InputMaybe<Order_By>;
-  content?: InputMaybe<Order_By>;
-  created_at?: InputMaybe<Order_By>;
-  id?: InputMaybe<Order_By>;
-  input_kind?: InputMaybe<Order_By>;
-  input_url?: InputMaybe<Order_By>;
-  model_slug?: InputMaybe<Order_By>;
-  output_kind?: InputMaybe<Order_By>;
-  output_url?: InputMaybe<Order_By>;
-  pipeline_id?: InputMaybe<Order_By>;
-  sort_order?: InputMaybe<Order_By>;
-  thumbnail_url?: InputMaybe<Order_By>;
-  title?: InputMaybe<Order_By>;
-  updated_at?: InputMaybe<Order_By>;
-};
-
-/** order by min() on columns of table "pipeline_examples" */
-export type Pipeline_Examples_Min_Order_By = {
-  caption?: InputMaybe<Order_By>;
-  content?: InputMaybe<Order_By>;
-  created_at?: InputMaybe<Order_By>;
-  id?: InputMaybe<Order_By>;
-  input_kind?: InputMaybe<Order_By>;
-  input_url?: InputMaybe<Order_By>;
-  model_slug?: InputMaybe<Order_By>;
-  output_kind?: InputMaybe<Order_By>;
-  output_url?: InputMaybe<Order_By>;
-  pipeline_id?: InputMaybe<Order_By>;
-  sort_order?: InputMaybe<Order_By>;
-  thumbnail_url?: InputMaybe<Order_By>;
-  title?: InputMaybe<Order_By>;
-  updated_at?: InputMaybe<Order_By>;
-};
-
-/** Ordering options when selecting data from "pipeline_examples". */
-export type Pipeline_Examples_Order_By = {
-  caption?: InputMaybe<Order_By>;
-  content?: InputMaybe<Order_By>;
-  created_at?: InputMaybe<Order_By>;
-  id?: InputMaybe<Order_By>;
-  input_kind?: InputMaybe<Order_By>;
-  input_url?: InputMaybe<Order_By>;
-  inputs?: InputMaybe<Order_By>;
-  is_active?: InputMaybe<Order_By>;
-  model?: InputMaybe<Models_Order_By>;
-  model_slug?: InputMaybe<Order_By>;
-  output_kind?: InputMaybe<Order_By>;
-  output_url?: InputMaybe<Order_By>;
-  pipeline?: InputMaybe<Pipelines_Order_By>;
-  pipeline_id?: InputMaybe<Order_By>;
-  sort_order?: InputMaybe<Order_By>;
-  thumbnail_url?: InputMaybe<Order_By>;
-  title?: InputMaybe<Order_By>;
-  translations_aggregate?: InputMaybe<Pipeline_Examples_Translations_Aggregate_Order_By>;
-  updated_at?: InputMaybe<Order_By>;
-};
-
-/** select columns of table "pipeline_examples" */
-export enum Pipeline_Examples_Select_Column {
-  /** column name */
-  Caption = 'caption',
-  /** column name */
-  Content = 'content',
-  /** column name */
-  CreatedAt = 'created_at',
-  /** column name */
-  Id = 'id',
-  /** column name */
-  InputKind = 'input_kind',
-  /** column name */
-  InputUrl = 'input_url',
-  /** column name */
-  Inputs = 'inputs',
-  /** column name */
-  IsActive = 'is_active',
-  /** column name */
-  ModelSlug = 'model_slug',
-  /** column name */
-  OutputKind = 'output_kind',
-  /** column name */
-  OutputUrl = 'output_url',
-  /** column name */
-  PipelineId = 'pipeline_id',
-  /** column name */
-  SortOrder = 'sort_order',
-  /** column name */
-  ThumbnailUrl = 'thumbnail_url',
-  /** column name */
-  Title = 'title',
-  /** column name */
-  UpdatedAt = 'updated_at'
-}
-
-/** order by stddev() on columns of table "pipeline_examples" */
-export type Pipeline_Examples_Stddev_Order_By = {
-  sort_order?: InputMaybe<Order_By>;
-};
-
-/** order by stddev_pop() on columns of table "pipeline_examples" */
-export type Pipeline_Examples_Stddev_Pop_Order_By = {
-  sort_order?: InputMaybe<Order_By>;
-};
-
-/** order by stddev_samp() on columns of table "pipeline_examples" */
-export type Pipeline_Examples_Stddev_Samp_Order_By = {
-  sort_order?: InputMaybe<Order_By>;
-};
-
-/** Streaming cursor of the table "pipeline_examples" */
-export type Pipeline_Examples_Stream_Cursor_Input = {
-  /** Stream column input with initial value */
-  initial_value: Pipeline_Examples_Stream_Cursor_Value_Input;
-  /** cursor ordering */
-  ordering?: InputMaybe<Cursor_Ordering>;
-};
-
-/** Initial value of the column from where the streaming should start */
-export type Pipeline_Examples_Stream_Cursor_Value_Input = {
-  caption?: InputMaybe<Scalars['String']['input']>;
-  content?: InputMaybe<Scalars['String']['input']>;
-  created_at?: InputMaybe<Scalars['timestamptz']['input']>;
-  id?: InputMaybe<Scalars['uuid']['input']>;
-  input_kind?: InputMaybe<Scalars['String']['input']>;
-  input_url?: InputMaybe<Scalars['String']['input']>;
-  inputs?: InputMaybe<Scalars['jsonb']['input']>;
-  is_active?: InputMaybe<Scalars['Boolean']['input']>;
-  model_slug?: InputMaybe<Scalars['String']['input']>;
-  output_kind?: InputMaybe<Scalars['String']['input']>;
-  output_url?: InputMaybe<Scalars['String']['input']>;
-  pipeline_id?: InputMaybe<Scalars['uuid']['input']>;
-  sort_order?: InputMaybe<Scalars['Int']['input']>;
-  thumbnail_url?: InputMaybe<Scalars['String']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
-  updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
-};
-
-/** order by sum() on columns of table "pipeline_examples" */
-export type Pipeline_Examples_Sum_Order_By = {
-  sort_order?: InputMaybe<Order_By>;
-};
-
-/** columns and relationships of "pipeline_examples_translations" */
-export type Pipeline_Examples_Translations = {
-  __typename?: 'pipeline_examples_translations';
-  caption?: Maybe<Scalars['String']['output']>;
-  /** An object relationship */
-  example: Pipeline_Examples;
-  example_id: Scalars['uuid']['output'];
-  locale: Scalars['String']['output'];
-  title?: Maybe<Scalars['String']['output']>;
-  updated_at: Scalars['timestamptz']['output'];
-};
-
-/** order by aggregate values of table "pipeline_examples_translations" */
-export type Pipeline_Examples_Translations_Aggregate_Order_By = {
-  count?: InputMaybe<Order_By>;
-  max?: InputMaybe<Pipeline_Examples_Translations_Max_Order_By>;
-  min?: InputMaybe<Pipeline_Examples_Translations_Min_Order_By>;
-};
-
-/** Boolean expression to filter rows from the table "pipeline_examples_translations". All fields are combined with a logical 'AND'. */
-export type Pipeline_Examples_Translations_Bool_Exp = {
-  _and?: InputMaybe<Array<Pipeline_Examples_Translations_Bool_Exp>>;
-  _not?: InputMaybe<Pipeline_Examples_Translations_Bool_Exp>;
-  _or?: InputMaybe<Array<Pipeline_Examples_Translations_Bool_Exp>>;
-  caption?: InputMaybe<String_Comparison_Exp>;
-  example?: InputMaybe<Pipeline_Examples_Bool_Exp>;
-  example_id?: InputMaybe<Uuid_Comparison_Exp>;
-  locale?: InputMaybe<String_Comparison_Exp>;
-  title?: InputMaybe<String_Comparison_Exp>;
-  updated_at?: InputMaybe<Timestamptz_Comparison_Exp>;
-};
-
-/** order by max() on columns of table "pipeline_examples_translations" */
-export type Pipeline_Examples_Translations_Max_Order_By = {
-  caption?: InputMaybe<Order_By>;
-  example_id?: InputMaybe<Order_By>;
-  locale?: InputMaybe<Order_By>;
-  title?: InputMaybe<Order_By>;
-  updated_at?: InputMaybe<Order_By>;
-};
-
-/** order by min() on columns of table "pipeline_examples_translations" */
-export type Pipeline_Examples_Translations_Min_Order_By = {
-  caption?: InputMaybe<Order_By>;
-  example_id?: InputMaybe<Order_By>;
-  locale?: InputMaybe<Order_By>;
-  title?: InputMaybe<Order_By>;
-  updated_at?: InputMaybe<Order_By>;
-};
-
-/** Ordering options when selecting data from "pipeline_examples_translations". */
-export type Pipeline_Examples_Translations_Order_By = {
-  caption?: InputMaybe<Order_By>;
-  example?: InputMaybe<Pipeline_Examples_Order_By>;
-  example_id?: InputMaybe<Order_By>;
-  locale?: InputMaybe<Order_By>;
-  title?: InputMaybe<Order_By>;
-  updated_at?: InputMaybe<Order_By>;
-};
-
-/** select columns of table "pipeline_examples_translations" */
-export enum Pipeline_Examples_Translations_Select_Column {
-  /** column name */
-  Caption = 'caption',
-  /** column name */
-  ExampleId = 'example_id',
-  /** column name */
-  Locale = 'locale',
-  /** column name */
-  Title = 'title',
-  /** column name */
-  UpdatedAt = 'updated_at'
-}
-
-/** Streaming cursor of the table "pipeline_examples_translations" */
-export type Pipeline_Examples_Translations_Stream_Cursor_Input = {
-  /** Stream column input with initial value */
-  initial_value: Pipeline_Examples_Translations_Stream_Cursor_Value_Input;
-  /** cursor ordering */
-  ordering?: InputMaybe<Cursor_Ordering>;
-};
-
-/** Initial value of the column from where the streaming should start */
-export type Pipeline_Examples_Translations_Stream_Cursor_Value_Input = {
-  caption?: InputMaybe<Scalars['String']['input']>;
-  example_id?: InputMaybe<Scalars['uuid']['input']>;
-  locale?: InputMaybe<Scalars['String']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
-  updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
-};
-
-/** order by var_pop() on columns of table "pipeline_examples" */
-export type Pipeline_Examples_Var_Pop_Order_By = {
-  sort_order?: InputMaybe<Order_By>;
-};
-
-/** order by var_samp() on columns of table "pipeline_examples" */
-export type Pipeline_Examples_Var_Samp_Order_By = {
-  sort_order?: InputMaybe<Order_By>;
-};
-
-/** order by variance() on columns of table "pipeline_examples" */
-export type Pipeline_Examples_Variance_Order_By = {
-  sort_order?: InputMaybe<Order_By>;
-};
-
 /** columns and relationships of "pipeline_models" */
 export type Pipeline_Models = {
   __typename?: 'pipeline_models';
@@ -3732,8 +5792,167 @@ export type Pipeline_Models_Variance_Order_By = {
   sort_order?: InputMaybe<Order_By>;
 };
 
+/** columns and relationships of "pipeline_parameter_aliases" */
+export type Pipeline_Parameter_Aliases = {
+  __typename?: 'pipeline_parameter_aliases';
+  alias: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  number_scale?: Maybe<Scalars['numeric']['output']>;
+  numeric_string: Scalars['Boolean']['output'];
+  /** An object relationship */
+  pipeline: Pipelines;
+  pipeline_slug: Scalars['String']['output'];
+  side: Scalars['String']['output'];
+  value_map?: Maybe<Scalars['jsonb']['output']>;
+};
+
+
+/** columns and relationships of "pipeline_parameter_aliases" */
+export type Pipeline_Parameter_AliasesValue_MapArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** order by aggregate values of table "pipeline_parameter_aliases" */
+export type Pipeline_Parameter_Aliases_Aggregate_Order_By = {
+  avg?: InputMaybe<Pipeline_Parameter_Aliases_Avg_Order_By>;
+  count?: InputMaybe<Order_By>;
+  max?: InputMaybe<Pipeline_Parameter_Aliases_Max_Order_By>;
+  min?: InputMaybe<Pipeline_Parameter_Aliases_Min_Order_By>;
+  stddev?: InputMaybe<Pipeline_Parameter_Aliases_Stddev_Order_By>;
+  stddev_pop?: InputMaybe<Pipeline_Parameter_Aliases_Stddev_Pop_Order_By>;
+  stddev_samp?: InputMaybe<Pipeline_Parameter_Aliases_Stddev_Samp_Order_By>;
+  sum?: InputMaybe<Pipeline_Parameter_Aliases_Sum_Order_By>;
+  var_pop?: InputMaybe<Pipeline_Parameter_Aliases_Var_Pop_Order_By>;
+  var_samp?: InputMaybe<Pipeline_Parameter_Aliases_Var_Samp_Order_By>;
+  variance?: InputMaybe<Pipeline_Parameter_Aliases_Variance_Order_By>;
+};
+
+/** order by avg() on columns of table "pipeline_parameter_aliases" */
+export type Pipeline_Parameter_Aliases_Avg_Order_By = {
+  number_scale?: InputMaybe<Order_By>;
+};
+
+/** Boolean expression to filter rows from the table "pipeline_parameter_aliases". All fields are combined with a logical 'AND'. */
+export type Pipeline_Parameter_Aliases_Bool_Exp = {
+  _and?: InputMaybe<Array<Pipeline_Parameter_Aliases_Bool_Exp>>;
+  _not?: InputMaybe<Pipeline_Parameter_Aliases_Bool_Exp>;
+  _or?: InputMaybe<Array<Pipeline_Parameter_Aliases_Bool_Exp>>;
+  alias?: InputMaybe<String_Comparison_Exp>;
+  name?: InputMaybe<String_Comparison_Exp>;
+  number_scale?: InputMaybe<Numeric_Comparison_Exp>;
+  numeric_string?: InputMaybe<Boolean_Comparison_Exp>;
+  pipeline?: InputMaybe<Pipelines_Bool_Exp>;
+  pipeline_slug?: InputMaybe<String_Comparison_Exp>;
+  side?: InputMaybe<String_Comparison_Exp>;
+  value_map?: InputMaybe<Jsonb_Comparison_Exp>;
+};
+
+/** order by max() on columns of table "pipeline_parameter_aliases" */
+export type Pipeline_Parameter_Aliases_Max_Order_By = {
+  alias?: InputMaybe<Order_By>;
+  name?: InputMaybe<Order_By>;
+  number_scale?: InputMaybe<Order_By>;
+  pipeline_slug?: InputMaybe<Order_By>;
+  side?: InputMaybe<Order_By>;
+};
+
+/** order by min() on columns of table "pipeline_parameter_aliases" */
+export type Pipeline_Parameter_Aliases_Min_Order_By = {
+  alias?: InputMaybe<Order_By>;
+  name?: InputMaybe<Order_By>;
+  number_scale?: InputMaybe<Order_By>;
+  pipeline_slug?: InputMaybe<Order_By>;
+  side?: InputMaybe<Order_By>;
+};
+
+/** Ordering options when selecting data from "pipeline_parameter_aliases". */
+export type Pipeline_Parameter_Aliases_Order_By = {
+  alias?: InputMaybe<Order_By>;
+  name?: InputMaybe<Order_By>;
+  number_scale?: InputMaybe<Order_By>;
+  numeric_string?: InputMaybe<Order_By>;
+  pipeline?: InputMaybe<Pipelines_Order_By>;
+  pipeline_slug?: InputMaybe<Order_By>;
+  side?: InputMaybe<Order_By>;
+  value_map?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "pipeline_parameter_aliases" */
+export enum Pipeline_Parameter_Aliases_Select_Column {
+  /** column name */
+  Alias = 'alias',
+  /** column name */
+  Name = 'name',
+  /** column name */
+  NumberScale = 'number_scale',
+  /** column name */
+  NumericString = 'numeric_string',
+  /** column name */
+  PipelineSlug = 'pipeline_slug',
+  /** column name */
+  Side = 'side',
+  /** column name */
+  ValueMap = 'value_map'
+}
+
+/** order by stddev() on columns of table "pipeline_parameter_aliases" */
+export type Pipeline_Parameter_Aliases_Stddev_Order_By = {
+  number_scale?: InputMaybe<Order_By>;
+};
+
+/** order by stddev_pop() on columns of table "pipeline_parameter_aliases" */
+export type Pipeline_Parameter_Aliases_Stddev_Pop_Order_By = {
+  number_scale?: InputMaybe<Order_By>;
+};
+
+/** order by stddev_samp() on columns of table "pipeline_parameter_aliases" */
+export type Pipeline_Parameter_Aliases_Stddev_Samp_Order_By = {
+  number_scale?: InputMaybe<Order_By>;
+};
+
+/** Streaming cursor of the table "pipeline_parameter_aliases" */
+export type Pipeline_Parameter_Aliases_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Pipeline_Parameter_Aliases_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Pipeline_Parameter_Aliases_Stream_Cursor_Value_Input = {
+  alias?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  number_scale?: InputMaybe<Scalars['numeric']['input']>;
+  numeric_string?: InputMaybe<Scalars['Boolean']['input']>;
+  pipeline_slug?: InputMaybe<Scalars['String']['input']>;
+  side?: InputMaybe<Scalars['String']['input']>;
+  value_map?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** order by sum() on columns of table "pipeline_parameter_aliases" */
+export type Pipeline_Parameter_Aliases_Sum_Order_By = {
+  number_scale?: InputMaybe<Order_By>;
+};
+
+/** order by var_pop() on columns of table "pipeline_parameter_aliases" */
+export type Pipeline_Parameter_Aliases_Var_Pop_Order_By = {
+  number_scale?: InputMaybe<Order_By>;
+};
+
+/** order by var_samp() on columns of table "pipeline_parameter_aliases" */
+export type Pipeline_Parameter_Aliases_Var_Samp_Order_By = {
+  number_scale?: InputMaybe<Order_By>;
+};
+
+/** order by variance() on columns of table "pipeline_parameter_aliases" */
+export type Pipeline_Parameter_Aliases_Variance_Order_By = {
+  number_scale?: InputMaybe<Order_By>;
+};
+
 export type Pipeline_Pricing_Row = {
   __typename?: 'pipeline_pricing_row';
+  /** True for a pipeline charged for what a run uses, whose price is not known before it runs: from_mc is then what a run usually costs, and to_mc the most one can cost. */
+  estimate_is_partial: Scalars['Boolean']['output'];
   from_mc: Scalars['Int']['output'];
   metered: Scalars['Boolean']['output'];
   slug: Scalars['String']['output'];
@@ -3744,26 +5963,36 @@ export type Pipeline_Pricing_Row = {
 export type Pipeline_Runs = {
   __typename?: 'pipeline_runs';
   agent_actual_credits_mc?: Maybe<Scalars['Int']['output']>;
-  /** An array relationship */
-  assets: Array<Assets>;
-  /** An aggregate relationship */
-  assets_aggregate: Assets_Aggregate;
+  /** A computed field, executes function "pipeline_run_assets_resolved" */
+  assets?: Maybe<Array<Assets>>;
   completed_at?: Maybe<Scalars['timestamptz']['output']>;
+  /** An object relationship */
+  conversation?: Maybe<Conversations>;
+  conversation_id?: Maybe<Scalars['uuid']['output']>;
   created_at: Scalars['timestamptz']['output'];
   credits_charged?: Maybe<Scalars['Int']['output']>;
+  envelope_breakdown?: Maybe<Scalars['jsonb']['output']>;
+  envelope_checkpoint_stage?: Maybe<Scalars['String']['output']>;
   error_message?: Maybe<Scalars['String']['output']>;
   id: Scalars['uuid']['output'];
   input: Scalars['jsonb']['output'];
+  /** Whether a run is of an internal pipeline: a step of a chat, which the chat shows, and no run of the person's own. */
+  internal?: Maybe<Scalars['Boolean']['output']>;
   output?: Maybe<Scalars['jsonb']['output']>;
   parent_run_id?: Maybe<Scalars['uuid']['output']>;
   /** An object relationship */
   pipeline: Pipelines;
   pipeline_id: Scalars['uuid']['output'];
+  /** The name of the pipeline a run ran, also after it left the catalogue; null for an internal pipeline. */
+  pipeline_name?: Maybe<Scalars['String']['output']>;
+  plan_message_id?: Maybe<Scalars['uuid']['output']>;
+  plan_step?: Maybe<Scalars['String']['output']>;
   share_token?: Maybe<Scalars['uuid']['output']>;
   share_watermark: Scalars['Boolean']['output'];
   started_at?: Maybe<Scalars['timestamptz']['output']>;
   status: Scalars['String']['output'];
   temporal_workflow_id?: Maybe<Scalars['String']['output']>;
+  turn_id?: Maybe<Scalars['uuid']['output']>;
   /** An object relationship */
   user: Users;
   workflow_execution?: Maybe<Executions_Visibility>;
@@ -3781,12 +6010,8 @@ export type Pipeline_RunsAssetsArgs = {
 
 
 /** columns and relationships of "pipeline_runs" */
-export type Pipeline_RunsAssets_AggregateArgs = {
-  distinct_on?: InputMaybe<Array<Assets_Select_Column>>;
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Assets_Order_By>>;
-  where?: InputMaybe<Assets_Bool_Exp>;
+export type Pipeline_RunsEnvelope_BreakdownArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -3845,22 +6070,30 @@ export type Pipeline_Runs_Bool_Exp = {
   _or?: InputMaybe<Array<Pipeline_Runs_Bool_Exp>>;
   agent_actual_credits_mc?: InputMaybe<Int_Comparison_Exp>;
   assets?: InputMaybe<Assets_Bool_Exp>;
-  assets_aggregate?: InputMaybe<Assets_Aggregate_Bool_Exp>;
   completed_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  conversation?: InputMaybe<Conversations_Bool_Exp>;
+  conversation_id?: InputMaybe<Uuid_Comparison_Exp>;
   created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
   credits_charged?: InputMaybe<Int_Comparison_Exp>;
+  envelope_breakdown?: InputMaybe<Jsonb_Comparison_Exp>;
+  envelope_checkpoint_stage?: InputMaybe<String_Comparison_Exp>;
   error_message?: InputMaybe<String_Comparison_Exp>;
   id?: InputMaybe<Uuid_Comparison_Exp>;
   input?: InputMaybe<Jsonb_Comparison_Exp>;
+  internal?: InputMaybe<Boolean_Comparison_Exp>;
   output?: InputMaybe<Jsonb_Comparison_Exp>;
   parent_run_id?: InputMaybe<Uuid_Comparison_Exp>;
   pipeline?: InputMaybe<Pipelines_Bool_Exp>;
   pipeline_id?: InputMaybe<Uuid_Comparison_Exp>;
+  pipeline_name?: InputMaybe<String_Comparison_Exp>;
+  plan_message_id?: InputMaybe<Uuid_Comparison_Exp>;
+  plan_step?: InputMaybe<String_Comparison_Exp>;
   share_token?: InputMaybe<Uuid_Comparison_Exp>;
   share_watermark?: InputMaybe<Boolean_Comparison_Exp>;
   started_at?: InputMaybe<Timestamptz_Comparison_Exp>;
   status?: InputMaybe<String_Comparison_Exp>;
   temporal_workflow_id?: InputMaybe<String_Comparison_Exp>;
+  turn_id?: InputMaybe<Uuid_Comparison_Exp>;
   user?: InputMaybe<Users_Bool_Exp>;
 };
 
@@ -3869,16 +6102,23 @@ export type Pipeline_Runs_Max_Fields = {
   __typename?: 'pipeline_runs_max_fields';
   agent_actual_credits_mc?: Maybe<Scalars['Int']['output']>;
   completed_at?: Maybe<Scalars['timestamptz']['output']>;
+  conversation_id?: Maybe<Scalars['uuid']['output']>;
   created_at?: Maybe<Scalars['timestamptz']['output']>;
   credits_charged?: Maybe<Scalars['Int']['output']>;
+  envelope_checkpoint_stage?: Maybe<Scalars['String']['output']>;
   error_message?: Maybe<Scalars['String']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
   parent_run_id?: Maybe<Scalars['uuid']['output']>;
   pipeline_id?: Maybe<Scalars['uuid']['output']>;
+  /** The name of the pipeline a run ran, also after it left the catalogue; null for an internal pipeline. */
+  pipeline_name?: Maybe<Scalars['String']['output']>;
+  plan_message_id?: Maybe<Scalars['uuid']['output']>;
+  plan_step?: Maybe<Scalars['String']['output']>;
   share_token?: Maybe<Scalars['uuid']['output']>;
   started_at?: Maybe<Scalars['timestamptz']['output']>;
   status?: Maybe<Scalars['String']['output']>;
   temporal_workflow_id?: Maybe<Scalars['String']['output']>;
+  turn_id?: Maybe<Scalars['uuid']['output']>;
 };
 
 /** aggregate min on columns */
@@ -3886,16 +6126,23 @@ export type Pipeline_Runs_Min_Fields = {
   __typename?: 'pipeline_runs_min_fields';
   agent_actual_credits_mc?: Maybe<Scalars['Int']['output']>;
   completed_at?: Maybe<Scalars['timestamptz']['output']>;
+  conversation_id?: Maybe<Scalars['uuid']['output']>;
   created_at?: Maybe<Scalars['timestamptz']['output']>;
   credits_charged?: Maybe<Scalars['Int']['output']>;
+  envelope_checkpoint_stage?: Maybe<Scalars['String']['output']>;
   error_message?: Maybe<Scalars['String']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
   parent_run_id?: Maybe<Scalars['uuid']['output']>;
   pipeline_id?: Maybe<Scalars['uuid']['output']>;
+  /** The name of the pipeline a run ran, also after it left the catalogue; null for an internal pipeline. */
+  pipeline_name?: Maybe<Scalars['String']['output']>;
+  plan_message_id?: Maybe<Scalars['uuid']['output']>;
+  plan_step?: Maybe<Scalars['String']['output']>;
   share_token?: Maybe<Scalars['uuid']['output']>;
   started_at?: Maybe<Scalars['timestamptz']['output']>;
   status?: Maybe<Scalars['String']['output']>;
   temporal_workflow_id?: Maybe<Scalars['String']['output']>;
+  turn_id?: Maybe<Scalars['uuid']['output']>;
 };
 
 /** response of any mutation on the table "pipeline_runs" */
@@ -3912,20 +6159,29 @@ export type Pipeline_Runs_Order_By = {
   agent_actual_credits_mc?: InputMaybe<Order_By>;
   assets_aggregate?: InputMaybe<Assets_Aggregate_Order_By>;
   completed_at?: InputMaybe<Order_By>;
+  conversation?: InputMaybe<Conversations_Order_By>;
+  conversation_id?: InputMaybe<Order_By>;
   created_at?: InputMaybe<Order_By>;
   credits_charged?: InputMaybe<Order_By>;
+  envelope_breakdown?: InputMaybe<Order_By>;
+  envelope_checkpoint_stage?: InputMaybe<Order_By>;
   error_message?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
   input?: InputMaybe<Order_By>;
+  internal?: InputMaybe<Order_By>;
   output?: InputMaybe<Order_By>;
   parent_run_id?: InputMaybe<Order_By>;
   pipeline?: InputMaybe<Pipelines_Order_By>;
   pipeline_id?: InputMaybe<Order_By>;
+  pipeline_name?: InputMaybe<Order_By>;
+  plan_message_id?: InputMaybe<Order_By>;
+  plan_step?: InputMaybe<Order_By>;
   share_token?: InputMaybe<Order_By>;
   share_watermark?: InputMaybe<Order_By>;
   started_at?: InputMaybe<Order_By>;
   status?: InputMaybe<Order_By>;
   temporal_workflow_id?: InputMaybe<Order_By>;
+  turn_id?: InputMaybe<Order_By>;
   user?: InputMaybe<Users_Order_By>;
 };
 
@@ -3941,9 +6197,15 @@ export enum Pipeline_Runs_Select_Column {
   /** column name */
   CompletedAt = 'completed_at',
   /** column name */
+  ConversationId = 'conversation_id',
+  /** column name */
   CreatedAt = 'created_at',
   /** column name */
   CreditsCharged = 'credits_charged',
+  /** column name */
+  EnvelopeBreakdown = 'envelope_breakdown',
+  /** column name */
+  EnvelopeCheckpointStage = 'envelope_checkpoint_stage',
   /** column name */
   ErrorMessage = 'error_message',
   /** column name */
@@ -3957,6 +6219,10 @@ export enum Pipeline_Runs_Select_Column {
   /** column name */
   PipelineId = 'pipeline_id',
   /** column name */
+  PlanMessageId = 'plan_message_id',
+  /** column name */
+  PlanStep = 'plan_step',
+  /** column name */
   ShareToken = 'share_token',
   /** column name */
   ShareWatermark = 'share_watermark',
@@ -3965,7 +6231,9 @@ export enum Pipeline_Runs_Select_Column {
   /** column name */
   Status = 'status',
   /** column name */
-  TemporalWorkflowId = 'temporal_workflow_id'
+  TemporalWorkflowId = 'temporal_workflow_id',
+  /** column name */
+  TurnId = 'turn_id'
 }
 
 /** input type for updating data in table "pipeline_runs" */
@@ -4007,19 +6275,25 @@ export type Pipeline_Runs_Stream_Cursor_Input = {
 export type Pipeline_Runs_Stream_Cursor_Value_Input = {
   agent_actual_credits_mc?: InputMaybe<Scalars['Int']['input']>;
   completed_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  conversation_id?: InputMaybe<Scalars['uuid']['input']>;
   created_at?: InputMaybe<Scalars['timestamptz']['input']>;
   credits_charged?: InputMaybe<Scalars['Int']['input']>;
+  envelope_breakdown?: InputMaybe<Scalars['jsonb']['input']>;
+  envelope_checkpoint_stage?: InputMaybe<Scalars['String']['input']>;
   error_message?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   input?: InputMaybe<Scalars['jsonb']['input']>;
   output?: InputMaybe<Scalars['jsonb']['input']>;
   parent_run_id?: InputMaybe<Scalars['uuid']['input']>;
   pipeline_id?: InputMaybe<Scalars['uuid']['input']>;
+  plan_message_id?: InputMaybe<Scalars['uuid']['input']>;
+  plan_step?: InputMaybe<Scalars['String']['input']>;
   share_token?: InputMaybe<Scalars['uuid']['input']>;
   share_watermark?: InputMaybe<Scalars['Boolean']['input']>;
   started_at?: InputMaybe<Scalars['timestamptz']['input']>;
   status?: InputMaybe<Scalars['String']['input']>;
   temporal_workflow_id?: InputMaybe<Scalars['String']['input']>;
+  turn_id?: InputMaybe<Scalars['uuid']['input']>;
 };
 
 /** aggregate sum on columns */
@@ -4055,6 +6329,54 @@ export type Pipeline_Runs_Variance_Fields = {
   __typename?: 'pipeline_runs_variance_fields';
   agent_actual_credits_mc?: Maybe<Scalars['Float']['output']>;
   credits_charged?: Maybe<Scalars['Float']['output']>;
+};
+
+/** columns and relationships of "pipeline_slug_aliases" */
+export type Pipeline_Slug_Aliases = {
+  __typename?: 'pipeline_slug_aliases';
+  /** An object relationship */
+  pipeline: Pipelines;
+  pipeline_slug: Scalars['String']['output'];
+  slug: Scalars['String']['output'];
+};
+
+/** Boolean expression to filter rows from the table "pipeline_slug_aliases". All fields are combined with a logical 'AND'. */
+export type Pipeline_Slug_Aliases_Bool_Exp = {
+  _and?: InputMaybe<Array<Pipeline_Slug_Aliases_Bool_Exp>>;
+  _not?: InputMaybe<Pipeline_Slug_Aliases_Bool_Exp>;
+  _or?: InputMaybe<Array<Pipeline_Slug_Aliases_Bool_Exp>>;
+  pipeline?: InputMaybe<Pipelines_Bool_Exp>;
+  pipeline_slug?: InputMaybe<String_Comparison_Exp>;
+  slug?: InputMaybe<String_Comparison_Exp>;
+};
+
+/** Ordering options when selecting data from "pipeline_slug_aliases". */
+export type Pipeline_Slug_Aliases_Order_By = {
+  pipeline?: InputMaybe<Pipelines_Order_By>;
+  pipeline_slug?: InputMaybe<Order_By>;
+  slug?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "pipeline_slug_aliases" */
+export enum Pipeline_Slug_Aliases_Select_Column {
+  /** column name */
+  PipelineSlug = 'pipeline_slug',
+  /** column name */
+  Slug = 'slug'
+}
+
+/** Streaming cursor of the table "pipeline_slug_aliases" */
+export type Pipeline_Slug_Aliases_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Pipeline_Slug_Aliases_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Pipeline_Slug_Aliases_Stream_Cursor_Value_Input = {
+  pipeline_slug?: InputMaybe<Scalars['String']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
 };
 
 /** columns and relationships of "pipeline_translations" */
@@ -4195,42 +6517,36 @@ export type Pipeline_Translations_Stream_Cursor_Value_Input = {
 /** columns and relationships of "pipelines" */
 export type Pipelines = {
   __typename?: 'pipelines';
+  api_only: Scalars['Boolean']['output'];
   cancellable: Scalars['Boolean']['output'];
   category: Scalars['String']['output'];
   description?: Maybe<Scalars['String']['output']>;
-  /** An array relationship */
-  examples: Array<Pipeline_Examples>;
   /** Structured metadata for AI orchestrators: best_for, avoid_for, limitations, output_characteristics, composability, quality_tips */
   hints: Scalars['jsonb']['output'];
   icon_url?: Maybe<Scalars['String']['output']>;
   id: Scalars['uuid']['output'];
   input_schema: Scalars['jsonb']['output'];
+  internal: Scalars['Boolean']['output'];
   is_active: Scalars['Boolean']['output'];
   models: Array<Scalars['String']['output']>;
   name: Scalars['String']['output'];
   output_schema: Scalars['jsonb']['output'];
+  /** An array relationship */
+  parameter_aliases: Array<Pipeline_Parameter_Aliases>;
   /** An array relationship */
   pipeline_models: Array<Pipeline_Models>;
   preview_url?: Maybe<Scalars['String']['output']>;
   providers: Array<Scalars['String']['output']>;
   seo_content?: Maybe<Scalars['String']['output']>;
   seo_faq?: Maybe<Scalars['jsonb']['output']>;
+  /** An array relationship */
+  shares: Array<Shares>;
   slug: Scalars['String']['output'];
   sort_order: Scalars['Int']['output'];
   tags: Array<Scalars['String']['output']>;
   /** An array relationship */
   translations: Array<Pipeline_Translations>;
   ui_schema: Scalars['jsonb']['output'];
-};
-
-
-/** columns and relationships of "pipelines" */
-export type PipelinesExamplesArgs = {
-  distinct_on?: InputMaybe<Array<Pipeline_Examples_Select_Column>>;
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Pipeline_Examples_Order_By>>;
-  where?: InputMaybe<Pipeline_Examples_Bool_Exp>;
 };
 
 
@@ -4253,6 +6569,16 @@ export type PipelinesOutput_SchemaArgs = {
 
 
 /** columns and relationships of "pipelines" */
+export type PipelinesParameter_AliasesArgs = {
+  distinct_on?: InputMaybe<Array<Pipeline_Parameter_Aliases_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Pipeline_Parameter_Aliases_Order_By>>;
+  where?: InputMaybe<Pipeline_Parameter_Aliases_Bool_Exp>;
+};
+
+
+/** columns and relationships of "pipelines" */
 export type PipelinesPipeline_ModelsArgs = {
   distinct_on?: InputMaybe<Array<Pipeline_Models_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -4265,6 +6591,16 @@ export type PipelinesPipeline_ModelsArgs = {
 /** columns and relationships of "pipelines" */
 export type PipelinesSeo_FaqArgs = {
   path?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+/** columns and relationships of "pipelines" */
+export type PipelinesSharesArgs = {
+  distinct_on?: InputMaybe<Array<Shares_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Shares_Order_By>>;
+  where?: InputMaybe<Shares_Bool_Exp>;
 };
 
 
@@ -4324,23 +6660,26 @@ export type Pipelines_Bool_Exp = {
   _and?: InputMaybe<Array<Pipelines_Bool_Exp>>;
   _not?: InputMaybe<Pipelines_Bool_Exp>;
   _or?: InputMaybe<Array<Pipelines_Bool_Exp>>;
+  api_only?: InputMaybe<Boolean_Comparison_Exp>;
   cancellable?: InputMaybe<Boolean_Comparison_Exp>;
   category?: InputMaybe<String_Comparison_Exp>;
   description?: InputMaybe<String_Comparison_Exp>;
-  examples?: InputMaybe<Pipeline_Examples_Bool_Exp>;
   hints?: InputMaybe<Jsonb_Comparison_Exp>;
   icon_url?: InputMaybe<String_Comparison_Exp>;
   id?: InputMaybe<Uuid_Comparison_Exp>;
   input_schema?: InputMaybe<Jsonb_Comparison_Exp>;
+  internal?: InputMaybe<Boolean_Comparison_Exp>;
   is_active?: InputMaybe<Boolean_Comparison_Exp>;
   models?: InputMaybe<String_Array_Comparison_Exp>;
   name?: InputMaybe<String_Comparison_Exp>;
   output_schema?: InputMaybe<Jsonb_Comparison_Exp>;
+  parameter_aliases?: InputMaybe<Pipeline_Parameter_Aliases_Bool_Exp>;
   pipeline_models?: InputMaybe<Pipeline_Models_Bool_Exp>;
   preview_url?: InputMaybe<String_Comparison_Exp>;
   providers?: InputMaybe<String_Array_Comparison_Exp>;
   seo_content?: InputMaybe<String_Comparison_Exp>;
   seo_faq?: InputMaybe<Jsonb_Comparison_Exp>;
+  shares?: InputMaybe<Shares_Bool_Exp>;
   slug?: InputMaybe<String_Comparison_Exp>;
   sort_order?: InputMaybe<Int_Comparison_Exp>;
   tags?: InputMaybe<String_Array_Comparison_Exp>;
@@ -4384,23 +6723,26 @@ export type Pipelines_Min_Fields = {
 
 /** Ordering options when selecting data from "pipelines". */
 export type Pipelines_Order_By = {
+  api_only?: InputMaybe<Order_By>;
   cancellable?: InputMaybe<Order_By>;
   category?: InputMaybe<Order_By>;
   description?: InputMaybe<Order_By>;
-  examples_aggregate?: InputMaybe<Pipeline_Examples_Aggregate_Order_By>;
   hints?: InputMaybe<Order_By>;
   icon_url?: InputMaybe<Order_By>;
   id?: InputMaybe<Order_By>;
   input_schema?: InputMaybe<Order_By>;
+  internal?: InputMaybe<Order_By>;
   is_active?: InputMaybe<Order_By>;
   models?: InputMaybe<Order_By>;
   name?: InputMaybe<Order_By>;
   output_schema?: InputMaybe<Order_By>;
+  parameter_aliases_aggregate?: InputMaybe<Pipeline_Parameter_Aliases_Aggregate_Order_By>;
   pipeline_models_aggregate?: InputMaybe<Pipeline_Models_Aggregate_Order_By>;
   preview_url?: InputMaybe<Order_By>;
   providers?: InputMaybe<Order_By>;
   seo_content?: InputMaybe<Order_By>;
   seo_faq?: InputMaybe<Order_By>;
+  shares_aggregate?: InputMaybe<Shares_Aggregate_Order_By>;
   slug?: InputMaybe<Order_By>;
   sort_order?: InputMaybe<Order_By>;
   tags?: InputMaybe<Order_By>;
@@ -4410,6 +6752,8 @@ export type Pipelines_Order_By = {
 
 /** select columns of table "pipelines" */
 export enum Pipelines_Select_Column {
+  /** column name */
+  ApiOnly = 'api_only',
   /** column name */
   Cancellable = 'cancellable',
   /** column name */
@@ -4424,6 +6768,8 @@ export enum Pipelines_Select_Column {
   Id = 'id',
   /** column name */
   InputSchema = 'input_schema',
+  /** column name */
+  Internal = 'internal',
   /** column name */
   IsActive = 'is_active',
   /** column name */
@@ -4478,6 +6824,7 @@ export type Pipelines_Stream_Cursor_Input = {
 
 /** Initial value of the column from where the streaming should start */
 export type Pipelines_Stream_Cursor_Value_Input = {
+  api_only?: InputMaybe<Scalars['Boolean']['input']>;
   cancellable?: InputMaybe<Scalars['Boolean']['input']>;
   category?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
@@ -4486,6 +6833,7 @@ export type Pipelines_Stream_Cursor_Value_Input = {
   icon_url?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
   input_schema?: InputMaybe<Scalars['jsonb']['input']>;
+  internal?: InputMaybe<Scalars['Boolean']['input']>;
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
   models?: InputMaybe<Array<Scalars['String']['input']>>;
   name?: InputMaybe<Scalars['String']['input']>;
@@ -4524,453 +6872,210 @@ export type Pipelines_Variance_Fields = {
   sort_order?: Maybe<Scalars['Float']['output']>;
 };
 
-/** columns and relationships of "plan_translations" */
-export type Plan_Translations = {
-  __typename?: 'plan_translations';
-  description?: Maybe<Scalars['String']['output']>;
-  features?: Maybe<Scalars['jsonb']['output']>;
-  locale: Scalars['String']['output'];
-  name?: Maybe<Scalars['String']['output']>;
-  plan_id: Scalars['uuid']['output'];
+/** An editing project: what the video pipelines decided for one edit, continued run after run, and a folder of its files. */
+export type Projects = {
+  __typename?: 'projects';
+  /** An object relationship */
+  chat?: Maybe<Conversations>;
+  chat_id?: Maybe<Scalars['uuid']['output']>;
+  created_at: Scalars['timestamptz']['output'];
+  id: Scalars['uuid']['output'];
+  /** What the project's folder holds; it counts toward the owner's storage. */
+  size_bytes: Scalars['bigint']['output'];
   updated_at: Scalars['timestamptz']['output'];
+  /** What you read of an editing project: its sources, each section (the sound effects among them) with its version, whether it is current, a line about it and its renders, the versions it kept and its size. */
+  view?: Maybe<Scalars['jsonb']['output']>;
 };
 
 
-/** columns and relationships of "plan_translations" */
-export type Plan_TranslationsFeaturesArgs = {
+/** An editing project: what the video pipelines decided for one edit, continued run after run, and a folder of its files. */
+export type ProjectsViewArgs = {
   path?: InputMaybe<Scalars['String']['input']>;
 };
 
-/** order by aggregate values of table "plan_translations" */
-export type Plan_Translations_Aggregate_Order_By = {
-  count?: InputMaybe<Order_By>;
-  max?: InputMaybe<Plan_Translations_Max_Order_By>;
-  min?: InputMaybe<Plan_Translations_Min_Order_By>;
+/** aggregated selection of "projects" */
+export type Projects_Aggregate = {
+  __typename?: 'projects_aggregate';
+  aggregate?: Maybe<Projects_Aggregate_Fields>;
+  nodes: Array<Projects>;
 };
 
-/** Boolean expression to filter rows from the table "plan_translations". All fields are combined with a logical 'AND'. */
-export type Plan_Translations_Bool_Exp = {
-  _and?: InputMaybe<Array<Plan_Translations_Bool_Exp>>;
-  _not?: InputMaybe<Plan_Translations_Bool_Exp>;
-  _or?: InputMaybe<Array<Plan_Translations_Bool_Exp>>;
-  description?: InputMaybe<String_Comparison_Exp>;
-  features?: InputMaybe<Jsonb_Comparison_Exp>;
-  locale?: InputMaybe<String_Comparison_Exp>;
-  name?: InputMaybe<String_Comparison_Exp>;
-  plan_id?: InputMaybe<Uuid_Comparison_Exp>;
+/** aggregate fields of "projects" */
+export type Projects_Aggregate_Fields = {
+  __typename?: 'projects_aggregate_fields';
+  avg?: Maybe<Projects_Avg_Fields>;
+  count: Scalars['Int']['output'];
+  max?: Maybe<Projects_Max_Fields>;
+  min?: Maybe<Projects_Min_Fields>;
+  stddev?: Maybe<Projects_Stddev_Fields>;
+  stddev_pop?: Maybe<Projects_Stddev_Pop_Fields>;
+  stddev_samp?: Maybe<Projects_Stddev_Samp_Fields>;
+  sum?: Maybe<Projects_Sum_Fields>;
+  var_pop?: Maybe<Projects_Var_Pop_Fields>;
+  var_samp?: Maybe<Projects_Var_Samp_Fields>;
+  variance?: Maybe<Projects_Variance_Fields>;
+};
+
+
+/** aggregate fields of "projects" */
+export type Projects_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<Projects_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** aggregate avg on columns */
+export type Projects_Avg_Fields = {
+  __typename?: 'projects_avg_fields';
+  /** What the project's folder holds; it counts toward the owner's storage. */
+  size_bytes?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Boolean expression to filter rows from the table "projects". All fields are combined with a logical 'AND'. */
+export type Projects_Bool_Exp = {
+  _and?: InputMaybe<Array<Projects_Bool_Exp>>;
+  _not?: InputMaybe<Projects_Bool_Exp>;
+  _or?: InputMaybe<Array<Projects_Bool_Exp>>;
+  chat?: InputMaybe<Conversations_Bool_Exp>;
+  chat_id?: InputMaybe<Uuid_Comparison_Exp>;
+  created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  id?: InputMaybe<Uuid_Comparison_Exp>;
+  size_bytes?: InputMaybe<Bigint_Comparison_Exp>;
   updated_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  view?: InputMaybe<Jsonb_Comparison_Exp>;
 };
 
-/** order by max() on columns of table "plan_translations" */
-export type Plan_Translations_Max_Order_By = {
-  description?: InputMaybe<Order_By>;
-  locale?: InputMaybe<Order_By>;
-  name?: InputMaybe<Order_By>;
-  plan_id?: InputMaybe<Order_By>;
+/** aggregate max on columns */
+export type Projects_Max_Fields = {
+  __typename?: 'projects_max_fields';
+  chat_id?: Maybe<Scalars['uuid']['output']>;
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  /** What the project's folder holds; it counts toward the owner's storage. */
+  size_bytes?: Maybe<Scalars['bigint']['output']>;
+  updated_at?: Maybe<Scalars['timestamptz']['output']>;
+};
+
+/** aggregate min on columns */
+export type Projects_Min_Fields = {
+  __typename?: 'projects_min_fields';
+  chat_id?: Maybe<Scalars['uuid']['output']>;
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  /** What the project's folder holds; it counts toward the owner's storage. */
+  size_bytes?: Maybe<Scalars['bigint']['output']>;
+  updated_at?: Maybe<Scalars['timestamptz']['output']>;
+};
+
+/** response of any mutation on the table "projects" */
+export type Projects_Mutation_Response = {
+  __typename?: 'projects_mutation_response';
+  /** number of rows affected by the mutation */
+  affected_rows: Scalars['Int']['output'];
+  /** data from the rows affected by the mutation */
+  returning: Array<Projects>;
+};
+
+/** Ordering options when selecting data from "projects". */
+export type Projects_Order_By = {
+  chat?: InputMaybe<Conversations_Order_By>;
+  chat_id?: InputMaybe<Order_By>;
+  created_at?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  size_bytes?: InputMaybe<Order_By>;
   updated_at?: InputMaybe<Order_By>;
+  view?: InputMaybe<Order_By>;
 };
 
-/** order by min() on columns of table "plan_translations" */
-export type Plan_Translations_Min_Order_By = {
-  description?: InputMaybe<Order_By>;
-  locale?: InputMaybe<Order_By>;
-  name?: InputMaybe<Order_By>;
-  plan_id?: InputMaybe<Order_By>;
-  updated_at?: InputMaybe<Order_By>;
-};
-
-/** Ordering options when selecting data from "plan_translations". */
-export type Plan_Translations_Order_By = {
-  description?: InputMaybe<Order_By>;
-  features?: InputMaybe<Order_By>;
-  locale?: InputMaybe<Order_By>;
-  name?: InputMaybe<Order_By>;
-  plan_id?: InputMaybe<Order_By>;
-  updated_at?: InputMaybe<Order_By>;
-};
-
-/** select columns of table "plan_translations" */
-export enum Plan_Translations_Select_Column {
+/** select columns of table "projects" */
+export enum Projects_Select_Column {
   /** column name */
-  Description = 'description',
+  ChatId = 'chat_id',
   /** column name */
-  Features = 'features',
+  CreatedAt = 'created_at',
   /** column name */
-  Locale = 'locale',
+  Id = 'id',
   /** column name */
-  Name = 'name',
-  /** column name */
-  PlanId = 'plan_id',
+  SizeBytes = 'size_bytes',
   /** column name */
   UpdatedAt = 'updated_at'
 }
 
-/** Streaming cursor of the table "plan_translations" */
-export type Plan_Translations_Stream_Cursor_Input = {
+/** aggregate stddev on columns */
+export type Projects_Stddev_Fields = {
+  __typename?: 'projects_stddev_fields';
+  /** What the project's folder holds; it counts toward the owner's storage. */
+  size_bytes?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_pop on columns */
+export type Projects_Stddev_Pop_Fields = {
+  __typename?: 'projects_stddev_pop_fields';
+  /** What the project's folder holds; it counts toward the owner's storage. */
+  size_bytes?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_samp on columns */
+export type Projects_Stddev_Samp_Fields = {
+  __typename?: 'projects_stddev_samp_fields';
+  /** What the project's folder holds; it counts toward the owner's storage. */
+  size_bytes?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Streaming cursor of the table "projects" */
+export type Projects_Stream_Cursor_Input = {
   /** Stream column input with initial value */
-  initial_value: Plan_Translations_Stream_Cursor_Value_Input;
+  initial_value: Projects_Stream_Cursor_Value_Input;
   /** cursor ordering */
   ordering?: InputMaybe<Cursor_Ordering>;
 };
 
 /** Initial value of the column from where the streaming should start */
-export type Plan_Translations_Stream_Cursor_Value_Input = {
-  description?: InputMaybe<Scalars['String']['input']>;
-  features?: InputMaybe<Scalars['jsonb']['input']>;
-  locale?: InputMaybe<Scalars['String']['input']>;
-  name?: InputMaybe<Scalars['String']['input']>;
-  plan_id?: InputMaybe<Scalars['uuid']['input']>;
+export type Projects_Stream_Cursor_Value_Input = {
+  chat_id?: InputMaybe<Scalars['uuid']['input']>;
+  created_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  /** What the project's folder holds; it counts toward the owner's storage. */
+  size_bytes?: InputMaybe<Scalars['bigint']['input']>;
   updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
 };
 
-/** columns and relationships of "plan_versions" */
-export type Plan_Versions = {
-  __typename?: 'plan_versions';
-  created_at: Scalars['timestamptz']['output'];
-  deprecated_at?: Maybe<Scalars['timestamptz']['output']>;
-  id: Scalars['uuid']['output'];
-  is_current: Scalars['Boolean']['output'];
-  /** Total library size cap in bytes. 0 means no quota seeded yet (treat as denied). */
-  max_storage_bytes: Scalars['bigint']['output'];
-  /** Per-asset-type upload caps as JSON: {"image": <bytes>, "video": <bytes>, "audio": <bytes>}. */
-  max_upload_bytes: Scalars['jsonb']['output'];
-  monthly_credits: Scalars['Int']['output'];
-  /** An object relationship */
-  plan: Plans;
-  plan_id: Scalars['uuid']['output'];
-  price_cents: Scalars['Int']['output'];
-  /** An array relationship */
-  subscriptions: Array<Subscriptions>;
-  version: Scalars['Int']['output'];
-  whop_plan_id?: Maybe<Scalars['String']['output']>;
+/** aggregate sum on columns */
+export type Projects_Sum_Fields = {
+  __typename?: 'projects_sum_fields';
+  /** What the project's folder holds; it counts toward the owner's storage. */
+  size_bytes?: Maybe<Scalars['bigint']['output']>;
 };
 
-
-/** columns and relationships of "plan_versions" */
-export type Plan_VersionsMax_Upload_BytesArgs = {
-  path?: InputMaybe<Scalars['String']['input']>;
+/** aggregate var_pop on columns */
+export type Projects_Var_Pop_Fields = {
+  __typename?: 'projects_var_pop_fields';
+  /** What the project's folder holds; it counts toward the owner's storage. */
+  size_bytes?: Maybe<Scalars['Float']['output']>;
 };
 
-
-/** columns and relationships of "plan_versions" */
-export type Plan_VersionsSubscriptionsArgs = {
-  distinct_on?: InputMaybe<Array<Subscriptions_Select_Column>>;
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Subscriptions_Order_By>>;
-  where?: InputMaybe<Subscriptions_Bool_Exp>;
+/** aggregate var_samp on columns */
+export type Projects_Var_Samp_Fields = {
+  __typename?: 'projects_var_samp_fields';
+  /** What the project's folder holds; it counts toward the owner's storage. */
+  size_bytes?: Maybe<Scalars['Float']['output']>;
 };
 
-/** order by aggregate values of table "plan_versions" */
-export type Plan_Versions_Aggregate_Order_By = {
-  avg?: InputMaybe<Plan_Versions_Avg_Order_By>;
-  count?: InputMaybe<Order_By>;
-  max?: InputMaybe<Plan_Versions_Max_Order_By>;
-  min?: InputMaybe<Plan_Versions_Min_Order_By>;
-  stddev?: InputMaybe<Plan_Versions_Stddev_Order_By>;
-  stddev_pop?: InputMaybe<Plan_Versions_Stddev_Pop_Order_By>;
-  stddev_samp?: InputMaybe<Plan_Versions_Stddev_Samp_Order_By>;
-  sum?: InputMaybe<Plan_Versions_Sum_Order_By>;
-  var_pop?: InputMaybe<Plan_Versions_Var_Pop_Order_By>;
-  var_samp?: InputMaybe<Plan_Versions_Var_Samp_Order_By>;
-  variance?: InputMaybe<Plan_Versions_Variance_Order_By>;
-};
-
-/** order by avg() on columns of table "plan_versions" */
-export type Plan_Versions_Avg_Order_By = {
-  /** Total library size cap in bytes. 0 means no quota seeded yet (treat as denied). */
-  max_storage_bytes?: InputMaybe<Order_By>;
-  monthly_credits?: InputMaybe<Order_By>;
-  price_cents?: InputMaybe<Order_By>;
-  version?: InputMaybe<Order_By>;
-};
-
-/** Boolean expression to filter rows from the table "plan_versions". All fields are combined with a logical 'AND'. */
-export type Plan_Versions_Bool_Exp = {
-  _and?: InputMaybe<Array<Plan_Versions_Bool_Exp>>;
-  _not?: InputMaybe<Plan_Versions_Bool_Exp>;
-  _or?: InputMaybe<Array<Plan_Versions_Bool_Exp>>;
-  created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
-  deprecated_at?: InputMaybe<Timestamptz_Comparison_Exp>;
-  id?: InputMaybe<Uuid_Comparison_Exp>;
-  is_current?: InputMaybe<Boolean_Comparison_Exp>;
-  max_storage_bytes?: InputMaybe<Bigint_Comparison_Exp>;
-  max_upload_bytes?: InputMaybe<Jsonb_Comparison_Exp>;
-  monthly_credits?: InputMaybe<Int_Comparison_Exp>;
-  plan?: InputMaybe<Plans_Bool_Exp>;
-  plan_id?: InputMaybe<Uuid_Comparison_Exp>;
-  price_cents?: InputMaybe<Int_Comparison_Exp>;
-  subscriptions?: InputMaybe<Subscriptions_Bool_Exp>;
-  version?: InputMaybe<Int_Comparison_Exp>;
-  whop_plan_id?: InputMaybe<String_Comparison_Exp>;
-};
-
-/** order by max() on columns of table "plan_versions" */
-export type Plan_Versions_Max_Order_By = {
-  created_at?: InputMaybe<Order_By>;
-  deprecated_at?: InputMaybe<Order_By>;
-  id?: InputMaybe<Order_By>;
-  /** Total library size cap in bytes. 0 means no quota seeded yet (treat as denied). */
-  max_storage_bytes?: InputMaybe<Order_By>;
-  monthly_credits?: InputMaybe<Order_By>;
-  plan_id?: InputMaybe<Order_By>;
-  price_cents?: InputMaybe<Order_By>;
-  version?: InputMaybe<Order_By>;
-  whop_plan_id?: InputMaybe<Order_By>;
-};
-
-/** order by min() on columns of table "plan_versions" */
-export type Plan_Versions_Min_Order_By = {
-  created_at?: InputMaybe<Order_By>;
-  deprecated_at?: InputMaybe<Order_By>;
-  id?: InputMaybe<Order_By>;
-  /** Total library size cap in bytes. 0 means no quota seeded yet (treat as denied). */
-  max_storage_bytes?: InputMaybe<Order_By>;
-  monthly_credits?: InputMaybe<Order_By>;
-  plan_id?: InputMaybe<Order_By>;
-  price_cents?: InputMaybe<Order_By>;
-  version?: InputMaybe<Order_By>;
-  whop_plan_id?: InputMaybe<Order_By>;
-};
-
-/** Ordering options when selecting data from "plan_versions". */
-export type Plan_Versions_Order_By = {
-  created_at?: InputMaybe<Order_By>;
-  deprecated_at?: InputMaybe<Order_By>;
-  id?: InputMaybe<Order_By>;
-  is_current?: InputMaybe<Order_By>;
-  max_storage_bytes?: InputMaybe<Order_By>;
-  max_upload_bytes?: InputMaybe<Order_By>;
-  monthly_credits?: InputMaybe<Order_By>;
-  plan?: InputMaybe<Plans_Order_By>;
-  plan_id?: InputMaybe<Order_By>;
-  price_cents?: InputMaybe<Order_By>;
-  subscriptions_aggregate?: InputMaybe<Subscriptions_Aggregate_Order_By>;
-  version?: InputMaybe<Order_By>;
-  whop_plan_id?: InputMaybe<Order_By>;
-};
-
-/** select columns of table "plan_versions" */
-export enum Plan_Versions_Select_Column {
-  /** column name */
-  CreatedAt = 'created_at',
-  /** column name */
-  DeprecatedAt = 'deprecated_at',
-  /** column name */
-  Id = 'id',
-  /** column name */
-  IsCurrent = 'is_current',
-  /** column name */
-  MaxStorageBytes = 'max_storage_bytes',
-  /** column name */
-  MaxUploadBytes = 'max_upload_bytes',
-  /** column name */
-  MonthlyCredits = 'monthly_credits',
-  /** column name */
-  PlanId = 'plan_id',
-  /** column name */
-  PriceCents = 'price_cents',
-  /** column name */
-  Version = 'version',
-  /** column name */
-  WhopPlanId = 'whop_plan_id'
-}
-
-/** order by stddev() on columns of table "plan_versions" */
-export type Plan_Versions_Stddev_Order_By = {
-  /** Total library size cap in bytes. 0 means no quota seeded yet (treat as denied). */
-  max_storage_bytes?: InputMaybe<Order_By>;
-  monthly_credits?: InputMaybe<Order_By>;
-  price_cents?: InputMaybe<Order_By>;
-  version?: InputMaybe<Order_By>;
-};
-
-/** order by stddev_pop() on columns of table "plan_versions" */
-export type Plan_Versions_Stddev_Pop_Order_By = {
-  /** Total library size cap in bytes. 0 means no quota seeded yet (treat as denied). */
-  max_storage_bytes?: InputMaybe<Order_By>;
-  monthly_credits?: InputMaybe<Order_By>;
-  price_cents?: InputMaybe<Order_By>;
-  version?: InputMaybe<Order_By>;
-};
-
-/** order by stddev_samp() on columns of table "plan_versions" */
-export type Plan_Versions_Stddev_Samp_Order_By = {
-  /** Total library size cap in bytes. 0 means no quota seeded yet (treat as denied). */
-  max_storage_bytes?: InputMaybe<Order_By>;
-  monthly_credits?: InputMaybe<Order_By>;
-  price_cents?: InputMaybe<Order_By>;
-  version?: InputMaybe<Order_By>;
-};
-
-/** Streaming cursor of the table "plan_versions" */
-export type Plan_Versions_Stream_Cursor_Input = {
-  /** Stream column input with initial value */
-  initial_value: Plan_Versions_Stream_Cursor_Value_Input;
-  /** cursor ordering */
-  ordering?: InputMaybe<Cursor_Ordering>;
-};
-
-/** Initial value of the column from where the streaming should start */
-export type Plan_Versions_Stream_Cursor_Value_Input = {
-  created_at?: InputMaybe<Scalars['timestamptz']['input']>;
-  deprecated_at?: InputMaybe<Scalars['timestamptz']['input']>;
-  id?: InputMaybe<Scalars['uuid']['input']>;
-  is_current?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Total library size cap in bytes. 0 means no quota seeded yet (treat as denied). */
-  max_storage_bytes?: InputMaybe<Scalars['bigint']['input']>;
-  /** Per-asset-type upload caps as JSON: {"image": <bytes>, "video": <bytes>, "audio": <bytes>}. */
-  max_upload_bytes?: InputMaybe<Scalars['jsonb']['input']>;
-  monthly_credits?: InputMaybe<Scalars['Int']['input']>;
-  plan_id?: InputMaybe<Scalars['uuid']['input']>;
-  price_cents?: InputMaybe<Scalars['Int']['input']>;
-  version?: InputMaybe<Scalars['Int']['input']>;
-  whop_plan_id?: InputMaybe<Scalars['String']['input']>;
-};
-
-/** order by sum() on columns of table "plan_versions" */
-export type Plan_Versions_Sum_Order_By = {
-  /** Total library size cap in bytes. 0 means no quota seeded yet (treat as denied). */
-  max_storage_bytes?: InputMaybe<Order_By>;
-  monthly_credits?: InputMaybe<Order_By>;
-  price_cents?: InputMaybe<Order_By>;
-  version?: InputMaybe<Order_By>;
-};
-
-/** order by var_pop() on columns of table "plan_versions" */
-export type Plan_Versions_Var_Pop_Order_By = {
-  /** Total library size cap in bytes. 0 means no quota seeded yet (treat as denied). */
-  max_storage_bytes?: InputMaybe<Order_By>;
-  monthly_credits?: InputMaybe<Order_By>;
-  price_cents?: InputMaybe<Order_By>;
-  version?: InputMaybe<Order_By>;
-};
-
-/** order by var_samp() on columns of table "plan_versions" */
-export type Plan_Versions_Var_Samp_Order_By = {
-  /** Total library size cap in bytes. 0 means no quota seeded yet (treat as denied). */
-  max_storage_bytes?: InputMaybe<Order_By>;
-  monthly_credits?: InputMaybe<Order_By>;
-  price_cents?: InputMaybe<Order_By>;
-  version?: InputMaybe<Order_By>;
-};
-
-/** order by variance() on columns of table "plan_versions" */
-export type Plan_Versions_Variance_Order_By = {
-  /** Total library size cap in bytes. 0 means no quota seeded yet (treat as denied). */
-  max_storage_bytes?: InputMaybe<Order_By>;
-  monthly_credits?: InputMaybe<Order_By>;
-  price_cents?: InputMaybe<Order_By>;
-  version?: InputMaybe<Order_By>;
-};
-
-/** columns and relationships of "plans" */
-export type Plans = {
-  __typename?: 'plans';
-  description?: Maybe<Scalars['String']['output']>;
-  features: Scalars['jsonb']['output'];
-  id: Scalars['uuid']['output'];
-  name: Scalars['String']['output'];
-  slug: Scalars['String']['output'];
-  sort_order: Scalars['Int']['output'];
-  /** An array relationship */
-  translations: Array<Plan_Translations>;
-  /** An array relationship */
-  versions: Array<Plan_Versions>;
-};
-
-
-/** columns and relationships of "plans" */
-export type PlansFeaturesArgs = {
-  path?: InputMaybe<Scalars['String']['input']>;
-};
-
-
-/** columns and relationships of "plans" */
-export type PlansTranslationsArgs = {
-  distinct_on?: InputMaybe<Array<Plan_Translations_Select_Column>>;
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Plan_Translations_Order_By>>;
-  where?: InputMaybe<Plan_Translations_Bool_Exp>;
-};
-
-
-/** columns and relationships of "plans" */
-export type PlansVersionsArgs = {
-  distinct_on?: InputMaybe<Array<Plan_Versions_Select_Column>>;
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Plan_Versions_Order_By>>;
-  where?: InputMaybe<Plan_Versions_Bool_Exp>;
-};
-
-/** Boolean expression to filter rows from the table "plans". All fields are combined with a logical 'AND'. */
-export type Plans_Bool_Exp = {
-  _and?: InputMaybe<Array<Plans_Bool_Exp>>;
-  _not?: InputMaybe<Plans_Bool_Exp>;
-  _or?: InputMaybe<Array<Plans_Bool_Exp>>;
-  description?: InputMaybe<String_Comparison_Exp>;
-  features?: InputMaybe<Jsonb_Comparison_Exp>;
-  id?: InputMaybe<Uuid_Comparison_Exp>;
-  name?: InputMaybe<String_Comparison_Exp>;
-  slug?: InputMaybe<String_Comparison_Exp>;
-  sort_order?: InputMaybe<Int_Comparison_Exp>;
-  translations?: InputMaybe<Plan_Translations_Bool_Exp>;
-  versions?: InputMaybe<Plan_Versions_Bool_Exp>;
-};
-
-/** Ordering options when selecting data from "plans". */
-export type Plans_Order_By = {
-  description?: InputMaybe<Order_By>;
-  features?: InputMaybe<Order_By>;
-  id?: InputMaybe<Order_By>;
-  name?: InputMaybe<Order_By>;
-  slug?: InputMaybe<Order_By>;
-  sort_order?: InputMaybe<Order_By>;
-  translations_aggregate?: InputMaybe<Plan_Translations_Aggregate_Order_By>;
-  versions_aggregate?: InputMaybe<Plan_Versions_Aggregate_Order_By>;
-};
-
-/** select columns of table "plans" */
-export enum Plans_Select_Column {
-  /** column name */
-  Description = 'description',
-  /** column name */
-  Features = 'features',
-  /** column name */
-  Id = 'id',
-  /** column name */
-  Name = 'name',
-  /** column name */
-  Slug = 'slug',
-  /** column name */
-  SortOrder = 'sort_order'
-}
-
-/** Streaming cursor of the table "plans" */
-export type Plans_Stream_Cursor_Input = {
-  /** Stream column input with initial value */
-  initial_value: Plans_Stream_Cursor_Value_Input;
-  /** cursor ordering */
-  ordering?: InputMaybe<Cursor_Ordering>;
-};
-
-/** Initial value of the column from where the streaming should start */
-export type Plans_Stream_Cursor_Value_Input = {
-  description?: InputMaybe<Scalars['String']['input']>;
-  features?: InputMaybe<Scalars['jsonb']['input']>;
-  id?: InputMaybe<Scalars['uuid']['input']>;
-  name?: InputMaybe<Scalars['String']['input']>;
-  slug?: InputMaybe<Scalars['String']['input']>;
-  sort_order?: InputMaybe<Scalars['Int']['input']>;
+/** aggregate variance on columns */
+export type Projects_Variance_Fields = {
+  __typename?: 'projects_variance_fields';
+  /** What the project's folder holds; it counts toward the owner's storage. */
+  size_bytes?: Maybe<Scalars['Float']['output']>;
 };
 
 /** columns and relationships of "providers" */
 export type Providers = {
   __typename?: 'providers';
+  acceptable_use_url?: Maybe<Scalars['String']['output']>;
   label?: Maybe<Scalars['String']['output']>;
+  privacy_url?: Maybe<Scalars['String']['output']>;
   slug: Scalars['String']['output'];
+  terms_url?: Maybe<Scalars['String']['output']>;
+  terms_verified_at?: Maybe<Scalars['date']['output']>;
 };
 
 /** Boolean expression to filter rows from the table "providers". All fields are combined with a logical 'AND'. */
@@ -4978,22 +7083,38 @@ export type Providers_Bool_Exp = {
   _and?: InputMaybe<Array<Providers_Bool_Exp>>;
   _not?: InputMaybe<Providers_Bool_Exp>;
   _or?: InputMaybe<Array<Providers_Bool_Exp>>;
+  acceptable_use_url?: InputMaybe<String_Comparison_Exp>;
   label?: InputMaybe<String_Comparison_Exp>;
+  privacy_url?: InputMaybe<String_Comparison_Exp>;
   slug?: InputMaybe<String_Comparison_Exp>;
+  terms_url?: InputMaybe<String_Comparison_Exp>;
+  terms_verified_at?: InputMaybe<Date_Comparison_Exp>;
 };
 
 /** Ordering options when selecting data from "providers". */
 export type Providers_Order_By = {
+  acceptable_use_url?: InputMaybe<Order_By>;
   label?: InputMaybe<Order_By>;
+  privacy_url?: InputMaybe<Order_By>;
   slug?: InputMaybe<Order_By>;
+  terms_url?: InputMaybe<Order_By>;
+  terms_verified_at?: InputMaybe<Order_By>;
 };
 
 /** select columns of table "providers" */
 export enum Providers_Select_Column {
   /** column name */
+  AcceptableUseUrl = 'acceptable_use_url',
+  /** column name */
   Label = 'label',
   /** column name */
-  Slug = 'slug'
+  PrivacyUrl = 'privacy_url',
+  /** column name */
+  Slug = 'slug',
+  /** column name */
+  TermsUrl = 'terms_url',
+  /** column name */
+  TermsVerifiedAt = 'terms_verified_at'
 }
 
 /** Streaming cursor of the table "providers" */
@@ -5006,8 +7127,12 @@ export type Providers_Stream_Cursor_Input = {
 
 /** Initial value of the column from where the streaming should start */
 export type Providers_Stream_Cursor_Value_Input = {
+  acceptable_use_url?: InputMaybe<Scalars['String']['input']>;
   label?: InputMaybe<Scalars['String']['input']>;
+  privacy_url?: InputMaybe<Scalars['String']['input']>;
   slug?: InputMaybe<Scalars['String']['input']>;
+  terms_url?: InputMaybe<Scalars['String']['input']>;
+  terms_verified_at?: InputMaybe<Scalars['date']['input']>;
 };
 
 export type Query_Root = {
@@ -5016,6 +7141,10 @@ export type Query_Root = {
   affiliate_codes: Array<Affiliate_Codes>;
   /** fetch data from the table: "affiliate_codes" using primary key columns */
   affiliate_codes_by_pk?: Maybe<Affiliate_Codes>;
+  /** fetch data from the table: "affiliate_terms" */
+  affiliate_terms: Array<Affiliate_Terms>;
+  /** fetch data from the table: "affiliate_terms" using primary key columns */
+  affiliate_terms_by_pk?: Maybe<Affiliate_Terms>;
   /** fetch data from the table: "affiliates" */
   affiliates: Array<Affiliates>;
   /** fetch data from the table: "affiliates" using primary key columns */
@@ -5024,12 +7153,46 @@ export type Query_Root = {
   asset_imports: Array<Asset_Imports>;
   /** fetch data from the table: "asset_imports" using primary key columns */
   asset_imports_by_pk?: Maybe<Asset_Imports>;
-  /** An array relationship */
+  /** fetch data from the table: "asset_tag_counts" */
+  asset_tag_counts: Array<Asset_Tag_Counts>;
+  /** fetch aggregated fields from the table: "asset_tag_counts" */
+  asset_tag_counts_aggregate: Asset_Tag_Counts_Aggregate;
+  /** fetch data from the table: "asset_tags" */
+  asset_tags: Array<Asset_Tags>;
+  /** fetch aggregated fields from the table: "asset_tags" */
+  asset_tags_aggregate: Asset_Tags_Aggregate;
+  /** fetch data from the table: "assets" */
   assets: Array<Assets>;
-  /** An aggregate relationship */
+  /** fetch aggregated fields from the table: "assets" */
   assets_aggregate: Assets_Aggregate;
   /** fetch data from the table: "assets" using primary key columns */
   assets_by_pk?: Maybe<Assets>;
+  /** fetch data from the table: "assistant_memory" */
+  assistant_memory: Array<Assistant_Memory>;
+  /** fetch aggregated fields from the table: "assistant_memory" */
+  assistant_memory_aggregate: Assistant_Memory_Aggregate;
+  /** fetch data from the table: "assistant_memory" using primary key columns */
+  assistant_memory_by_pk?: Maybe<Assistant_Memory>;
+  /** fetch data from the table: "assistant_schedules" */
+  assistant_schedules: Array<Assistant_Schedules>;
+  /** fetch aggregated fields from the table: "assistant_schedules" */
+  assistant_schedules_aggregate: Assistant_Schedules_Aggregate;
+  /** fetch data from the table: "assistant_schedules" using primary key columns */
+  assistant_schedules_by_pk?: Maybe<Assistant_Schedules>;
+  /** fetch data from the table: "assistant_settings" */
+  assistant_settings: Array<Assistant_Settings>;
+  /** List available models and live credit estimates for one step of a plan waiting for confirmation, without starting a turn or calling an LLM. */
+  assistant_step_models: Assistant_Step_Models_Output;
+  /** fetch data from the table: "content_restrictions" */
+  content_restrictions: Array<Content_Restrictions>;
+  /** fetch data from the table: "content_restrictions" using primary key columns */
+  content_restrictions_by_pk?: Maybe<Content_Restrictions>;
+  /** fetch data from the table: "conversations" */
+  conversations: Array<Conversations>;
+  /** fetch aggregated fields from the table: "conversations" */
+  conversations_aggregate: Conversations_Aggregate;
+  /** fetch data from the table: "conversations" using primary key columns */
+  conversations_by_pk?: Maybe<Conversations>;
   /** fetch data from the table: "countries" */
   countries: Array<Countries>;
   /** fetch data from the table: "countries" using primary key columns */
@@ -5080,10 +7243,26 @@ export type Query_Root = {
   locales_by_pk?: Maybe<Locales>;
   /** fetch data from the table: "localized_product_prices" */
   localized_product_prices: Array<Localized_Product_Prices>;
+  /** fetch data from the table: "message_chunks" */
+  message_chunks: Array<Message_Chunks>;
+  /** fetch data from the table: "message_chunks" using primary key columns */
+  message_chunks_by_pk?: Maybe<Message_Chunks>;
+  /** fetch data from the table: "message_ratings" */
+  message_ratings: Array<Message_Ratings>;
+  /** An array relationship */
+  messages: Array<Messages>;
+  /** An aggregate relationship */
+  messages_aggregate: Messages_Aggregate;
+  /** fetch data from the table: "messages" using primary key columns */
+  messages_by_pk?: Maybe<Messages>;
   /** fetch data from the table: "model_capabilities" */
   model_capabilities: Array<Model_Capabilities>;
   /** fetch data from the table: "model_capabilities" using primary key columns */
   model_capabilities_by_pk?: Maybe<Model_Capabilities>;
+  /** fetch data from the table: "model_content_restrictions" */
+  model_content_restrictions: Array<Model_Content_Restrictions>;
+  /** fetch data from the table: "model_content_restrictions" using primary key columns */
+  model_content_restrictions_by_pk?: Maybe<Model_Content_Restrictions>;
   /** fetch data from the table: "model_translations" */
   model_translations: Array<Model_Translations>;
   /** fetch data from the table: "model_translations" using primary key columns */
@@ -5112,18 +7291,14 @@ export type Query_Root = {
   personal_access_tokens_aggregate: Personal_Access_Tokens_Aggregate;
   /** fetch data from the table: "personal_access_tokens" using primary key columns */
   personal_access_tokens_by_pk?: Maybe<Personal_Access_Tokens>;
-  /** fetch data from the table: "pipeline_examples" */
-  pipeline_examples: Array<Pipeline_Examples>;
-  /** fetch data from the table: "pipeline_examples" using primary key columns */
-  pipeline_examples_by_pk?: Maybe<Pipeline_Examples>;
-  /** fetch data from the table: "pipeline_examples_translations" */
-  pipeline_examples_translations: Array<Pipeline_Examples_Translations>;
-  /** fetch data from the table: "pipeline_examples_translations" using primary key columns */
-  pipeline_examples_translations_by_pk?: Maybe<Pipeline_Examples_Translations>;
   /** An array relationship */
   pipeline_models: Array<Pipeline_Models>;
   /** fetch data from the table: "pipeline_models" using primary key columns */
   pipeline_models_by_pk?: Maybe<Pipeline_Models>;
+  /** fetch data from the table: "pipeline_parameter_aliases" */
+  pipeline_parameter_aliases: Array<Pipeline_Parameter_Aliases>;
+  /** fetch data from the table: "pipeline_parameter_aliases" using primary key columns */
+  pipeline_parameter_aliases_by_pk?: Maybe<Pipeline_Parameter_Aliases>;
   /** Credit pricing for pipelines */
   pipeline_pricing: Array<Pipeline_Pricing_Row>;
   /** fetch data from the table: "pipeline_runs" */
@@ -5132,6 +7307,10 @@ export type Query_Root = {
   pipeline_runs_aggregate: Pipeline_Runs_Aggregate;
   /** fetch data from the table: "pipeline_runs" using primary key columns */
   pipeline_runs_by_pk?: Maybe<Pipeline_Runs>;
+  /** fetch data from the table: "pipeline_slug_aliases" */
+  pipeline_slug_aliases: Array<Pipeline_Slug_Aliases>;
+  /** fetch data from the table: "pipeline_slug_aliases" using primary key columns */
+  pipeline_slug_aliases_by_pk?: Maybe<Pipeline_Slug_Aliases>;
   /** fetch data from the table: "pipeline_translations" */
   pipeline_translations: Array<Pipeline_Translations>;
   /** fetch data from the table: "pipeline_translations" using primary key columns */
@@ -5142,38 +7321,54 @@ export type Query_Root = {
   pipelines_aggregate: Pipelines_Aggregate;
   /** fetch data from the table: "pipelines" using primary key columns */
   pipelines_by_pk?: Maybe<Pipelines>;
-  /** fetch data from the table: "plan_translations" */
-  plan_translations: Array<Plan_Translations>;
-  /** fetch data from the table: "plan_translations" using primary key columns */
-  plan_translations_by_pk?: Maybe<Plan_Translations>;
-  /** fetch data from the table: "plan_versions" */
-  plan_versions: Array<Plan_Versions>;
-  /** fetch data from the table: "plan_versions" using primary key columns */
-  plan_versions_by_pk?: Maybe<Plan_Versions>;
-  /** fetch data from the table: "plans" */
-  plans: Array<Plans>;
-  /** fetch data from the table: "plans" using primary key columns */
-  plans_by_pk?: Maybe<Plans>;
+  /** fetch data from the table: "projects" */
+  projects: Array<Projects>;
+  /** fetch aggregated fields from the table: "projects" */
+  projects_aggregate: Projects_Aggregate;
+  /** fetch data from the table: "projects" using primary key columns */
+  projects_by_pk?: Maybe<Projects>;
   /** fetch data from the table: "providers" */
   providers: Array<Providers>;
   /** fetch data from the table: "providers" using primary key columns */
   providers_by_pk?: Maybe<Providers>;
   /** execute function "resolve_payment_providers" which returns "payment_provider_resolved_row" */
   resolve_payment_providers: Array<Payment_Provider_Resolved_Row>;
-  /** fetch data from the table: "subscription_plan_changes" */
-  subscription_plan_changes: Array<Subscription_Plan_Changes>;
-  /** fetch data from the table: "subscription_plan_changes" using primary key columns */
-  subscription_plan_changes_by_pk?: Maybe<Subscription_Plan_Changes>;
+  /** fetch data from the table: "share_media" */
+  share_media: Array<Share_Media>;
+  /** fetch data from the table: "share_media" using primary key columns */
+  share_media_by_pk?: Maybe<Share_Media>;
+  /** fetch data from the table: "share_translations" */
+  share_translations: Array<Share_Translations>;
+  /** fetch data from the table: "share_translations" using primary key columns */
+  share_translations_by_pk?: Maybe<Share_Translations>;
   /** An array relationship */
-  subscriptions: Array<Subscriptions>;
-  /** fetch data from the table: "subscriptions" using primary key columns */
-  subscriptions_by_pk?: Maybe<Subscriptions>;
+  shares: Array<Shares>;
+  /** fetch data from the table: "shares" using primary key columns */
+  shares_by_pk?: Maybe<Shares>;
+  /** fetch data from the table: "storage_tiers" */
+  storage_tiers: Array<Storage_Tiers>;
+  /** fetch data from the table: "storage_tiers" using primary key columns */
+  storage_tiers_by_pk?: Maybe<Storage_Tiers>;
+  /** fetch data from the table: "style_kits" */
+  style_kits: Array<Style_Kits>;
+  /** fetch aggregated fields from the table: "style_kits" */
+  style_kits_aggregate: Style_Kits_Aggregate;
+  /** fetch data from the table: "style_kits" using primary key columns */
+  style_kits_by_pk?: Maybe<Style_Kits>;
+  /** An array relationship */
+  turns: Array<Turns>;
+  /** An aggregate relationship */
+  turns_aggregate: Turns_Aggregate;
+  /** fetch data from the table: "turns" using primary key columns */
+  turns_by_pk?: Maybe<Turns>;
   /** fetch data from the table: "user_credit_balance_breakdown" */
   user_credit_balance_breakdown: Array<User_Credit_Balance_Breakdown>;
-  /** fetch data from the table: "user_subscription_credits" */
-  user_subscription_credits: Array<User_Subscription_Credits>;
-  /** fetch data from the table: "user_subscription_credits" using primary key columns */
-  user_subscription_credits_by_pk?: Maybe<User_Subscription_Credits>;
+  /** fetch data from the table: "user_storage_quotas" */
+  user_storage_quotas: Array<User_Storage_Quotas>;
+  /** fetch data from the table: "welcome_grants" */
+  welcome_grants: Array<Welcome_Grants>;
+  /** fetch data from the table: "welcome_grants" using primary key columns */
+  welcome_grants_by_pk?: Maybe<Welcome_Grants>;
 };
 
 
@@ -5188,6 +7383,20 @@ export type Query_RootAffiliate_CodesArgs = {
 
 export type Query_RootAffiliate_Codes_By_PkArgs = {
   id: Scalars['uuid']['input'];
+};
+
+
+export type Query_RootAffiliate_TermsArgs = {
+  distinct_on?: InputMaybe<Array<Affiliate_Terms_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Affiliate_Terms_Order_By>>;
+  where?: InputMaybe<Affiliate_Terms_Bool_Exp>;
+};
+
+
+export type Query_RootAffiliate_Terms_By_PkArgs = {
+  slug: Scalars['String']['input'];
 };
 
 
@@ -5219,6 +7428,42 @@ export type Query_RootAsset_Imports_By_PkArgs = {
 };
 
 
+export type Query_RootAsset_Tag_CountsArgs = {
+  distinct_on?: InputMaybe<Array<Asset_Tag_Counts_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Asset_Tag_Counts_Order_By>>;
+  where?: InputMaybe<Asset_Tag_Counts_Bool_Exp>;
+};
+
+
+export type Query_RootAsset_Tag_Counts_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Asset_Tag_Counts_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Asset_Tag_Counts_Order_By>>;
+  where?: InputMaybe<Asset_Tag_Counts_Bool_Exp>;
+};
+
+
+export type Query_RootAsset_TagsArgs = {
+  distinct_on?: InputMaybe<Array<Asset_Tags_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Asset_Tags_Order_By>>;
+  where?: InputMaybe<Asset_Tags_Bool_Exp>;
+};
+
+
+export type Query_RootAsset_Tags_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Asset_Tags_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Asset_Tags_Order_By>>;
+  where?: InputMaybe<Asset_Tags_Bool_Exp>;
+};
+
+
 export type Query_RootAssetsArgs = {
   distinct_on?: InputMaybe<Array<Assets_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -5238,6 +7483,104 @@ export type Query_RootAssets_AggregateArgs = {
 
 
 export type Query_RootAssets_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Query_RootAssistant_MemoryArgs = {
+  distinct_on?: InputMaybe<Array<Assistant_Memory_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Assistant_Memory_Order_By>>;
+  where?: InputMaybe<Assistant_Memory_Bool_Exp>;
+};
+
+
+export type Query_RootAssistant_Memory_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Assistant_Memory_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Assistant_Memory_Order_By>>;
+  where?: InputMaybe<Assistant_Memory_Bool_Exp>;
+};
+
+
+export type Query_RootAssistant_Memory_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Query_RootAssistant_SchedulesArgs = {
+  distinct_on?: InputMaybe<Array<Assistant_Schedules_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Assistant_Schedules_Order_By>>;
+  where?: InputMaybe<Assistant_Schedules_Bool_Exp>;
+};
+
+
+export type Query_RootAssistant_Schedules_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Assistant_Schedules_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Assistant_Schedules_Order_By>>;
+  where?: InputMaybe<Assistant_Schedules_Bool_Exp>;
+};
+
+
+export type Query_RootAssistant_Schedules_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Query_RootAssistant_SettingsArgs = {
+  distinct_on?: InputMaybe<Array<Assistant_Settings_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Assistant_Settings_Order_By>>;
+  where?: InputMaybe<Assistant_Settings_Bool_Exp>;
+};
+
+
+export type Query_RootAssistant_Step_ModelsArgs = {
+  plan_message_id: Scalars['uuid']['input'];
+  step: Scalars['String']['input'];
+};
+
+
+export type Query_RootContent_RestrictionsArgs = {
+  distinct_on?: InputMaybe<Array<Content_Restrictions_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Content_Restrictions_Order_By>>;
+  where?: InputMaybe<Content_Restrictions_Bool_Exp>;
+};
+
+
+export type Query_RootContent_Restrictions_By_PkArgs = {
+  slug: Scalars['String']['input'];
+};
+
+
+export type Query_RootConversationsArgs = {
+  distinct_on?: InputMaybe<Array<Conversations_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Conversations_Order_By>>;
+  where?: InputMaybe<Conversations_Bool_Exp>;
+};
+
+
+export type Query_RootConversations_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Conversations_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Conversations_Order_By>>;
+  where?: InputMaybe<Conversations_Bool_Exp>;
+};
+
+
+export type Query_RootConversations_By_PkArgs = {
   id: Scalars['uuid']['input'];
 };
 
@@ -5390,6 +7733,53 @@ export type Query_RootLocalized_Product_PricesArgs = {
 };
 
 
+export type Query_RootMessage_ChunksArgs = {
+  distinct_on?: InputMaybe<Array<Message_Chunks_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Message_Chunks_Order_By>>;
+  where?: InputMaybe<Message_Chunks_Bool_Exp>;
+};
+
+
+export type Query_RootMessage_Chunks_By_PkArgs = {
+  seq: Scalars['Int']['input'];
+  turn_id: Scalars['uuid']['input'];
+};
+
+
+export type Query_RootMessage_RatingsArgs = {
+  distinct_on?: InputMaybe<Array<Message_Ratings_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Message_Ratings_Order_By>>;
+  where?: InputMaybe<Message_Ratings_Bool_Exp>;
+};
+
+
+export type Query_RootMessagesArgs = {
+  distinct_on?: InputMaybe<Array<Messages_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Messages_Order_By>>;
+  where?: InputMaybe<Messages_Bool_Exp>;
+};
+
+
+export type Query_RootMessages_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Messages_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Messages_Order_By>>;
+  where?: InputMaybe<Messages_Bool_Exp>;
+};
+
+
+export type Query_RootMessages_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
 export type Query_RootModel_CapabilitiesArgs = {
   distinct_on?: InputMaybe<Array<Model_Capabilities_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -5402,6 +7792,21 @@ export type Query_RootModel_CapabilitiesArgs = {
 export type Query_RootModel_Capabilities_By_PkArgs = {
   capability_slug: Scalars['String']['input'];
   model_slug: Scalars['String']['input'];
+};
+
+
+export type Query_RootModel_Content_RestrictionsArgs = {
+  distinct_on?: InputMaybe<Array<Model_Content_Restrictions_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Model_Content_Restrictions_Order_By>>;
+  where?: InputMaybe<Model_Content_Restrictions_Bool_Exp>;
+};
+
+
+export type Query_RootModel_Content_Restrictions_By_PkArgs = {
+  model_slug: Scalars['String']['input'];
+  restriction_slug: Scalars['String']['input'];
 };
 
 
@@ -5509,35 +7914,6 @@ export type Query_RootPersonal_Access_Tokens_By_PkArgs = {
 };
 
 
-export type Query_RootPipeline_ExamplesArgs = {
-  distinct_on?: InputMaybe<Array<Pipeline_Examples_Select_Column>>;
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Pipeline_Examples_Order_By>>;
-  where?: InputMaybe<Pipeline_Examples_Bool_Exp>;
-};
-
-
-export type Query_RootPipeline_Examples_By_PkArgs = {
-  id: Scalars['uuid']['input'];
-};
-
-
-export type Query_RootPipeline_Examples_TranslationsArgs = {
-  distinct_on?: InputMaybe<Array<Pipeline_Examples_Translations_Select_Column>>;
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Pipeline_Examples_Translations_Order_By>>;
-  where?: InputMaybe<Pipeline_Examples_Translations_Bool_Exp>;
-};
-
-
-export type Query_RootPipeline_Examples_Translations_By_PkArgs = {
-  example_id: Scalars['uuid']['input'];
-  locale: Scalars['String']['input'];
-};
-
-
 export type Query_RootPipeline_ModelsArgs = {
   distinct_on?: InputMaybe<Array<Pipeline_Models_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -5550,6 +7926,22 @@ export type Query_RootPipeline_ModelsArgs = {
 export type Query_RootPipeline_Models_By_PkArgs = {
   model_slug: Scalars['String']['input'];
   pipeline_slug: Scalars['String']['input'];
+};
+
+
+export type Query_RootPipeline_Parameter_AliasesArgs = {
+  distinct_on?: InputMaybe<Array<Pipeline_Parameter_Aliases_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Pipeline_Parameter_Aliases_Order_By>>;
+  where?: InputMaybe<Pipeline_Parameter_Aliases_Bool_Exp>;
+};
+
+
+export type Query_RootPipeline_Parameter_Aliases_By_PkArgs = {
+  alias: Scalars['String']['input'];
+  pipeline_slug: Scalars['String']['input'];
+  side: Scalars['String']['input'];
 };
 
 
@@ -5573,6 +7965,20 @@ export type Query_RootPipeline_Runs_AggregateArgs = {
 
 export type Query_RootPipeline_Runs_By_PkArgs = {
   id: Scalars['uuid']['input'];
+};
+
+
+export type Query_RootPipeline_Slug_AliasesArgs = {
+  distinct_on?: InputMaybe<Array<Pipeline_Slug_Aliases_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Pipeline_Slug_Aliases_Order_By>>;
+  where?: InputMaybe<Pipeline_Slug_Aliases_Bool_Exp>;
+};
+
+
+export type Query_RootPipeline_Slug_Aliases_By_PkArgs = {
+  slug: Scalars['String']['input'];
 };
 
 
@@ -5614,45 +8020,25 @@ export type Query_RootPipelines_By_PkArgs = {
 };
 
 
-export type Query_RootPlan_TranslationsArgs = {
-  distinct_on?: InputMaybe<Array<Plan_Translations_Select_Column>>;
+export type Query_RootProjectsArgs = {
+  distinct_on?: InputMaybe<Array<Projects_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Plan_Translations_Order_By>>;
-  where?: InputMaybe<Plan_Translations_Bool_Exp>;
+  order_by?: InputMaybe<Array<Projects_Order_By>>;
+  where?: InputMaybe<Projects_Bool_Exp>;
 };
 
 
-export type Query_RootPlan_Translations_By_PkArgs = {
-  locale: Scalars['String']['input'];
-  plan_id: Scalars['uuid']['input'];
-};
-
-
-export type Query_RootPlan_VersionsArgs = {
-  distinct_on?: InputMaybe<Array<Plan_Versions_Select_Column>>;
+export type Query_RootProjects_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Projects_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Plan_Versions_Order_By>>;
-  where?: InputMaybe<Plan_Versions_Bool_Exp>;
+  order_by?: InputMaybe<Array<Projects_Order_By>>;
+  where?: InputMaybe<Projects_Bool_Exp>;
 };
 
 
-export type Query_RootPlan_Versions_By_PkArgs = {
-  id: Scalars['uuid']['input'];
-};
-
-
-export type Query_RootPlansArgs = {
-  distinct_on?: InputMaybe<Array<Plans_Select_Column>>;
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Plans_Order_By>>;
-  where?: InputMaybe<Plans_Bool_Exp>;
-};
-
-
-export type Query_RootPlans_By_PkArgs = {
+export type Query_RootProjects_By_PkArgs = {
   id: Scalars['uuid']['input'];
 };
 
@@ -5681,30 +8067,106 @@ export type Query_RootResolve_Payment_ProvidersArgs = {
 };
 
 
-export type Query_RootSubscription_Plan_ChangesArgs = {
-  distinct_on?: InputMaybe<Array<Subscription_Plan_Changes_Select_Column>>;
+export type Query_RootShare_MediaArgs = {
+  distinct_on?: InputMaybe<Array<Share_Media_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Subscription_Plan_Changes_Order_By>>;
-  where?: InputMaybe<Subscription_Plan_Changes_Bool_Exp>;
+  order_by?: InputMaybe<Array<Share_Media_Order_By>>;
+  where?: InputMaybe<Share_Media_Bool_Exp>;
 };
 
 
-export type Query_RootSubscription_Plan_Changes_By_PkArgs = {
+export type Query_RootShare_Media_By_PkArgs = {
+  position: Scalars['Int']['input'];
+  share_id: Scalars['uuid']['input'];
+};
+
+
+export type Query_RootShare_TranslationsArgs = {
+  distinct_on?: InputMaybe<Array<Share_Translations_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Share_Translations_Order_By>>;
+  where?: InputMaybe<Share_Translations_Bool_Exp>;
+};
+
+
+export type Query_RootShare_Translations_By_PkArgs = {
+  locale: Scalars['String']['input'];
+  share_id: Scalars['uuid']['input'];
+};
+
+
+export type Query_RootSharesArgs = {
+  distinct_on?: InputMaybe<Array<Shares_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Shares_Order_By>>;
+  where?: InputMaybe<Shares_Bool_Exp>;
+};
+
+
+export type Query_RootShares_By_PkArgs = {
   id: Scalars['uuid']['input'];
 };
 
 
-export type Query_RootSubscriptionsArgs = {
-  distinct_on?: InputMaybe<Array<Subscriptions_Select_Column>>;
+export type Query_RootStorage_TiersArgs = {
+  distinct_on?: InputMaybe<Array<Storage_Tiers_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Subscriptions_Order_By>>;
-  where?: InputMaybe<Subscriptions_Bool_Exp>;
+  order_by?: InputMaybe<Array<Storage_Tiers_Order_By>>;
+  where?: InputMaybe<Storage_Tiers_Bool_Exp>;
 };
 
 
-export type Query_RootSubscriptions_By_PkArgs = {
+export type Query_RootStorage_Tiers_By_PkArgs = {
+  slug: Scalars['String']['input'];
+};
+
+
+export type Query_RootStyle_KitsArgs = {
+  distinct_on?: InputMaybe<Array<Style_Kits_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Style_Kits_Order_By>>;
+  where?: InputMaybe<Style_Kits_Bool_Exp>;
+};
+
+
+export type Query_RootStyle_Kits_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Style_Kits_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Style_Kits_Order_By>>;
+  where?: InputMaybe<Style_Kits_Bool_Exp>;
+};
+
+
+export type Query_RootStyle_Kits_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Query_RootTurnsArgs = {
+  distinct_on?: InputMaybe<Array<Turns_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Turns_Order_By>>;
+  where?: InputMaybe<Turns_Bool_Exp>;
+};
+
+
+export type Query_RootTurns_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Turns_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Turns_Order_By>>;
+  where?: InputMaybe<Turns_Bool_Exp>;
+};
+
+
+export type Query_RootTurns_By_PkArgs = {
   id: Scalars['uuid']['input'];
 };
 
@@ -5718,27 +8180,38 @@ export type Query_RootUser_Credit_Balance_BreakdownArgs = {
 };
 
 
-export type Query_RootUser_Subscription_CreditsArgs = {
-  distinct_on?: InputMaybe<Array<User_Subscription_Credits_Select_Column>>;
+export type Query_RootUser_Storage_QuotasArgs = {
+  distinct_on?: InputMaybe<Array<User_Storage_Quotas_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<User_Subscription_Credits_Order_By>>;
-  where?: InputMaybe<User_Subscription_Credits_Bool_Exp>;
+  order_by?: InputMaybe<Array<User_Storage_Quotas_Order_By>>;
+  where?: InputMaybe<User_Storage_Quotas_Bool_Exp>;
 };
 
 
-export type Query_RootUser_Subscription_Credits_By_PkArgs = {
-  user_id: Scalars['uuid']['input'];
+export type Query_RootWelcome_GrantsArgs = {
+  distinct_on?: InputMaybe<Array<Welcome_Grants_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Welcome_Grants_Order_By>>;
+  where?: InputMaybe<Welcome_Grants_Bool_Exp>;
+};
+
+
+export type Query_RootWelcome_Grants_By_PkArgs = {
+  slug: Scalars['String']['input'];
 };
 
 export type Referral_Entry = {
   __typename?: 'referral_entry';
   commission_cents: Scalars['Int']['output'];
+  /** Credits in the packs the person bought, refunds left out. */
+  credits_bought: Scalars['Float']['output'];
   email: Scalars['String']['output'];
   name: Scalars['String']['output'];
-  plan_name: Scalars['String']['output'];
+  /** How many credit packs the person bought. */
+  purchases: Scalars['Int']['output'];
   signed_up_at: Scalars['String']['output'];
-  subscription_status: Scalars['String']['output'];
   user_id: Scalars['String']['output'];
 };
 
@@ -5792,6 +8265,599 @@ export type Run_Pipeline_Output = {
   workflow_id: Scalars['String']['output'];
 };
 
+/** columns and relationships of "share_media" */
+export type Share_Media = {
+  __typename?: 'share_media';
+  duration_sec?: Maybe<Scalars['numeric']['output']>;
+  height?: Maybe<Scalars['Int']['output']>;
+  kind: Scalars['String']['output'];
+  position: Scalars['Int']['output'];
+  poster_url?: Maybe<Scalars['String']['output']>;
+  role: Scalars['String']['output'];
+  /** An object relationship */
+  share: Shares;
+  share_id: Scalars['uuid']['output'];
+  url: Scalars['String']['output'];
+  width?: Maybe<Scalars['Int']['output']>;
+};
+
+/** order by aggregate values of table "share_media" */
+export type Share_Media_Aggregate_Order_By = {
+  avg?: InputMaybe<Share_Media_Avg_Order_By>;
+  count?: InputMaybe<Order_By>;
+  max?: InputMaybe<Share_Media_Max_Order_By>;
+  min?: InputMaybe<Share_Media_Min_Order_By>;
+  stddev?: InputMaybe<Share_Media_Stddev_Order_By>;
+  stddev_pop?: InputMaybe<Share_Media_Stddev_Pop_Order_By>;
+  stddev_samp?: InputMaybe<Share_Media_Stddev_Samp_Order_By>;
+  sum?: InputMaybe<Share_Media_Sum_Order_By>;
+  var_pop?: InputMaybe<Share_Media_Var_Pop_Order_By>;
+  var_samp?: InputMaybe<Share_Media_Var_Samp_Order_By>;
+  variance?: InputMaybe<Share_Media_Variance_Order_By>;
+};
+
+/** order by avg() on columns of table "share_media" */
+export type Share_Media_Avg_Order_By = {
+  duration_sec?: InputMaybe<Order_By>;
+  height?: InputMaybe<Order_By>;
+  position?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
+};
+
+/** Boolean expression to filter rows from the table "share_media". All fields are combined with a logical 'AND'. */
+export type Share_Media_Bool_Exp = {
+  _and?: InputMaybe<Array<Share_Media_Bool_Exp>>;
+  _not?: InputMaybe<Share_Media_Bool_Exp>;
+  _or?: InputMaybe<Array<Share_Media_Bool_Exp>>;
+  duration_sec?: InputMaybe<Numeric_Comparison_Exp>;
+  height?: InputMaybe<Int_Comparison_Exp>;
+  kind?: InputMaybe<String_Comparison_Exp>;
+  position?: InputMaybe<Int_Comparison_Exp>;
+  poster_url?: InputMaybe<String_Comparison_Exp>;
+  role?: InputMaybe<String_Comparison_Exp>;
+  share?: InputMaybe<Shares_Bool_Exp>;
+  share_id?: InputMaybe<Uuid_Comparison_Exp>;
+  url?: InputMaybe<String_Comparison_Exp>;
+  width?: InputMaybe<Int_Comparison_Exp>;
+};
+
+/** order by max() on columns of table "share_media" */
+export type Share_Media_Max_Order_By = {
+  duration_sec?: InputMaybe<Order_By>;
+  height?: InputMaybe<Order_By>;
+  kind?: InputMaybe<Order_By>;
+  position?: InputMaybe<Order_By>;
+  poster_url?: InputMaybe<Order_By>;
+  role?: InputMaybe<Order_By>;
+  share_id?: InputMaybe<Order_By>;
+  url?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
+};
+
+/** order by min() on columns of table "share_media" */
+export type Share_Media_Min_Order_By = {
+  duration_sec?: InputMaybe<Order_By>;
+  height?: InputMaybe<Order_By>;
+  kind?: InputMaybe<Order_By>;
+  position?: InputMaybe<Order_By>;
+  poster_url?: InputMaybe<Order_By>;
+  role?: InputMaybe<Order_By>;
+  share_id?: InputMaybe<Order_By>;
+  url?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
+};
+
+/** Ordering options when selecting data from "share_media". */
+export type Share_Media_Order_By = {
+  duration_sec?: InputMaybe<Order_By>;
+  height?: InputMaybe<Order_By>;
+  kind?: InputMaybe<Order_By>;
+  position?: InputMaybe<Order_By>;
+  poster_url?: InputMaybe<Order_By>;
+  role?: InputMaybe<Order_By>;
+  share?: InputMaybe<Shares_Order_By>;
+  share_id?: InputMaybe<Order_By>;
+  url?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "share_media" */
+export enum Share_Media_Select_Column {
+  /** column name */
+  DurationSec = 'duration_sec',
+  /** column name */
+  Height = 'height',
+  /** column name */
+  Kind = 'kind',
+  /** column name */
+  Position = 'position',
+  /** column name */
+  PosterUrl = 'poster_url',
+  /** column name */
+  Role = 'role',
+  /** column name */
+  ShareId = 'share_id',
+  /** column name */
+  Url = 'url',
+  /** column name */
+  Width = 'width'
+}
+
+/** order by stddev() on columns of table "share_media" */
+export type Share_Media_Stddev_Order_By = {
+  duration_sec?: InputMaybe<Order_By>;
+  height?: InputMaybe<Order_By>;
+  position?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
+};
+
+/** order by stddev_pop() on columns of table "share_media" */
+export type Share_Media_Stddev_Pop_Order_By = {
+  duration_sec?: InputMaybe<Order_By>;
+  height?: InputMaybe<Order_By>;
+  position?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
+};
+
+/** order by stddev_samp() on columns of table "share_media" */
+export type Share_Media_Stddev_Samp_Order_By = {
+  duration_sec?: InputMaybe<Order_By>;
+  height?: InputMaybe<Order_By>;
+  position?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
+};
+
+/** Streaming cursor of the table "share_media" */
+export type Share_Media_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Share_Media_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Share_Media_Stream_Cursor_Value_Input = {
+  duration_sec?: InputMaybe<Scalars['numeric']['input']>;
+  height?: InputMaybe<Scalars['Int']['input']>;
+  kind?: InputMaybe<Scalars['String']['input']>;
+  position?: InputMaybe<Scalars['Int']['input']>;
+  poster_url?: InputMaybe<Scalars['String']['input']>;
+  role?: InputMaybe<Scalars['String']['input']>;
+  share_id?: InputMaybe<Scalars['uuid']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+  width?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/** order by sum() on columns of table "share_media" */
+export type Share_Media_Sum_Order_By = {
+  duration_sec?: InputMaybe<Order_By>;
+  height?: InputMaybe<Order_By>;
+  position?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
+};
+
+/** order by var_pop() on columns of table "share_media" */
+export type Share_Media_Var_Pop_Order_By = {
+  duration_sec?: InputMaybe<Order_By>;
+  height?: InputMaybe<Order_By>;
+  position?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
+};
+
+/** order by var_samp() on columns of table "share_media" */
+export type Share_Media_Var_Samp_Order_By = {
+  duration_sec?: InputMaybe<Order_By>;
+  height?: InputMaybe<Order_By>;
+  position?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
+};
+
+/** order by variance() on columns of table "share_media" */
+export type Share_Media_Variance_Order_By = {
+  duration_sec?: InputMaybe<Order_By>;
+  height?: InputMaybe<Order_By>;
+  position?: InputMaybe<Order_By>;
+  width?: InputMaybe<Order_By>;
+};
+
+/** columns and relationships of "share_translations" */
+export type Share_Translations = {
+  __typename?: 'share_translations';
+  caption?: Maybe<Scalars['String']['output']>;
+  locale: Scalars['String']['output'];
+  /** An object relationship */
+  share: Shares;
+  share_id: Scalars['uuid']['output'];
+  title?: Maybe<Scalars['String']['output']>;
+  updated_at: Scalars['timestamptz']['output'];
+};
+
+/** order by aggregate values of table "share_translations" */
+export type Share_Translations_Aggregate_Order_By = {
+  count?: InputMaybe<Order_By>;
+  max?: InputMaybe<Share_Translations_Max_Order_By>;
+  min?: InputMaybe<Share_Translations_Min_Order_By>;
+};
+
+/** Boolean expression to filter rows from the table "share_translations". All fields are combined with a logical 'AND'. */
+export type Share_Translations_Bool_Exp = {
+  _and?: InputMaybe<Array<Share_Translations_Bool_Exp>>;
+  _not?: InputMaybe<Share_Translations_Bool_Exp>;
+  _or?: InputMaybe<Array<Share_Translations_Bool_Exp>>;
+  caption?: InputMaybe<String_Comparison_Exp>;
+  locale?: InputMaybe<String_Comparison_Exp>;
+  share?: InputMaybe<Shares_Bool_Exp>;
+  share_id?: InputMaybe<Uuid_Comparison_Exp>;
+  title?: InputMaybe<String_Comparison_Exp>;
+  updated_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+};
+
+/** order by max() on columns of table "share_translations" */
+export type Share_Translations_Max_Order_By = {
+  caption?: InputMaybe<Order_By>;
+  locale?: InputMaybe<Order_By>;
+  share_id?: InputMaybe<Order_By>;
+  title?: InputMaybe<Order_By>;
+  updated_at?: InputMaybe<Order_By>;
+};
+
+/** order by min() on columns of table "share_translations" */
+export type Share_Translations_Min_Order_By = {
+  caption?: InputMaybe<Order_By>;
+  locale?: InputMaybe<Order_By>;
+  share_id?: InputMaybe<Order_By>;
+  title?: InputMaybe<Order_By>;
+  updated_at?: InputMaybe<Order_By>;
+};
+
+/** Ordering options when selecting data from "share_translations". */
+export type Share_Translations_Order_By = {
+  caption?: InputMaybe<Order_By>;
+  locale?: InputMaybe<Order_By>;
+  share?: InputMaybe<Shares_Order_By>;
+  share_id?: InputMaybe<Order_By>;
+  title?: InputMaybe<Order_By>;
+  updated_at?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "share_translations" */
+export enum Share_Translations_Select_Column {
+  /** column name */
+  Caption = 'caption',
+  /** column name */
+  Locale = 'locale',
+  /** column name */
+  ShareId = 'share_id',
+  /** column name */
+  Title = 'title',
+  /** column name */
+  UpdatedAt = 'updated_at'
+}
+
+/** Streaming cursor of the table "share_translations" */
+export type Share_Translations_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Share_Translations_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Share_Translations_Stream_Cursor_Value_Input = {
+  caption?: InputMaybe<Scalars['String']['input']>;
+  locale?: InputMaybe<Scalars['String']['input']>;
+  share_id?: InputMaybe<Scalars['uuid']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
+};
+
+/** columns and relationships of "shares" */
+export type Shares = {
+  __typename?: 'shares';
+  caption?: Maybe<Scalars['String']['output']>;
+  ceiling_mc?: Maybe<Scalars['Int']['output']>;
+  content?: Maybe<Scalars['String']['output']>;
+  content_kind?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['timestamptz']['output'];
+  credits_mc?: Maybe<Scalars['Int']['output']>;
+  featured_rank?: Maybe<Scalars['Int']['output']>;
+  id: Scalars['uuid']['output'];
+  inputs?: Maybe<Scalars['jsonb']['output']>;
+  is_official?: Maybe<Scalars['Boolean']['output']>;
+  locale: Scalars['String']['output'];
+  /** An array relationship */
+  media: Array<Share_Media>;
+  /** An object relationship */
+  model?: Maybe<Models>;
+  model_slug?: Maybe<Scalars['String']['output']>;
+  /** An object relationship */
+  pipeline: Pipelines;
+  pipeline_id: Scalars['uuid']['output'];
+  published_at: Scalars['timestamptz']['output'];
+  slug: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  /** An array relationship */
+  translations: Array<Share_Translations>;
+  updated_at: Scalars['timestamptz']['output'];
+  visibility: Scalars['String']['output'];
+  watermark: Scalars['Boolean']['output'];
+};
+
+
+/** columns and relationships of "shares" */
+export type SharesInputsArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+/** columns and relationships of "shares" */
+export type SharesMediaArgs = {
+  distinct_on?: InputMaybe<Array<Share_Media_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Share_Media_Order_By>>;
+  where?: InputMaybe<Share_Media_Bool_Exp>;
+};
+
+
+/** columns and relationships of "shares" */
+export type SharesTranslationsArgs = {
+  distinct_on?: InputMaybe<Array<Share_Translations_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Share_Translations_Order_By>>;
+  where?: InputMaybe<Share_Translations_Bool_Exp>;
+};
+
+/** order by aggregate values of table "shares" */
+export type Shares_Aggregate_Order_By = {
+  avg?: InputMaybe<Shares_Avg_Order_By>;
+  count?: InputMaybe<Order_By>;
+  max?: InputMaybe<Shares_Max_Order_By>;
+  min?: InputMaybe<Shares_Min_Order_By>;
+  stddev?: InputMaybe<Shares_Stddev_Order_By>;
+  stddev_pop?: InputMaybe<Shares_Stddev_Pop_Order_By>;
+  stddev_samp?: InputMaybe<Shares_Stddev_Samp_Order_By>;
+  sum?: InputMaybe<Shares_Sum_Order_By>;
+  var_pop?: InputMaybe<Shares_Var_Pop_Order_By>;
+  var_samp?: InputMaybe<Shares_Var_Samp_Order_By>;
+  variance?: InputMaybe<Shares_Variance_Order_By>;
+};
+
+/** order by avg() on columns of table "shares" */
+export type Shares_Avg_Order_By = {
+  ceiling_mc?: InputMaybe<Order_By>;
+  credits_mc?: InputMaybe<Order_By>;
+  featured_rank?: InputMaybe<Order_By>;
+};
+
+/** Boolean expression to filter rows from the table "shares". All fields are combined with a logical 'AND'. */
+export type Shares_Bool_Exp = {
+  _and?: InputMaybe<Array<Shares_Bool_Exp>>;
+  _not?: InputMaybe<Shares_Bool_Exp>;
+  _or?: InputMaybe<Array<Shares_Bool_Exp>>;
+  caption?: InputMaybe<String_Comparison_Exp>;
+  ceiling_mc?: InputMaybe<Int_Comparison_Exp>;
+  content?: InputMaybe<String_Comparison_Exp>;
+  content_kind?: InputMaybe<String_Comparison_Exp>;
+  created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  credits_mc?: InputMaybe<Int_Comparison_Exp>;
+  featured_rank?: InputMaybe<Int_Comparison_Exp>;
+  id?: InputMaybe<Uuid_Comparison_Exp>;
+  inputs?: InputMaybe<Jsonb_Comparison_Exp>;
+  is_official?: InputMaybe<Boolean_Comparison_Exp>;
+  locale?: InputMaybe<String_Comparison_Exp>;
+  media?: InputMaybe<Share_Media_Bool_Exp>;
+  model?: InputMaybe<Models_Bool_Exp>;
+  model_slug?: InputMaybe<String_Comparison_Exp>;
+  pipeline?: InputMaybe<Pipelines_Bool_Exp>;
+  pipeline_id?: InputMaybe<Uuid_Comparison_Exp>;
+  published_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  slug?: InputMaybe<String_Comparison_Exp>;
+  status?: InputMaybe<String_Comparison_Exp>;
+  title?: InputMaybe<String_Comparison_Exp>;
+  translations?: InputMaybe<Share_Translations_Bool_Exp>;
+  updated_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  visibility?: InputMaybe<String_Comparison_Exp>;
+  watermark?: InputMaybe<Boolean_Comparison_Exp>;
+};
+
+/** order by max() on columns of table "shares" */
+export type Shares_Max_Order_By = {
+  caption?: InputMaybe<Order_By>;
+  ceiling_mc?: InputMaybe<Order_By>;
+  content?: InputMaybe<Order_By>;
+  content_kind?: InputMaybe<Order_By>;
+  created_at?: InputMaybe<Order_By>;
+  credits_mc?: InputMaybe<Order_By>;
+  featured_rank?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  locale?: InputMaybe<Order_By>;
+  model_slug?: InputMaybe<Order_By>;
+  pipeline_id?: InputMaybe<Order_By>;
+  published_at?: InputMaybe<Order_By>;
+  slug?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  title?: InputMaybe<Order_By>;
+  updated_at?: InputMaybe<Order_By>;
+  visibility?: InputMaybe<Order_By>;
+};
+
+/** order by min() on columns of table "shares" */
+export type Shares_Min_Order_By = {
+  caption?: InputMaybe<Order_By>;
+  ceiling_mc?: InputMaybe<Order_By>;
+  content?: InputMaybe<Order_By>;
+  content_kind?: InputMaybe<Order_By>;
+  created_at?: InputMaybe<Order_By>;
+  credits_mc?: InputMaybe<Order_By>;
+  featured_rank?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  locale?: InputMaybe<Order_By>;
+  model_slug?: InputMaybe<Order_By>;
+  pipeline_id?: InputMaybe<Order_By>;
+  published_at?: InputMaybe<Order_By>;
+  slug?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  title?: InputMaybe<Order_By>;
+  updated_at?: InputMaybe<Order_By>;
+  visibility?: InputMaybe<Order_By>;
+};
+
+/** Ordering options when selecting data from "shares". */
+export type Shares_Order_By = {
+  caption?: InputMaybe<Order_By>;
+  ceiling_mc?: InputMaybe<Order_By>;
+  content?: InputMaybe<Order_By>;
+  content_kind?: InputMaybe<Order_By>;
+  created_at?: InputMaybe<Order_By>;
+  credits_mc?: InputMaybe<Order_By>;
+  featured_rank?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  inputs?: InputMaybe<Order_By>;
+  is_official?: InputMaybe<Order_By>;
+  locale?: InputMaybe<Order_By>;
+  media_aggregate?: InputMaybe<Share_Media_Aggregate_Order_By>;
+  model?: InputMaybe<Models_Order_By>;
+  model_slug?: InputMaybe<Order_By>;
+  pipeline?: InputMaybe<Pipelines_Order_By>;
+  pipeline_id?: InputMaybe<Order_By>;
+  published_at?: InputMaybe<Order_By>;
+  slug?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  title?: InputMaybe<Order_By>;
+  translations_aggregate?: InputMaybe<Share_Translations_Aggregate_Order_By>;
+  updated_at?: InputMaybe<Order_By>;
+  visibility?: InputMaybe<Order_By>;
+  watermark?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "shares" */
+export enum Shares_Select_Column {
+  /** column name */
+  Caption = 'caption',
+  /** column name */
+  CeilingMc = 'ceiling_mc',
+  /** column name */
+  Content = 'content',
+  /** column name */
+  ContentKind = 'content_kind',
+  /** column name */
+  CreatedAt = 'created_at',
+  /** column name */
+  CreditsMc = 'credits_mc',
+  /** column name */
+  FeaturedRank = 'featured_rank',
+  /** column name */
+  Id = 'id',
+  /** column name */
+  Inputs = 'inputs',
+  /** column name */
+  IsOfficial = 'is_official',
+  /** column name */
+  Locale = 'locale',
+  /** column name */
+  ModelSlug = 'model_slug',
+  /** column name */
+  PipelineId = 'pipeline_id',
+  /** column name */
+  PublishedAt = 'published_at',
+  /** column name */
+  Slug = 'slug',
+  /** column name */
+  Status = 'status',
+  /** column name */
+  Title = 'title',
+  /** column name */
+  UpdatedAt = 'updated_at',
+  /** column name */
+  Visibility = 'visibility',
+  /** column name */
+  Watermark = 'watermark'
+}
+
+/** order by stddev() on columns of table "shares" */
+export type Shares_Stddev_Order_By = {
+  ceiling_mc?: InputMaybe<Order_By>;
+  credits_mc?: InputMaybe<Order_By>;
+  featured_rank?: InputMaybe<Order_By>;
+};
+
+/** order by stddev_pop() on columns of table "shares" */
+export type Shares_Stddev_Pop_Order_By = {
+  ceiling_mc?: InputMaybe<Order_By>;
+  credits_mc?: InputMaybe<Order_By>;
+  featured_rank?: InputMaybe<Order_By>;
+};
+
+/** order by stddev_samp() on columns of table "shares" */
+export type Shares_Stddev_Samp_Order_By = {
+  ceiling_mc?: InputMaybe<Order_By>;
+  credits_mc?: InputMaybe<Order_By>;
+  featured_rank?: InputMaybe<Order_By>;
+};
+
+/** Streaming cursor of the table "shares" */
+export type Shares_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Shares_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Shares_Stream_Cursor_Value_Input = {
+  caption?: InputMaybe<Scalars['String']['input']>;
+  ceiling_mc?: InputMaybe<Scalars['Int']['input']>;
+  content?: InputMaybe<Scalars['String']['input']>;
+  content_kind?: InputMaybe<Scalars['String']['input']>;
+  created_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  credits_mc?: InputMaybe<Scalars['Int']['input']>;
+  featured_rank?: InputMaybe<Scalars['Int']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  inputs?: InputMaybe<Scalars['jsonb']['input']>;
+  is_official?: InputMaybe<Scalars['Boolean']['input']>;
+  locale?: InputMaybe<Scalars['String']['input']>;
+  model_slug?: InputMaybe<Scalars['String']['input']>;
+  pipeline_id?: InputMaybe<Scalars['uuid']['input']>;
+  published_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  visibility?: InputMaybe<Scalars['String']['input']>;
+  watermark?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** order by sum() on columns of table "shares" */
+export type Shares_Sum_Order_By = {
+  ceiling_mc?: InputMaybe<Order_By>;
+  credits_mc?: InputMaybe<Order_By>;
+  featured_rank?: InputMaybe<Order_By>;
+};
+
+/** order by var_pop() on columns of table "shares" */
+export type Shares_Var_Pop_Order_By = {
+  ceiling_mc?: InputMaybe<Order_By>;
+  credits_mc?: InputMaybe<Order_By>;
+  featured_rank?: InputMaybe<Order_By>;
+};
+
+/** order by var_samp() on columns of table "shares" */
+export type Shares_Var_Samp_Order_By = {
+  ceiling_mc?: InputMaybe<Order_By>;
+  credits_mc?: InputMaybe<Order_By>;
+  featured_rank?: InputMaybe<Order_By>;
+};
+
+/** order by variance() on columns of table "shares" */
+export type Shares_Variance_Order_By = {
+  ceiling_mc?: InputMaybe<Order_By>;
+  credits_mc?: InputMaybe<Order_By>;
+  featured_rank?: InputMaybe<Order_By>;
+};
+
 /** Boolean expression to compare columns of type "smallint". All fields are combined with logical 'AND'. */
 export type Smallint_Comparison_Exp = {
   _eq?: InputMaybe<Scalars['smallint']['input']>;
@@ -5805,94 +8871,505 @@ export type Smallint_Comparison_Exp = {
   _nin?: InputMaybe<Array<Scalars['smallint']['input']>>;
 };
 
-export type Subscription_Plan_Change_Output = {
-  __typename?: 'subscription_plan_change_output';
-  change_id: Scalars['uuid']['output'];
-  effective_at: Scalars['timestamptz']['output'];
-  status: Scalars['String']['output'];
-  success: Scalars['Boolean']['output'];
+/** The steps of library storage: a person is on the largest step whose min_purchased_mc they have bought in the last 12 months. The step at 0 is everyone's. */
+export type Storage_Tiers = {
+  __typename?: 'storage_tiers';
+  /** Library storage the step allows, in bytes. */
+  max_storage_bytes: Scalars['bigint']['output'];
+  /** Largest single file allowed for each asset type, in bytes, keyed by type. */
+  max_upload_bytes: Scalars['jsonb']['output'];
+  /** Credits bought in the last 12 months, in millicredits, from which the step holds. */
+  min_purchased_mc: Scalars['bigint']['output'];
+  slug: Scalars['String']['output'];
 };
 
-/** columns and relationships of "subscription_plan_changes" */
-export type Subscription_Plan_Changes = {
-  __typename?: 'subscription_plan_changes';
-  charge_cents?: Maybe<Scalars['Int']['output']>;
-  created_at: Scalars['timestamptz']['output'];
-  effective_at: Scalars['timestamptz']['output'];
-  /** An object relationship */
-  from_plan_version: Plan_Versions;
-  grant_mc?: Maybe<Scalars['bigint']['output']>;
-  id: Scalars['uuid']['output'];
-  kind: Scalars['String']['output'];
-  status: Scalars['String']['output'];
-  /** An object relationship */
-  to_plan_version: Plan_Versions;
+
+/** The steps of library storage: a person is on the largest step whose min_purchased_mc they have bought in the last 12 months. The step at 0 is everyone's. */
+export type Storage_TiersMax_Upload_BytesArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
 };
 
-/** Boolean expression to filter rows from the table "subscription_plan_changes". All fields are combined with a logical 'AND'. */
-export type Subscription_Plan_Changes_Bool_Exp = {
-  _and?: InputMaybe<Array<Subscription_Plan_Changes_Bool_Exp>>;
-  _not?: InputMaybe<Subscription_Plan_Changes_Bool_Exp>;
-  _or?: InputMaybe<Array<Subscription_Plan_Changes_Bool_Exp>>;
-  charge_cents?: InputMaybe<Int_Comparison_Exp>;
-  created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
-  effective_at?: InputMaybe<Timestamptz_Comparison_Exp>;
-  from_plan_version?: InputMaybe<Plan_Versions_Bool_Exp>;
-  grant_mc?: InputMaybe<Bigint_Comparison_Exp>;
-  id?: InputMaybe<Uuid_Comparison_Exp>;
-  kind?: InputMaybe<String_Comparison_Exp>;
-  status?: InputMaybe<String_Comparison_Exp>;
-  to_plan_version?: InputMaybe<Plan_Versions_Bool_Exp>;
+/** Boolean expression to filter rows from the table "storage_tiers". All fields are combined with a logical 'AND'. */
+export type Storage_Tiers_Bool_Exp = {
+  _and?: InputMaybe<Array<Storage_Tiers_Bool_Exp>>;
+  _not?: InputMaybe<Storage_Tiers_Bool_Exp>;
+  _or?: InputMaybe<Array<Storage_Tiers_Bool_Exp>>;
+  max_storage_bytes?: InputMaybe<Bigint_Comparison_Exp>;
+  max_upload_bytes?: InputMaybe<Jsonb_Comparison_Exp>;
+  min_purchased_mc?: InputMaybe<Bigint_Comparison_Exp>;
+  slug?: InputMaybe<String_Comparison_Exp>;
 };
 
-/** Ordering options when selecting data from "subscription_plan_changes". */
-export type Subscription_Plan_Changes_Order_By = {
-  charge_cents?: InputMaybe<Order_By>;
-  created_at?: InputMaybe<Order_By>;
-  effective_at?: InputMaybe<Order_By>;
-  from_plan_version?: InputMaybe<Plan_Versions_Order_By>;
-  grant_mc?: InputMaybe<Order_By>;
-  id?: InputMaybe<Order_By>;
-  kind?: InputMaybe<Order_By>;
-  status?: InputMaybe<Order_By>;
-  to_plan_version?: InputMaybe<Plan_Versions_Order_By>;
+/** Ordering options when selecting data from "storage_tiers". */
+export type Storage_Tiers_Order_By = {
+  max_storage_bytes?: InputMaybe<Order_By>;
+  max_upload_bytes?: InputMaybe<Order_By>;
+  min_purchased_mc?: InputMaybe<Order_By>;
+  slug?: InputMaybe<Order_By>;
 };
 
-/** select columns of table "subscription_plan_changes" */
-export enum Subscription_Plan_Changes_Select_Column {
+/** select columns of table "storage_tiers" */
+export enum Storage_Tiers_Select_Column {
   /** column name */
-  ChargeCents = 'charge_cents',
+  MaxStorageBytes = 'max_storage_bytes',
   /** column name */
-  CreatedAt = 'created_at',
+  MaxUploadBytes = 'max_upload_bytes',
   /** column name */
-  EffectiveAt = 'effective_at',
+  MinPurchasedMc = 'min_purchased_mc',
   /** column name */
-  GrantMc = 'grant_mc',
-  /** column name */
-  Id = 'id',
-  /** column name */
-  Kind = 'kind',
-  /** column name */
-  Status = 'status'
+  Slug = 'slug'
 }
 
-/** Streaming cursor of the table "subscription_plan_changes" */
-export type Subscription_Plan_Changes_Stream_Cursor_Input = {
+/** Streaming cursor of the table "storage_tiers" */
+export type Storage_Tiers_Stream_Cursor_Input = {
   /** Stream column input with initial value */
-  initial_value: Subscription_Plan_Changes_Stream_Cursor_Value_Input;
+  initial_value: Storage_Tiers_Stream_Cursor_Value_Input;
   /** cursor ordering */
   ordering?: InputMaybe<Cursor_Ordering>;
 };
 
 /** Initial value of the column from where the streaming should start */
-export type Subscription_Plan_Changes_Stream_Cursor_Value_Input = {
-  charge_cents?: InputMaybe<Scalars['Int']['input']>;
+export type Storage_Tiers_Stream_Cursor_Value_Input = {
+  /** Library storage the step allows, in bytes. */
+  max_storage_bytes?: InputMaybe<Scalars['bigint']['input']>;
+  /** Largest single file allowed for each asset type, in bytes, keyed by type. */
+  max_upload_bytes?: InputMaybe<Scalars['jsonb']['input']>;
+  /** Credits bought in the last 12 months, in millicredits, from which the step holds. */
+  min_purchased_mc?: InputMaybe<Scalars['bigint']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** columns and relationships of "style_kits" */
+export type Style_Kits = {
+  __typename?: 'style_kits';
+  before_poster_url?: Maybe<Scalars['String']['output']>;
+  before_video_url?: Maybe<Scalars['String']['output']>;
+  category: Scalars['String']['output'];
+  created_at: Scalars['timestamptz']['output'];
+  example_slug?: Maybe<Scalars['String']['output']>;
+  featured: Scalars['Boolean']['output'];
+  i18n: Scalars['jsonb']['output'];
+  id: Scalars['uuid']['output'];
+  input_mode: Scalars['String']['output'];
+  is_builtin: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+  preview_poster_url?: Maybe<Scalars['String']['output']>;
+  preview_video_url?: Maybe<Scalars['String']['output']>;
+  prompt_hint: Scalars['String']['output'];
+  reference_asset_ids: Scalars['jsonb']['output'];
+  slug?: Maybe<Scalars['String']['output']>;
+  sort_order: Scalars['Int']['output'];
+  source_project_id?: Maybe<Scalars['uuid']['output']>;
+  style_markdown: Scalars['String']['output'];
+  summary: Scalars['String']['output'];
+  tags: Scalars['jsonb']['output'];
+  updated_at: Scalars['timestamptz']['output'];
+};
+
+
+/** columns and relationships of "style_kits" */
+export type Style_KitsI18nArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+/** columns and relationships of "style_kits" */
+export type Style_KitsReference_Asset_IdsArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+/** columns and relationships of "style_kits" */
+export type Style_KitsTagsArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregated selection of "style_kits" */
+export type Style_Kits_Aggregate = {
+  __typename?: 'style_kits_aggregate';
+  aggregate?: Maybe<Style_Kits_Aggregate_Fields>;
+  nodes: Array<Style_Kits>;
+};
+
+/** aggregate fields of "style_kits" */
+export type Style_Kits_Aggregate_Fields = {
+  __typename?: 'style_kits_aggregate_fields';
+  avg?: Maybe<Style_Kits_Avg_Fields>;
+  count: Scalars['Int']['output'];
+  max?: Maybe<Style_Kits_Max_Fields>;
+  min?: Maybe<Style_Kits_Min_Fields>;
+  stddev?: Maybe<Style_Kits_Stddev_Fields>;
+  stddev_pop?: Maybe<Style_Kits_Stddev_Pop_Fields>;
+  stddev_samp?: Maybe<Style_Kits_Stddev_Samp_Fields>;
+  sum?: Maybe<Style_Kits_Sum_Fields>;
+  var_pop?: Maybe<Style_Kits_Var_Pop_Fields>;
+  var_samp?: Maybe<Style_Kits_Var_Samp_Fields>;
+  variance?: Maybe<Style_Kits_Variance_Fields>;
+};
+
+
+/** aggregate fields of "style_kits" */
+export type Style_Kits_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<Style_Kits_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** append existing jsonb value of filtered columns with new jsonb value */
+export type Style_Kits_Append_Input = {
+  reference_asset_ids?: InputMaybe<Scalars['jsonb']['input']>;
+  tags?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** aggregate avg on columns */
+export type Style_Kits_Avg_Fields = {
+  __typename?: 'style_kits_avg_fields';
+  sort_order?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Boolean expression to filter rows from the table "style_kits". All fields are combined with a logical 'AND'. */
+export type Style_Kits_Bool_Exp = {
+  _and?: InputMaybe<Array<Style_Kits_Bool_Exp>>;
+  _not?: InputMaybe<Style_Kits_Bool_Exp>;
+  _or?: InputMaybe<Array<Style_Kits_Bool_Exp>>;
+  before_poster_url?: InputMaybe<String_Comparison_Exp>;
+  before_video_url?: InputMaybe<String_Comparison_Exp>;
+  category?: InputMaybe<String_Comparison_Exp>;
+  created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  example_slug?: InputMaybe<String_Comparison_Exp>;
+  featured?: InputMaybe<Boolean_Comparison_Exp>;
+  i18n?: InputMaybe<Jsonb_Comparison_Exp>;
+  id?: InputMaybe<Uuid_Comparison_Exp>;
+  input_mode?: InputMaybe<String_Comparison_Exp>;
+  is_builtin?: InputMaybe<Boolean_Comparison_Exp>;
+  name?: InputMaybe<String_Comparison_Exp>;
+  preview_poster_url?: InputMaybe<String_Comparison_Exp>;
+  preview_video_url?: InputMaybe<String_Comparison_Exp>;
+  prompt_hint?: InputMaybe<String_Comparison_Exp>;
+  reference_asset_ids?: InputMaybe<Jsonb_Comparison_Exp>;
+  slug?: InputMaybe<String_Comparison_Exp>;
+  sort_order?: InputMaybe<Int_Comparison_Exp>;
+  source_project_id?: InputMaybe<Uuid_Comparison_Exp>;
+  style_markdown?: InputMaybe<String_Comparison_Exp>;
+  summary?: InputMaybe<String_Comparison_Exp>;
+  tags?: InputMaybe<Jsonb_Comparison_Exp>;
+  updated_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+};
+
+/** unique or primary key constraints on table "style_kits" */
+export enum Style_Kits_Constraint {
+  /** unique or primary key constraint on columns "slug" */
+  StyleKitsBuiltinSlugIdx = 'style_kits_builtin_slug_idx',
+  /** unique or primary key constraint on columns "id" */
+  StyleKitsPkey = 'style_kits_pkey',
+  /** unique or primary key constraint on columns "user_id" */
+  StyleKitsUserNameIdx = 'style_kits_user_name_idx'
+}
+
+/** delete the field or element with specified path (for JSON arrays, negative integers count from the end) */
+export type Style_Kits_Delete_At_Path_Input = {
+  reference_asset_ids?: InputMaybe<Array<Scalars['String']['input']>>;
+  tags?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+/** delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array */
+export type Style_Kits_Delete_Elem_Input = {
+  reference_asset_ids?: InputMaybe<Scalars['Int']['input']>;
+  tags?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/** delete key/value pair or string element. key/value pairs are matched based on their key value */
+export type Style_Kits_Delete_Key_Input = {
+  reference_asset_ids?: InputMaybe<Scalars['String']['input']>;
+  tags?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** input type for inserting data into table "style_kits" */
+export type Style_Kits_Insert_Input = {
+  category?: InputMaybe<Scalars['String']['input']>;
+  input_mode?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  prompt_hint?: InputMaybe<Scalars['String']['input']>;
+  reference_asset_ids?: InputMaybe<Scalars['jsonb']['input']>;
+  source_project_id?: InputMaybe<Scalars['uuid']['input']>;
+  style_markdown?: InputMaybe<Scalars['String']['input']>;
+  summary?: InputMaybe<Scalars['String']['input']>;
+  tags?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** aggregate max on columns */
+export type Style_Kits_Max_Fields = {
+  __typename?: 'style_kits_max_fields';
+  before_poster_url?: Maybe<Scalars['String']['output']>;
+  before_video_url?: Maybe<Scalars['String']['output']>;
+  category?: Maybe<Scalars['String']['output']>;
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  example_slug?: Maybe<Scalars['String']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  input_mode?: Maybe<Scalars['String']['output']>;
+  name?: Maybe<Scalars['String']['output']>;
+  preview_poster_url?: Maybe<Scalars['String']['output']>;
+  preview_video_url?: Maybe<Scalars['String']['output']>;
+  prompt_hint?: Maybe<Scalars['String']['output']>;
+  slug?: Maybe<Scalars['String']['output']>;
+  sort_order?: Maybe<Scalars['Int']['output']>;
+  source_project_id?: Maybe<Scalars['uuid']['output']>;
+  style_markdown?: Maybe<Scalars['String']['output']>;
+  summary?: Maybe<Scalars['String']['output']>;
+  updated_at?: Maybe<Scalars['timestamptz']['output']>;
+};
+
+/** aggregate min on columns */
+export type Style_Kits_Min_Fields = {
+  __typename?: 'style_kits_min_fields';
+  before_poster_url?: Maybe<Scalars['String']['output']>;
+  before_video_url?: Maybe<Scalars['String']['output']>;
+  category?: Maybe<Scalars['String']['output']>;
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  example_slug?: Maybe<Scalars['String']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  input_mode?: Maybe<Scalars['String']['output']>;
+  name?: Maybe<Scalars['String']['output']>;
+  preview_poster_url?: Maybe<Scalars['String']['output']>;
+  preview_video_url?: Maybe<Scalars['String']['output']>;
+  prompt_hint?: Maybe<Scalars['String']['output']>;
+  slug?: Maybe<Scalars['String']['output']>;
+  sort_order?: Maybe<Scalars['Int']['output']>;
+  source_project_id?: Maybe<Scalars['uuid']['output']>;
+  style_markdown?: Maybe<Scalars['String']['output']>;
+  summary?: Maybe<Scalars['String']['output']>;
+  updated_at?: Maybe<Scalars['timestamptz']['output']>;
+};
+
+/** response of any mutation on the table "style_kits" */
+export type Style_Kits_Mutation_Response = {
+  __typename?: 'style_kits_mutation_response';
+  /** number of rows affected by the mutation */
+  affected_rows: Scalars['Int']['output'];
+  /** data from the rows affected by the mutation */
+  returning: Array<Style_Kits>;
+};
+
+/** on_conflict condition type for table "style_kits" */
+export type Style_Kits_On_Conflict = {
+  constraint: Style_Kits_Constraint;
+  update_columns?: Array<Style_Kits_Update_Column>;
+  where?: InputMaybe<Style_Kits_Bool_Exp>;
+};
+
+/** Ordering options when selecting data from "style_kits". */
+export type Style_Kits_Order_By = {
+  before_poster_url?: InputMaybe<Order_By>;
+  before_video_url?: InputMaybe<Order_By>;
+  category?: InputMaybe<Order_By>;
+  created_at?: InputMaybe<Order_By>;
+  example_slug?: InputMaybe<Order_By>;
+  featured?: InputMaybe<Order_By>;
+  i18n?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  input_mode?: InputMaybe<Order_By>;
+  is_builtin?: InputMaybe<Order_By>;
+  name?: InputMaybe<Order_By>;
+  preview_poster_url?: InputMaybe<Order_By>;
+  preview_video_url?: InputMaybe<Order_By>;
+  prompt_hint?: InputMaybe<Order_By>;
+  reference_asset_ids?: InputMaybe<Order_By>;
+  slug?: InputMaybe<Order_By>;
+  sort_order?: InputMaybe<Order_By>;
+  source_project_id?: InputMaybe<Order_By>;
+  style_markdown?: InputMaybe<Order_By>;
+  summary?: InputMaybe<Order_By>;
+  tags?: InputMaybe<Order_By>;
+  updated_at?: InputMaybe<Order_By>;
+};
+
+/** primary key columns input for table: style_kits */
+export type Style_Kits_Pk_Columns_Input = {
+  id: Scalars['uuid']['input'];
+};
+
+/** prepend existing jsonb value of filtered columns with new jsonb value */
+export type Style_Kits_Prepend_Input = {
+  reference_asset_ids?: InputMaybe<Scalars['jsonb']['input']>;
+  tags?: InputMaybe<Scalars['jsonb']['input']>;
+};
+
+/** select columns of table "style_kits" */
+export enum Style_Kits_Select_Column {
+  /** column name */
+  BeforePosterUrl = 'before_poster_url',
+  /** column name */
+  BeforeVideoUrl = 'before_video_url',
+  /** column name */
+  Category = 'category',
+  /** column name */
+  CreatedAt = 'created_at',
+  /** column name */
+  ExampleSlug = 'example_slug',
+  /** column name */
+  Featured = 'featured',
+  /** column name */
+  I18n = 'i18n',
+  /** column name */
+  Id = 'id',
+  /** column name */
+  InputMode = 'input_mode',
+  /** column name */
+  IsBuiltin = 'is_builtin',
+  /** column name */
+  Name = 'name',
+  /** column name */
+  PreviewPosterUrl = 'preview_poster_url',
+  /** column name */
+  PreviewVideoUrl = 'preview_video_url',
+  /** column name */
+  PromptHint = 'prompt_hint',
+  /** column name */
+  ReferenceAssetIds = 'reference_asset_ids',
+  /** column name */
+  Slug = 'slug',
+  /** column name */
+  SortOrder = 'sort_order',
+  /** column name */
+  SourceProjectId = 'source_project_id',
+  /** column name */
+  StyleMarkdown = 'style_markdown',
+  /** column name */
+  Summary = 'summary',
+  /** column name */
+  Tags = 'tags',
+  /** column name */
+  UpdatedAt = 'updated_at'
+}
+
+/** input type for updating data in table "style_kits" */
+export type Style_Kits_Set_Input = {
+  category?: InputMaybe<Scalars['String']['input']>;
+  input_mode?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  prompt_hint?: InputMaybe<Scalars['String']['input']>;
+  reference_asset_ids?: InputMaybe<Scalars['jsonb']['input']>;
+  source_project_id?: InputMaybe<Scalars['uuid']['input']>;
+  style_markdown?: InputMaybe<Scalars['String']['input']>;
+  summary?: InputMaybe<Scalars['String']['input']>;
+  tags?: InputMaybe<Scalars['jsonb']['input']>;
+  updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
+};
+
+/** aggregate stddev on columns */
+export type Style_Kits_Stddev_Fields = {
+  __typename?: 'style_kits_stddev_fields';
+  sort_order?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_pop on columns */
+export type Style_Kits_Stddev_Pop_Fields = {
+  __typename?: 'style_kits_stddev_pop_fields';
+  sort_order?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_samp on columns */
+export type Style_Kits_Stddev_Samp_Fields = {
+  __typename?: 'style_kits_stddev_samp_fields';
+  sort_order?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Streaming cursor of the table "style_kits" */
+export type Style_Kits_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Style_Kits_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Style_Kits_Stream_Cursor_Value_Input = {
+  before_poster_url?: InputMaybe<Scalars['String']['input']>;
+  before_video_url?: InputMaybe<Scalars['String']['input']>;
+  category?: InputMaybe<Scalars['String']['input']>;
   created_at?: InputMaybe<Scalars['timestamptz']['input']>;
-  effective_at?: InputMaybe<Scalars['timestamptz']['input']>;
-  grant_mc?: InputMaybe<Scalars['bigint']['input']>;
+  example_slug?: InputMaybe<Scalars['String']['input']>;
+  featured?: InputMaybe<Scalars['Boolean']['input']>;
+  i18n?: InputMaybe<Scalars['jsonb']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
-  kind?: InputMaybe<Scalars['String']['input']>;
-  status?: InputMaybe<Scalars['String']['input']>;
+  input_mode?: InputMaybe<Scalars['String']['input']>;
+  is_builtin?: InputMaybe<Scalars['Boolean']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  preview_poster_url?: InputMaybe<Scalars['String']['input']>;
+  preview_video_url?: InputMaybe<Scalars['String']['input']>;
+  prompt_hint?: InputMaybe<Scalars['String']['input']>;
+  reference_asset_ids?: InputMaybe<Scalars['jsonb']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
+  sort_order?: InputMaybe<Scalars['Int']['input']>;
+  source_project_id?: InputMaybe<Scalars['uuid']['input']>;
+  style_markdown?: InputMaybe<Scalars['String']['input']>;
+  summary?: InputMaybe<Scalars['String']['input']>;
+  tags?: InputMaybe<Scalars['jsonb']['input']>;
+  updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
+};
+
+/** aggregate sum on columns */
+export type Style_Kits_Sum_Fields = {
+  __typename?: 'style_kits_sum_fields';
+  sort_order?: Maybe<Scalars['Int']['output']>;
+};
+
+/** update columns of table "style_kits" */
+export enum Style_Kits_Update_Column {
+  /** column name */
+  Category = 'category',
+  /** column name */
+  InputMode = 'input_mode',
+  /** column name */
+  Name = 'name',
+  /** column name */
+  PromptHint = 'prompt_hint',
+  /** column name */
+  ReferenceAssetIds = 'reference_asset_ids',
+  /** column name */
+  SourceProjectId = 'source_project_id',
+  /** column name */
+  StyleMarkdown = 'style_markdown',
+  /** column name */
+  Summary = 'summary',
+  /** column name */
+  Tags = 'tags',
+  /** column name */
+  UpdatedAt = 'updated_at'
+}
+
+export type Style_Kits_Updates = {
+  /** append existing jsonb value of filtered columns with new jsonb value */
+  _append?: InputMaybe<Style_Kits_Append_Input>;
+  /** delete the field or element with specified path (for JSON arrays, negative integers count from the end) */
+  _delete_at_path?: InputMaybe<Style_Kits_Delete_At_Path_Input>;
+  /** delete the array element with specified index (negative integers count from the end). throws an error if top level container is not an array */
+  _delete_elem?: InputMaybe<Style_Kits_Delete_Elem_Input>;
+  /** delete key/value pair or string element. key/value pairs are matched based on their key value */
+  _delete_key?: InputMaybe<Style_Kits_Delete_Key_Input>;
+  /** prepend existing jsonb value of filtered columns with new jsonb value */
+  _prepend?: InputMaybe<Style_Kits_Prepend_Input>;
+  /** sets the columns of the filtered rows to the given values */
+  _set?: InputMaybe<Style_Kits_Set_Input>;
+  /** filter the rows which have to be updated */
+  where: Style_Kits_Bool_Exp;
+};
+
+/** aggregate var_pop on columns */
+export type Style_Kits_Var_Pop_Fields = {
+  __typename?: 'style_kits_var_pop_fields';
+  sort_order?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate var_samp on columns */
+export type Style_Kits_Var_Samp_Fields = {
+  __typename?: 'style_kits_var_samp_fields';
+  sort_order?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate variance on columns */
+export type Style_Kits_Variance_Fields = {
+  __typename?: 'style_kits_variance_fields';
+  sort_order?: Maybe<Scalars['Float']['output']>;
 };
 
 export type Subscription_Root = {
@@ -5903,6 +9380,12 @@ export type Subscription_Root = {
   affiliate_codes_by_pk?: Maybe<Affiliate_Codes>;
   /** fetch data from the table in a streaming manner: "affiliate_codes" */
   affiliate_codes_stream: Array<Affiliate_Codes>;
+  /** fetch data from the table: "affiliate_terms" */
+  affiliate_terms: Array<Affiliate_Terms>;
+  /** fetch data from the table: "affiliate_terms" using primary key columns */
+  affiliate_terms_by_pk?: Maybe<Affiliate_Terms>;
+  /** fetch data from the table in a streaming manner: "affiliate_terms" */
+  affiliate_terms_stream: Array<Affiliate_Terms>;
   /** fetch data from the table: "affiliates" */
   affiliates: Array<Affiliates>;
   /** fetch data from the table: "affiliates" using primary key columns */
@@ -5915,14 +9398,60 @@ export type Subscription_Root = {
   asset_imports_by_pk?: Maybe<Asset_Imports>;
   /** fetch data from the table in a streaming manner: "asset_imports" */
   asset_imports_stream: Array<Asset_Imports>;
-  /** An array relationship */
+  /** fetch data from the table: "asset_tag_counts" */
+  asset_tag_counts: Array<Asset_Tag_Counts>;
+  /** fetch aggregated fields from the table: "asset_tag_counts" */
+  asset_tag_counts_aggregate: Asset_Tag_Counts_Aggregate;
+  /** fetch data from the table in a streaming manner: "asset_tag_counts" */
+  asset_tag_counts_stream: Array<Asset_Tag_Counts>;
+  /** fetch data from the table: "asset_tags" */
+  asset_tags: Array<Asset_Tags>;
+  /** fetch aggregated fields from the table: "asset_tags" */
+  asset_tags_aggregate: Asset_Tags_Aggregate;
+  /** fetch data from the table in a streaming manner: "asset_tags" */
+  asset_tags_stream: Array<Asset_Tags>;
+  /** fetch data from the table: "assets" */
   assets: Array<Assets>;
-  /** An aggregate relationship */
+  /** fetch aggregated fields from the table: "assets" */
   assets_aggregate: Assets_Aggregate;
   /** fetch data from the table: "assets" using primary key columns */
   assets_by_pk?: Maybe<Assets>;
   /** fetch data from the table in a streaming manner: "assets" */
   assets_stream: Array<Assets>;
+  /** fetch data from the table: "assistant_memory" */
+  assistant_memory: Array<Assistant_Memory>;
+  /** fetch aggregated fields from the table: "assistant_memory" */
+  assistant_memory_aggregate: Assistant_Memory_Aggregate;
+  /** fetch data from the table: "assistant_memory" using primary key columns */
+  assistant_memory_by_pk?: Maybe<Assistant_Memory>;
+  /** fetch data from the table in a streaming manner: "assistant_memory" */
+  assistant_memory_stream: Array<Assistant_Memory>;
+  /** fetch data from the table: "assistant_schedules" */
+  assistant_schedules: Array<Assistant_Schedules>;
+  /** fetch aggregated fields from the table: "assistant_schedules" */
+  assistant_schedules_aggregate: Assistant_Schedules_Aggregate;
+  /** fetch data from the table: "assistant_schedules" using primary key columns */
+  assistant_schedules_by_pk?: Maybe<Assistant_Schedules>;
+  /** fetch data from the table in a streaming manner: "assistant_schedules" */
+  assistant_schedules_stream: Array<Assistant_Schedules>;
+  /** fetch data from the table: "assistant_settings" */
+  assistant_settings: Array<Assistant_Settings>;
+  /** fetch data from the table in a streaming manner: "assistant_settings" */
+  assistant_settings_stream: Array<Assistant_Settings>;
+  /** fetch data from the table: "content_restrictions" */
+  content_restrictions: Array<Content_Restrictions>;
+  /** fetch data from the table: "content_restrictions" using primary key columns */
+  content_restrictions_by_pk?: Maybe<Content_Restrictions>;
+  /** fetch data from the table in a streaming manner: "content_restrictions" */
+  content_restrictions_stream: Array<Content_Restrictions>;
+  /** fetch data from the table: "conversations" */
+  conversations: Array<Conversations>;
+  /** fetch aggregated fields from the table: "conversations" */
+  conversations_aggregate: Conversations_Aggregate;
+  /** fetch data from the table: "conversations" using primary key columns */
+  conversations_by_pk?: Maybe<Conversations>;
+  /** fetch data from the table in a streaming manner: "conversations" */
+  conversations_stream: Array<Conversations>;
   /** fetch data from the table: "countries" */
   countries: Array<Countries>;
   /** fetch data from the table: "countries" using primary key columns */
@@ -5981,12 +9510,36 @@ export type Subscription_Root = {
   localized_product_prices: Array<Localized_Product_Prices>;
   /** fetch data from the table in a streaming manner: "localized_product_prices" */
   localized_product_prices_stream: Array<Localized_Product_Prices>;
+  /** fetch data from the table: "message_chunks" */
+  message_chunks: Array<Message_Chunks>;
+  /** fetch data from the table: "message_chunks" using primary key columns */
+  message_chunks_by_pk?: Maybe<Message_Chunks>;
+  /** fetch data from the table in a streaming manner: "message_chunks" */
+  message_chunks_stream: Array<Message_Chunks>;
+  /** fetch data from the table: "message_ratings" */
+  message_ratings: Array<Message_Ratings>;
+  /** fetch data from the table in a streaming manner: "message_ratings" */
+  message_ratings_stream: Array<Message_Ratings>;
+  /** An array relationship */
+  messages: Array<Messages>;
+  /** An aggregate relationship */
+  messages_aggregate: Messages_Aggregate;
+  /** fetch data from the table: "messages" using primary key columns */
+  messages_by_pk?: Maybe<Messages>;
+  /** fetch data from the table in a streaming manner: "messages" */
+  messages_stream: Array<Messages>;
   /** fetch data from the table: "model_capabilities" */
   model_capabilities: Array<Model_Capabilities>;
   /** fetch data from the table: "model_capabilities" using primary key columns */
   model_capabilities_by_pk?: Maybe<Model_Capabilities>;
   /** fetch data from the table in a streaming manner: "model_capabilities" */
   model_capabilities_stream: Array<Model_Capabilities>;
+  /** fetch data from the table: "model_content_restrictions" */
+  model_content_restrictions: Array<Model_Content_Restrictions>;
+  /** fetch data from the table: "model_content_restrictions" using primary key columns */
+  model_content_restrictions_by_pk?: Maybe<Model_Content_Restrictions>;
+  /** fetch data from the table in a streaming manner: "model_content_restrictions" */
+  model_content_restrictions_stream: Array<Model_Content_Restrictions>;
   /** fetch data from the table: "model_translations" */
   model_translations: Array<Model_Translations>;
   /** fetch data from the table: "model_translations" using primary key columns */
@@ -6025,24 +9578,18 @@ export type Subscription_Root = {
   personal_access_tokens_by_pk?: Maybe<Personal_Access_Tokens>;
   /** fetch data from the table in a streaming manner: "personal_access_tokens" */
   personal_access_tokens_stream: Array<Personal_Access_Tokens>;
-  /** fetch data from the table: "pipeline_examples" */
-  pipeline_examples: Array<Pipeline_Examples>;
-  /** fetch data from the table: "pipeline_examples" using primary key columns */
-  pipeline_examples_by_pk?: Maybe<Pipeline_Examples>;
-  /** fetch data from the table in a streaming manner: "pipeline_examples" */
-  pipeline_examples_stream: Array<Pipeline_Examples>;
-  /** fetch data from the table: "pipeline_examples_translations" */
-  pipeline_examples_translations: Array<Pipeline_Examples_Translations>;
-  /** fetch data from the table: "pipeline_examples_translations" using primary key columns */
-  pipeline_examples_translations_by_pk?: Maybe<Pipeline_Examples_Translations>;
-  /** fetch data from the table in a streaming manner: "pipeline_examples_translations" */
-  pipeline_examples_translations_stream: Array<Pipeline_Examples_Translations>;
   /** An array relationship */
   pipeline_models: Array<Pipeline_Models>;
   /** fetch data from the table: "pipeline_models" using primary key columns */
   pipeline_models_by_pk?: Maybe<Pipeline_Models>;
   /** fetch data from the table in a streaming manner: "pipeline_models" */
   pipeline_models_stream: Array<Pipeline_Models>;
+  /** fetch data from the table: "pipeline_parameter_aliases" */
+  pipeline_parameter_aliases: Array<Pipeline_Parameter_Aliases>;
+  /** fetch data from the table: "pipeline_parameter_aliases" using primary key columns */
+  pipeline_parameter_aliases_by_pk?: Maybe<Pipeline_Parameter_Aliases>;
+  /** fetch data from the table in a streaming manner: "pipeline_parameter_aliases" */
+  pipeline_parameter_aliases_stream: Array<Pipeline_Parameter_Aliases>;
   /** fetch data from the table: "pipeline_runs" */
   pipeline_runs: Array<Pipeline_Runs>;
   /** fetch aggregated fields from the table: "pipeline_runs" */
@@ -6051,6 +9598,12 @@ export type Subscription_Root = {
   pipeline_runs_by_pk?: Maybe<Pipeline_Runs>;
   /** fetch data from the table in a streaming manner: "pipeline_runs" */
   pipeline_runs_stream: Array<Pipeline_Runs>;
+  /** fetch data from the table: "pipeline_slug_aliases" */
+  pipeline_slug_aliases: Array<Pipeline_Slug_Aliases>;
+  /** fetch data from the table: "pipeline_slug_aliases" using primary key columns */
+  pipeline_slug_aliases_by_pk?: Maybe<Pipeline_Slug_Aliases>;
+  /** fetch data from the table in a streaming manner: "pipeline_slug_aliases" */
+  pipeline_slug_aliases_stream: Array<Pipeline_Slug_Aliases>;
   /** fetch data from the table: "pipeline_translations" */
   pipeline_translations: Array<Pipeline_Translations>;
   /** fetch data from the table: "pipeline_translations" using primary key columns */
@@ -6065,24 +9618,14 @@ export type Subscription_Root = {
   pipelines_by_pk?: Maybe<Pipelines>;
   /** fetch data from the table in a streaming manner: "pipelines" */
   pipelines_stream: Array<Pipelines>;
-  /** fetch data from the table: "plan_translations" */
-  plan_translations: Array<Plan_Translations>;
-  /** fetch data from the table: "plan_translations" using primary key columns */
-  plan_translations_by_pk?: Maybe<Plan_Translations>;
-  /** fetch data from the table in a streaming manner: "plan_translations" */
-  plan_translations_stream: Array<Plan_Translations>;
-  /** fetch data from the table: "plan_versions" */
-  plan_versions: Array<Plan_Versions>;
-  /** fetch data from the table: "plan_versions" using primary key columns */
-  plan_versions_by_pk?: Maybe<Plan_Versions>;
-  /** fetch data from the table in a streaming manner: "plan_versions" */
-  plan_versions_stream: Array<Plan_Versions>;
-  /** fetch data from the table: "plans" */
-  plans: Array<Plans>;
-  /** fetch data from the table: "plans" using primary key columns */
-  plans_by_pk?: Maybe<Plans>;
-  /** fetch data from the table in a streaming manner: "plans" */
-  plans_stream: Array<Plans>;
+  /** fetch data from the table: "projects" */
+  projects: Array<Projects>;
+  /** fetch aggregated fields from the table: "projects" */
+  projects_aggregate: Projects_Aggregate;
+  /** fetch data from the table: "projects" using primary key columns */
+  projects_by_pk?: Maybe<Projects>;
+  /** fetch data from the table in a streaming manner: "projects" */
+  projects_stream: Array<Projects>;
   /** fetch data from the table: "providers" */
   providers: Array<Providers>;
   /** fetch data from the table: "providers" using primary key columns */
@@ -6091,30 +9634,62 @@ export type Subscription_Root = {
   providers_stream: Array<Providers>;
   /** execute function "resolve_payment_providers" which returns "payment_provider_resolved_row" */
   resolve_payment_providers: Array<Payment_Provider_Resolved_Row>;
-  /** fetch data from the table: "subscription_plan_changes" */
-  subscription_plan_changes: Array<Subscription_Plan_Changes>;
-  /** fetch data from the table: "subscription_plan_changes" using primary key columns */
-  subscription_plan_changes_by_pk?: Maybe<Subscription_Plan_Changes>;
-  /** fetch data from the table in a streaming manner: "subscription_plan_changes" */
-  subscription_plan_changes_stream: Array<Subscription_Plan_Changes>;
+  /** fetch data from the table: "share_media" */
+  share_media: Array<Share_Media>;
+  /** fetch data from the table: "share_media" using primary key columns */
+  share_media_by_pk?: Maybe<Share_Media>;
+  /** fetch data from the table in a streaming manner: "share_media" */
+  share_media_stream: Array<Share_Media>;
+  /** fetch data from the table: "share_translations" */
+  share_translations: Array<Share_Translations>;
+  /** fetch data from the table: "share_translations" using primary key columns */
+  share_translations_by_pk?: Maybe<Share_Translations>;
+  /** fetch data from the table in a streaming manner: "share_translations" */
+  share_translations_stream: Array<Share_Translations>;
   /** An array relationship */
-  subscriptions: Array<Subscriptions>;
-  /** fetch data from the table: "subscriptions" using primary key columns */
-  subscriptions_by_pk?: Maybe<Subscriptions>;
-  /** fetch data from the table in a streaming manner: "subscriptions" */
-  subscriptions_stream: Array<Subscriptions>;
+  shares: Array<Shares>;
+  /** fetch data from the table: "shares" using primary key columns */
+  shares_by_pk?: Maybe<Shares>;
+  /** fetch data from the table in a streaming manner: "shares" */
+  shares_stream: Array<Shares>;
+  /** fetch data from the table: "storage_tiers" */
+  storage_tiers: Array<Storage_Tiers>;
+  /** fetch data from the table: "storage_tiers" using primary key columns */
+  storage_tiers_by_pk?: Maybe<Storage_Tiers>;
+  /** fetch data from the table in a streaming manner: "storage_tiers" */
+  storage_tiers_stream: Array<Storage_Tiers>;
+  /** fetch data from the table: "style_kits" */
+  style_kits: Array<Style_Kits>;
+  /** fetch aggregated fields from the table: "style_kits" */
+  style_kits_aggregate: Style_Kits_Aggregate;
+  /** fetch data from the table: "style_kits" using primary key columns */
+  style_kits_by_pk?: Maybe<Style_Kits>;
+  /** fetch data from the table in a streaming manner: "style_kits" */
+  style_kits_stream: Array<Style_Kits>;
+  /** An array relationship */
+  turns: Array<Turns>;
+  /** An aggregate relationship */
+  turns_aggregate: Turns_Aggregate;
+  /** fetch data from the table: "turns" using primary key columns */
+  turns_by_pk?: Maybe<Turns>;
+  /** fetch data from the table in a streaming manner: "turns" */
+  turns_stream: Array<Turns>;
   /** fetch data from the table: "user_credit_balance_breakdown" */
   user_credit_balance_breakdown: Array<User_Credit_Balance_Breakdown>;
   /** fetch data from the table in a streaming manner: "user_credit_balance_breakdown" */
   user_credit_balance_breakdown_stream: Array<User_Credit_Balance_Breakdown>;
-  /** fetch data from the table: "user_subscription_credits" */
-  user_subscription_credits: Array<User_Subscription_Credits>;
-  /** fetch data from the table: "user_subscription_credits" using primary key columns */
-  user_subscription_credits_by_pk?: Maybe<User_Subscription_Credits>;
-  /** fetch data from the table in a streaming manner: "user_subscription_credits" */
-  user_subscription_credits_stream: Array<User_Subscription_Credits>;
+  /** fetch data from the table: "user_storage_quotas" */
+  user_storage_quotas: Array<User_Storage_Quotas>;
+  /** fetch data from the table in a streaming manner: "user_storage_quotas" */
+  user_storage_quotas_stream: Array<User_Storage_Quotas>;
   /** fetch data from the table: "users" */
   users: Array<Users>;
+  /** fetch data from the table: "welcome_grants" */
+  welcome_grants: Array<Welcome_Grants>;
+  /** fetch data from the table: "welcome_grants" using primary key columns */
+  welcome_grants_by_pk?: Maybe<Welcome_Grants>;
+  /** fetch data from the table in a streaming manner: "welcome_grants" */
+  welcome_grants_stream: Array<Welcome_Grants>;
 };
 
 
@@ -6136,6 +9711,27 @@ export type Subscription_RootAffiliate_Codes_StreamArgs = {
   batch_size: Scalars['Int']['input'];
   cursor: Array<InputMaybe<Affiliate_Codes_Stream_Cursor_Input>>;
   where?: InputMaybe<Affiliate_Codes_Bool_Exp>;
+};
+
+
+export type Subscription_RootAffiliate_TermsArgs = {
+  distinct_on?: InputMaybe<Array<Affiliate_Terms_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Affiliate_Terms_Order_By>>;
+  where?: InputMaybe<Affiliate_Terms_Bool_Exp>;
+};
+
+
+export type Subscription_RootAffiliate_Terms_By_PkArgs = {
+  slug: Scalars['String']['input'];
+};
+
+
+export type Subscription_RootAffiliate_Terms_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Affiliate_Terms_Stream_Cursor_Input>>;
+  where?: InputMaybe<Affiliate_Terms_Bool_Exp>;
 };
 
 
@@ -6181,6 +9777,56 @@ export type Subscription_RootAsset_Imports_StreamArgs = {
 };
 
 
+export type Subscription_RootAsset_Tag_CountsArgs = {
+  distinct_on?: InputMaybe<Array<Asset_Tag_Counts_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Asset_Tag_Counts_Order_By>>;
+  where?: InputMaybe<Asset_Tag_Counts_Bool_Exp>;
+};
+
+
+export type Subscription_RootAsset_Tag_Counts_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Asset_Tag_Counts_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Asset_Tag_Counts_Order_By>>;
+  where?: InputMaybe<Asset_Tag_Counts_Bool_Exp>;
+};
+
+
+export type Subscription_RootAsset_Tag_Counts_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Asset_Tag_Counts_Stream_Cursor_Input>>;
+  where?: InputMaybe<Asset_Tag_Counts_Bool_Exp>;
+};
+
+
+export type Subscription_RootAsset_TagsArgs = {
+  distinct_on?: InputMaybe<Array<Asset_Tags_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Asset_Tags_Order_By>>;
+  where?: InputMaybe<Asset_Tags_Bool_Exp>;
+};
+
+
+export type Subscription_RootAsset_Tags_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Asset_Tags_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Asset_Tags_Order_By>>;
+  where?: InputMaybe<Asset_Tags_Bool_Exp>;
+};
+
+
+export type Subscription_RootAsset_Tags_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Asset_Tags_Stream_Cursor_Input>>;
+  where?: InputMaybe<Asset_Tags_Bool_Exp>;
+};
+
+
 export type Subscription_RootAssetsArgs = {
   distinct_on?: InputMaybe<Array<Assets_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -6208,6 +9854,133 @@ export type Subscription_RootAssets_StreamArgs = {
   batch_size: Scalars['Int']['input'];
   cursor: Array<InputMaybe<Assets_Stream_Cursor_Input>>;
   where?: InputMaybe<Assets_Bool_Exp>;
+};
+
+
+export type Subscription_RootAssistant_MemoryArgs = {
+  distinct_on?: InputMaybe<Array<Assistant_Memory_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Assistant_Memory_Order_By>>;
+  where?: InputMaybe<Assistant_Memory_Bool_Exp>;
+};
+
+
+export type Subscription_RootAssistant_Memory_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Assistant_Memory_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Assistant_Memory_Order_By>>;
+  where?: InputMaybe<Assistant_Memory_Bool_Exp>;
+};
+
+
+export type Subscription_RootAssistant_Memory_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Subscription_RootAssistant_Memory_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Assistant_Memory_Stream_Cursor_Input>>;
+  where?: InputMaybe<Assistant_Memory_Bool_Exp>;
+};
+
+
+export type Subscription_RootAssistant_SchedulesArgs = {
+  distinct_on?: InputMaybe<Array<Assistant_Schedules_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Assistant_Schedules_Order_By>>;
+  where?: InputMaybe<Assistant_Schedules_Bool_Exp>;
+};
+
+
+export type Subscription_RootAssistant_Schedules_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Assistant_Schedules_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Assistant_Schedules_Order_By>>;
+  where?: InputMaybe<Assistant_Schedules_Bool_Exp>;
+};
+
+
+export type Subscription_RootAssistant_Schedules_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Subscription_RootAssistant_Schedules_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Assistant_Schedules_Stream_Cursor_Input>>;
+  where?: InputMaybe<Assistant_Schedules_Bool_Exp>;
+};
+
+
+export type Subscription_RootAssistant_SettingsArgs = {
+  distinct_on?: InputMaybe<Array<Assistant_Settings_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Assistant_Settings_Order_By>>;
+  where?: InputMaybe<Assistant_Settings_Bool_Exp>;
+};
+
+
+export type Subscription_RootAssistant_Settings_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Assistant_Settings_Stream_Cursor_Input>>;
+  where?: InputMaybe<Assistant_Settings_Bool_Exp>;
+};
+
+
+export type Subscription_RootContent_RestrictionsArgs = {
+  distinct_on?: InputMaybe<Array<Content_Restrictions_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Content_Restrictions_Order_By>>;
+  where?: InputMaybe<Content_Restrictions_Bool_Exp>;
+};
+
+
+export type Subscription_RootContent_Restrictions_By_PkArgs = {
+  slug: Scalars['String']['input'];
+};
+
+
+export type Subscription_RootContent_Restrictions_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Content_Restrictions_Stream_Cursor_Input>>;
+  where?: InputMaybe<Content_Restrictions_Bool_Exp>;
+};
+
+
+export type Subscription_RootConversationsArgs = {
+  distinct_on?: InputMaybe<Array<Conversations_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Conversations_Order_By>>;
+  where?: InputMaybe<Conversations_Bool_Exp>;
+};
+
+
+export type Subscription_RootConversations_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Conversations_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Conversations_Order_By>>;
+  where?: InputMaybe<Conversations_Bool_Exp>;
+};
+
+
+export type Subscription_RootConversations_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Subscription_RootConversations_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Conversations_Stream_Cursor_Input>>;
+  where?: InputMaybe<Conversations_Bool_Exp>;
 };
 
 
@@ -6417,6 +10190,74 @@ export type Subscription_RootLocalized_Product_Prices_StreamArgs = {
 };
 
 
+export type Subscription_RootMessage_ChunksArgs = {
+  distinct_on?: InputMaybe<Array<Message_Chunks_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Message_Chunks_Order_By>>;
+  where?: InputMaybe<Message_Chunks_Bool_Exp>;
+};
+
+
+export type Subscription_RootMessage_Chunks_By_PkArgs = {
+  seq: Scalars['Int']['input'];
+  turn_id: Scalars['uuid']['input'];
+};
+
+
+export type Subscription_RootMessage_Chunks_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Message_Chunks_Stream_Cursor_Input>>;
+  where?: InputMaybe<Message_Chunks_Bool_Exp>;
+};
+
+
+export type Subscription_RootMessage_RatingsArgs = {
+  distinct_on?: InputMaybe<Array<Message_Ratings_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Message_Ratings_Order_By>>;
+  where?: InputMaybe<Message_Ratings_Bool_Exp>;
+};
+
+
+export type Subscription_RootMessage_Ratings_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Message_Ratings_Stream_Cursor_Input>>;
+  where?: InputMaybe<Message_Ratings_Bool_Exp>;
+};
+
+
+export type Subscription_RootMessagesArgs = {
+  distinct_on?: InputMaybe<Array<Messages_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Messages_Order_By>>;
+  where?: InputMaybe<Messages_Bool_Exp>;
+};
+
+
+export type Subscription_RootMessages_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Messages_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Messages_Order_By>>;
+  where?: InputMaybe<Messages_Bool_Exp>;
+};
+
+
+export type Subscription_RootMessages_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Subscription_RootMessages_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Messages_Stream_Cursor_Input>>;
+  where?: InputMaybe<Messages_Bool_Exp>;
+};
+
+
 export type Subscription_RootModel_CapabilitiesArgs = {
   distinct_on?: InputMaybe<Array<Model_Capabilities_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -6436,6 +10277,28 @@ export type Subscription_RootModel_Capabilities_StreamArgs = {
   batch_size: Scalars['Int']['input'];
   cursor: Array<InputMaybe<Model_Capabilities_Stream_Cursor_Input>>;
   where?: InputMaybe<Model_Capabilities_Bool_Exp>;
+};
+
+
+export type Subscription_RootModel_Content_RestrictionsArgs = {
+  distinct_on?: InputMaybe<Array<Model_Content_Restrictions_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Model_Content_Restrictions_Order_By>>;
+  where?: InputMaybe<Model_Content_Restrictions_Bool_Exp>;
+};
+
+
+export type Subscription_RootModel_Content_Restrictions_By_PkArgs = {
+  model_slug: Scalars['String']['input'];
+  restriction_slug: Scalars['String']['input'];
+};
+
+
+export type Subscription_RootModel_Content_Restrictions_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Model_Content_Restrictions_Stream_Cursor_Input>>;
+  where?: InputMaybe<Model_Content_Restrictions_Bool_Exp>;
 };
 
 
@@ -6579,49 +10442,6 @@ export type Subscription_RootPersonal_Access_Tokens_StreamArgs = {
 };
 
 
-export type Subscription_RootPipeline_ExamplesArgs = {
-  distinct_on?: InputMaybe<Array<Pipeline_Examples_Select_Column>>;
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Pipeline_Examples_Order_By>>;
-  where?: InputMaybe<Pipeline_Examples_Bool_Exp>;
-};
-
-
-export type Subscription_RootPipeline_Examples_By_PkArgs = {
-  id: Scalars['uuid']['input'];
-};
-
-
-export type Subscription_RootPipeline_Examples_StreamArgs = {
-  batch_size: Scalars['Int']['input'];
-  cursor: Array<InputMaybe<Pipeline_Examples_Stream_Cursor_Input>>;
-  where?: InputMaybe<Pipeline_Examples_Bool_Exp>;
-};
-
-
-export type Subscription_RootPipeline_Examples_TranslationsArgs = {
-  distinct_on?: InputMaybe<Array<Pipeline_Examples_Translations_Select_Column>>;
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Pipeline_Examples_Translations_Order_By>>;
-  where?: InputMaybe<Pipeline_Examples_Translations_Bool_Exp>;
-};
-
-
-export type Subscription_RootPipeline_Examples_Translations_By_PkArgs = {
-  example_id: Scalars['uuid']['input'];
-  locale: Scalars['String']['input'];
-};
-
-
-export type Subscription_RootPipeline_Examples_Translations_StreamArgs = {
-  batch_size: Scalars['Int']['input'];
-  cursor: Array<InputMaybe<Pipeline_Examples_Translations_Stream_Cursor_Input>>;
-  where?: InputMaybe<Pipeline_Examples_Translations_Bool_Exp>;
-};
-
-
 export type Subscription_RootPipeline_ModelsArgs = {
   distinct_on?: InputMaybe<Array<Pipeline_Models_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -6641,6 +10461,29 @@ export type Subscription_RootPipeline_Models_StreamArgs = {
   batch_size: Scalars['Int']['input'];
   cursor: Array<InputMaybe<Pipeline_Models_Stream_Cursor_Input>>;
   where?: InputMaybe<Pipeline_Models_Bool_Exp>;
+};
+
+
+export type Subscription_RootPipeline_Parameter_AliasesArgs = {
+  distinct_on?: InputMaybe<Array<Pipeline_Parameter_Aliases_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Pipeline_Parameter_Aliases_Order_By>>;
+  where?: InputMaybe<Pipeline_Parameter_Aliases_Bool_Exp>;
+};
+
+
+export type Subscription_RootPipeline_Parameter_Aliases_By_PkArgs = {
+  alias: Scalars['String']['input'];
+  pipeline_slug: Scalars['String']['input'];
+  side: Scalars['String']['input'];
+};
+
+
+export type Subscription_RootPipeline_Parameter_Aliases_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Pipeline_Parameter_Aliases_Stream_Cursor_Input>>;
+  where?: InputMaybe<Pipeline_Parameter_Aliases_Bool_Exp>;
 };
 
 
@@ -6671,6 +10514,27 @@ export type Subscription_RootPipeline_Runs_StreamArgs = {
   batch_size: Scalars['Int']['input'];
   cursor: Array<InputMaybe<Pipeline_Runs_Stream_Cursor_Input>>;
   where?: InputMaybe<Pipeline_Runs_Bool_Exp>;
+};
+
+
+export type Subscription_RootPipeline_Slug_AliasesArgs = {
+  distinct_on?: InputMaybe<Array<Pipeline_Slug_Aliases_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Pipeline_Slug_Aliases_Order_By>>;
+  where?: InputMaybe<Pipeline_Slug_Aliases_Bool_Exp>;
+};
+
+
+export type Subscription_RootPipeline_Slug_Aliases_By_PkArgs = {
+  slug: Scalars['String']['input'];
+};
+
+
+export type Subscription_RootPipeline_Slug_Aliases_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Pipeline_Slug_Aliases_Stream_Cursor_Input>>;
+  where?: InputMaybe<Pipeline_Slug_Aliases_Bool_Exp>;
 };
 
 
@@ -6726,67 +10590,33 @@ export type Subscription_RootPipelines_StreamArgs = {
 };
 
 
-export type Subscription_RootPlan_TranslationsArgs = {
-  distinct_on?: InputMaybe<Array<Plan_Translations_Select_Column>>;
+export type Subscription_RootProjectsArgs = {
+  distinct_on?: InputMaybe<Array<Projects_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Plan_Translations_Order_By>>;
-  where?: InputMaybe<Plan_Translations_Bool_Exp>;
+  order_by?: InputMaybe<Array<Projects_Order_By>>;
+  where?: InputMaybe<Projects_Bool_Exp>;
 };
 
 
-export type Subscription_RootPlan_Translations_By_PkArgs = {
-  locale: Scalars['String']['input'];
-  plan_id: Scalars['uuid']['input'];
-};
-
-
-export type Subscription_RootPlan_Translations_StreamArgs = {
-  batch_size: Scalars['Int']['input'];
-  cursor: Array<InputMaybe<Plan_Translations_Stream_Cursor_Input>>;
-  where?: InputMaybe<Plan_Translations_Bool_Exp>;
-};
-
-
-export type Subscription_RootPlan_VersionsArgs = {
-  distinct_on?: InputMaybe<Array<Plan_Versions_Select_Column>>;
+export type Subscription_RootProjects_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Projects_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Plan_Versions_Order_By>>;
-  where?: InputMaybe<Plan_Versions_Bool_Exp>;
+  order_by?: InputMaybe<Array<Projects_Order_By>>;
+  where?: InputMaybe<Projects_Bool_Exp>;
 };
 
 
-export type Subscription_RootPlan_Versions_By_PkArgs = {
+export type Subscription_RootProjects_By_PkArgs = {
   id: Scalars['uuid']['input'];
 };
 
 
-export type Subscription_RootPlan_Versions_StreamArgs = {
+export type Subscription_RootProjects_StreamArgs = {
   batch_size: Scalars['Int']['input'];
-  cursor: Array<InputMaybe<Plan_Versions_Stream_Cursor_Input>>;
-  where?: InputMaybe<Plan_Versions_Bool_Exp>;
-};
-
-
-export type Subscription_RootPlansArgs = {
-  distinct_on?: InputMaybe<Array<Plans_Select_Column>>;
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Plans_Order_By>>;
-  where?: InputMaybe<Plans_Bool_Exp>;
-};
-
-
-export type Subscription_RootPlans_By_PkArgs = {
-  id: Scalars['uuid']['input'];
-};
-
-
-export type Subscription_RootPlans_StreamArgs = {
-  batch_size: Scalars['Int']['input'];
-  cursor: Array<InputMaybe<Plans_Stream_Cursor_Input>>;
-  where?: InputMaybe<Plans_Bool_Exp>;
+  cursor: Array<InputMaybe<Projects_Stream_Cursor_Input>>;
+  where?: InputMaybe<Projects_Bool_Exp>;
 };
 
 
@@ -6821,45 +10651,149 @@ export type Subscription_RootResolve_Payment_ProvidersArgs = {
 };
 
 
-export type Subscription_RootSubscription_Plan_ChangesArgs = {
-  distinct_on?: InputMaybe<Array<Subscription_Plan_Changes_Select_Column>>;
+export type Subscription_RootShare_MediaArgs = {
+  distinct_on?: InputMaybe<Array<Share_Media_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Subscription_Plan_Changes_Order_By>>;
-  where?: InputMaybe<Subscription_Plan_Changes_Bool_Exp>;
+  order_by?: InputMaybe<Array<Share_Media_Order_By>>;
+  where?: InputMaybe<Share_Media_Bool_Exp>;
 };
 
 
-export type Subscription_RootSubscription_Plan_Changes_By_PkArgs = {
+export type Subscription_RootShare_Media_By_PkArgs = {
+  position: Scalars['Int']['input'];
+  share_id: Scalars['uuid']['input'];
+};
+
+
+export type Subscription_RootShare_Media_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Share_Media_Stream_Cursor_Input>>;
+  where?: InputMaybe<Share_Media_Bool_Exp>;
+};
+
+
+export type Subscription_RootShare_TranslationsArgs = {
+  distinct_on?: InputMaybe<Array<Share_Translations_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Share_Translations_Order_By>>;
+  where?: InputMaybe<Share_Translations_Bool_Exp>;
+};
+
+
+export type Subscription_RootShare_Translations_By_PkArgs = {
+  locale: Scalars['String']['input'];
+  share_id: Scalars['uuid']['input'];
+};
+
+
+export type Subscription_RootShare_Translations_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Share_Translations_Stream_Cursor_Input>>;
+  where?: InputMaybe<Share_Translations_Bool_Exp>;
+};
+
+
+export type Subscription_RootSharesArgs = {
+  distinct_on?: InputMaybe<Array<Shares_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Shares_Order_By>>;
+  where?: InputMaybe<Shares_Bool_Exp>;
+};
+
+
+export type Subscription_RootShares_By_PkArgs = {
   id: Scalars['uuid']['input'];
 };
 
 
-export type Subscription_RootSubscription_Plan_Changes_StreamArgs = {
+export type Subscription_RootShares_StreamArgs = {
   batch_size: Scalars['Int']['input'];
-  cursor: Array<InputMaybe<Subscription_Plan_Changes_Stream_Cursor_Input>>;
-  where?: InputMaybe<Subscription_Plan_Changes_Bool_Exp>;
+  cursor: Array<InputMaybe<Shares_Stream_Cursor_Input>>;
+  where?: InputMaybe<Shares_Bool_Exp>;
 };
 
 
-export type Subscription_RootSubscriptionsArgs = {
-  distinct_on?: InputMaybe<Array<Subscriptions_Select_Column>>;
+export type Subscription_RootStorage_TiersArgs = {
+  distinct_on?: InputMaybe<Array<Storage_Tiers_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<Subscriptions_Order_By>>;
-  where?: InputMaybe<Subscriptions_Bool_Exp>;
+  order_by?: InputMaybe<Array<Storage_Tiers_Order_By>>;
+  where?: InputMaybe<Storage_Tiers_Bool_Exp>;
 };
 
 
-export type Subscription_RootSubscriptions_By_PkArgs = {
+export type Subscription_RootStorage_Tiers_By_PkArgs = {
+  slug: Scalars['String']['input'];
+};
+
+
+export type Subscription_RootStorage_Tiers_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Storage_Tiers_Stream_Cursor_Input>>;
+  where?: InputMaybe<Storage_Tiers_Bool_Exp>;
+};
+
+
+export type Subscription_RootStyle_KitsArgs = {
+  distinct_on?: InputMaybe<Array<Style_Kits_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Style_Kits_Order_By>>;
+  where?: InputMaybe<Style_Kits_Bool_Exp>;
+};
+
+
+export type Subscription_RootStyle_Kits_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Style_Kits_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Style_Kits_Order_By>>;
+  where?: InputMaybe<Style_Kits_Bool_Exp>;
+};
+
+
+export type Subscription_RootStyle_Kits_By_PkArgs = {
   id: Scalars['uuid']['input'];
 };
 
 
-export type Subscription_RootSubscriptions_StreamArgs = {
+export type Subscription_RootStyle_Kits_StreamArgs = {
   batch_size: Scalars['Int']['input'];
-  cursor: Array<InputMaybe<Subscriptions_Stream_Cursor_Input>>;
-  where?: InputMaybe<Subscriptions_Bool_Exp>;
+  cursor: Array<InputMaybe<Style_Kits_Stream_Cursor_Input>>;
+  where?: InputMaybe<Style_Kits_Bool_Exp>;
+};
+
+
+export type Subscription_RootTurnsArgs = {
+  distinct_on?: InputMaybe<Array<Turns_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Turns_Order_By>>;
+  where?: InputMaybe<Turns_Bool_Exp>;
+};
+
+
+export type Subscription_RootTurns_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<Turns_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Turns_Order_By>>;
+  where?: InputMaybe<Turns_Bool_Exp>;
+};
+
+
+export type Subscription_RootTurns_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Subscription_RootTurns_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Turns_Stream_Cursor_Input>>;
+  where?: InputMaybe<Turns_Bool_Exp>;
 };
 
 
@@ -6879,24 +10813,19 @@ export type Subscription_RootUser_Credit_Balance_Breakdown_StreamArgs = {
 };
 
 
-export type Subscription_RootUser_Subscription_CreditsArgs = {
-  distinct_on?: InputMaybe<Array<User_Subscription_Credits_Select_Column>>;
+export type Subscription_RootUser_Storage_QuotasArgs = {
+  distinct_on?: InputMaybe<Array<User_Storage_Quotas_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
-  order_by?: InputMaybe<Array<User_Subscription_Credits_Order_By>>;
-  where?: InputMaybe<User_Subscription_Credits_Bool_Exp>;
+  order_by?: InputMaybe<Array<User_Storage_Quotas_Order_By>>;
+  where?: InputMaybe<User_Storage_Quotas_Bool_Exp>;
 };
 
 
-export type Subscription_RootUser_Subscription_Credits_By_PkArgs = {
-  user_id: Scalars['uuid']['input'];
-};
-
-
-export type Subscription_RootUser_Subscription_Credits_StreamArgs = {
+export type Subscription_RootUser_Storage_Quotas_StreamArgs = {
   batch_size: Scalars['Int']['input'];
-  cursor: Array<InputMaybe<User_Subscription_Credits_Stream_Cursor_Input>>;
-  where?: InputMaybe<User_Subscription_Credits_Bool_Exp>;
+  cursor: Array<InputMaybe<User_Storage_Quotas_Stream_Cursor_Input>>;
+  where?: InputMaybe<User_Storage_Quotas_Bool_Exp>;
 };
 
 
@@ -6908,137 +10837,25 @@ export type Subscription_RootUsersArgs = {
   where?: InputMaybe<Users_Bool_Exp>;
 };
 
-/** columns and relationships of "subscriptions" */
-export type Subscriptions = {
-  __typename?: 'subscriptions';
-  cancel_at_period_end: Scalars['Boolean']['output'];
-  created_at: Scalars['timestamptz']['output'];
-  id: Scalars['uuid']['output'];
-  metadata?: Maybe<Scalars['jsonb']['output']>;
-  period_end: Scalars['timestamptz']['output'];
-  period_start: Scalars['timestamptz']['output'];
-  /** An object relationship */
-  plan: Plans;
-  plan_id: Scalars['uuid']['output'];
-  /** An object relationship */
-  plan_version: Plan_Versions;
-  plan_version_id: Scalars['uuid']['output'];
-  status: Scalars['String']['output'];
-  /** An object relationship */
-  user: Users;
+
+export type Subscription_RootWelcome_GrantsArgs = {
+  distinct_on?: InputMaybe<Array<Welcome_Grants_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<Welcome_Grants_Order_By>>;
+  where?: InputMaybe<Welcome_Grants_Bool_Exp>;
 };
 
 
-/** columns and relationships of "subscriptions" */
-export type SubscriptionsMetadataArgs = {
-  path?: InputMaybe<Scalars['String']['input']>;
+export type Subscription_RootWelcome_Grants_By_PkArgs = {
+  slug: Scalars['String']['input'];
 };
 
-/** order by aggregate values of table "subscriptions" */
-export type Subscriptions_Aggregate_Order_By = {
-  count?: InputMaybe<Order_By>;
-  max?: InputMaybe<Subscriptions_Max_Order_By>;
-  min?: InputMaybe<Subscriptions_Min_Order_By>;
-};
 
-/** Boolean expression to filter rows from the table "subscriptions". All fields are combined with a logical 'AND'. */
-export type Subscriptions_Bool_Exp = {
-  _and?: InputMaybe<Array<Subscriptions_Bool_Exp>>;
-  _not?: InputMaybe<Subscriptions_Bool_Exp>;
-  _or?: InputMaybe<Array<Subscriptions_Bool_Exp>>;
-  cancel_at_period_end?: InputMaybe<Boolean_Comparison_Exp>;
-  created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
-  id?: InputMaybe<Uuid_Comparison_Exp>;
-  metadata?: InputMaybe<Jsonb_Comparison_Exp>;
-  period_end?: InputMaybe<Timestamptz_Comparison_Exp>;
-  period_start?: InputMaybe<Timestamptz_Comparison_Exp>;
-  plan?: InputMaybe<Plans_Bool_Exp>;
-  plan_id?: InputMaybe<Uuid_Comparison_Exp>;
-  plan_version?: InputMaybe<Plan_Versions_Bool_Exp>;
-  plan_version_id?: InputMaybe<Uuid_Comparison_Exp>;
-  status?: InputMaybe<String_Comparison_Exp>;
-  user?: InputMaybe<Users_Bool_Exp>;
-};
-
-/** order by max() on columns of table "subscriptions" */
-export type Subscriptions_Max_Order_By = {
-  created_at?: InputMaybe<Order_By>;
-  id?: InputMaybe<Order_By>;
-  period_end?: InputMaybe<Order_By>;
-  period_start?: InputMaybe<Order_By>;
-  plan_id?: InputMaybe<Order_By>;
-  plan_version_id?: InputMaybe<Order_By>;
-  status?: InputMaybe<Order_By>;
-};
-
-/** order by min() on columns of table "subscriptions" */
-export type Subscriptions_Min_Order_By = {
-  created_at?: InputMaybe<Order_By>;
-  id?: InputMaybe<Order_By>;
-  period_end?: InputMaybe<Order_By>;
-  period_start?: InputMaybe<Order_By>;
-  plan_id?: InputMaybe<Order_By>;
-  plan_version_id?: InputMaybe<Order_By>;
-  status?: InputMaybe<Order_By>;
-};
-
-/** Ordering options when selecting data from "subscriptions". */
-export type Subscriptions_Order_By = {
-  cancel_at_period_end?: InputMaybe<Order_By>;
-  created_at?: InputMaybe<Order_By>;
-  id?: InputMaybe<Order_By>;
-  metadata?: InputMaybe<Order_By>;
-  period_end?: InputMaybe<Order_By>;
-  period_start?: InputMaybe<Order_By>;
-  plan?: InputMaybe<Plans_Order_By>;
-  plan_id?: InputMaybe<Order_By>;
-  plan_version?: InputMaybe<Plan_Versions_Order_By>;
-  plan_version_id?: InputMaybe<Order_By>;
-  status?: InputMaybe<Order_By>;
-  user?: InputMaybe<Users_Order_By>;
-};
-
-/** select columns of table "subscriptions" */
-export enum Subscriptions_Select_Column {
-  /** column name */
-  CancelAtPeriodEnd = 'cancel_at_period_end',
-  /** column name */
-  CreatedAt = 'created_at',
-  /** column name */
-  Id = 'id',
-  /** column name */
-  Metadata = 'metadata',
-  /** column name */
-  PeriodEnd = 'period_end',
-  /** column name */
-  PeriodStart = 'period_start',
-  /** column name */
-  PlanId = 'plan_id',
-  /** column name */
-  PlanVersionId = 'plan_version_id',
-  /** column name */
-  Status = 'status'
-}
-
-/** Streaming cursor of the table "subscriptions" */
-export type Subscriptions_Stream_Cursor_Input = {
-  /** Stream column input with initial value */
-  initial_value: Subscriptions_Stream_Cursor_Value_Input;
-  /** cursor ordering */
-  ordering?: InputMaybe<Cursor_Ordering>;
-};
-
-/** Initial value of the column from where the streaming should start */
-export type Subscriptions_Stream_Cursor_Value_Input = {
-  cancel_at_period_end?: InputMaybe<Scalars['Boolean']['input']>;
-  created_at?: InputMaybe<Scalars['timestamptz']['input']>;
-  id?: InputMaybe<Scalars['uuid']['input']>;
-  metadata?: InputMaybe<Scalars['jsonb']['input']>;
-  period_end?: InputMaybe<Scalars['timestamptz']['input']>;
-  period_start?: InputMaybe<Scalars['timestamptz']['input']>;
-  plan_id?: InputMaybe<Scalars['uuid']['input']>;
-  plan_version_id?: InputMaybe<Scalars['uuid']['input']>;
-  status?: InputMaybe<Scalars['String']['input']>;
+export type Subscription_RootWelcome_Grants_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<Welcome_Grants_Stream_Cursor_Input>>;
+  where?: InputMaybe<Welcome_Grants_Bool_Exp>;
 };
 
 /** Boolean expression to compare columns of type "timestamptz". All fields are combined with logical 'AND'. */
@@ -7054,13 +10871,473 @@ export type Timestamptz_Comparison_Exp = {
   _nin?: InputMaybe<Array<Scalars['timestamptz']['input']>>;
 };
 
-/** columns and relationships of "user_credit_balance_breakdown" */
+/** columns and relationships of "turns" */
+export type Turns = {
+  __typename?: 'turns';
+  cache_read_tokens: Scalars['Int']['output'];
+  cache_write_tokens: Scalars['Int']['output'];
+  charged_mc: Scalars['bigint']['output'];
+  /** An object relationship */
+  conversation?: Maybe<Conversations>;
+  conversation_id?: Maybe<Scalars['uuid']['output']>;
+  created_at: Scalars['timestamptz']['output'];
+  error?: Maybe<Scalars['String']['output']>;
+  finished_at?: Maybe<Scalars['timestamptz']['output']>;
+  id: Scalars['uuid']['output'];
+  input_tokens: Scalars['Int']['output'];
+  model_slug?: Maybe<Scalars['String']['output']>;
+  output_tokens: Scalars['Int']['output'];
+  reserved_mc: Scalars['bigint']['output'];
+  schedule_id?: Maybe<Scalars['uuid']['output']>;
+  scheduled_for?: Maybe<Scalars['timestamptz']['output']>;
+  started_at?: Maybe<Scalars['timestamptz']['output']>;
+  status: Scalars['String']['output'];
+  stop_reason?: Maybe<Scalars['String']['output']>;
+  trigger: Scalars['String']['output'];
+};
+
+/** aggregated selection of "turns" */
+export type Turns_Aggregate = {
+  __typename?: 'turns_aggregate';
+  aggregate?: Maybe<Turns_Aggregate_Fields>;
+  nodes: Array<Turns>;
+};
+
+export type Turns_Aggregate_Bool_Exp = {
+  count?: InputMaybe<Turns_Aggregate_Bool_Exp_Count>;
+};
+
+export type Turns_Aggregate_Bool_Exp_Count = {
+  arguments?: InputMaybe<Array<Turns_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+  filter?: InputMaybe<Turns_Bool_Exp>;
+  predicate: Int_Comparison_Exp;
+};
+
+/** aggregate fields of "turns" */
+export type Turns_Aggregate_Fields = {
+  __typename?: 'turns_aggregate_fields';
+  avg?: Maybe<Turns_Avg_Fields>;
+  count: Scalars['Int']['output'];
+  max?: Maybe<Turns_Max_Fields>;
+  min?: Maybe<Turns_Min_Fields>;
+  stddev?: Maybe<Turns_Stddev_Fields>;
+  stddev_pop?: Maybe<Turns_Stddev_Pop_Fields>;
+  stddev_samp?: Maybe<Turns_Stddev_Samp_Fields>;
+  sum?: Maybe<Turns_Sum_Fields>;
+  var_pop?: Maybe<Turns_Var_Pop_Fields>;
+  var_samp?: Maybe<Turns_Var_Samp_Fields>;
+  variance?: Maybe<Turns_Variance_Fields>;
+};
+
+
+/** aggregate fields of "turns" */
+export type Turns_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<Turns_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** order by aggregate values of table "turns" */
+export type Turns_Aggregate_Order_By = {
+  avg?: InputMaybe<Turns_Avg_Order_By>;
+  count?: InputMaybe<Order_By>;
+  max?: InputMaybe<Turns_Max_Order_By>;
+  min?: InputMaybe<Turns_Min_Order_By>;
+  stddev?: InputMaybe<Turns_Stddev_Order_By>;
+  stddev_pop?: InputMaybe<Turns_Stddev_Pop_Order_By>;
+  stddev_samp?: InputMaybe<Turns_Stddev_Samp_Order_By>;
+  sum?: InputMaybe<Turns_Sum_Order_By>;
+  var_pop?: InputMaybe<Turns_Var_Pop_Order_By>;
+  var_samp?: InputMaybe<Turns_Var_Samp_Order_By>;
+  variance?: InputMaybe<Turns_Variance_Order_By>;
+};
+
+/** aggregate avg on columns */
+export type Turns_Avg_Fields = {
+  __typename?: 'turns_avg_fields';
+  cache_read_tokens?: Maybe<Scalars['Float']['output']>;
+  cache_write_tokens?: Maybe<Scalars['Float']['output']>;
+  charged_mc?: Maybe<Scalars['Float']['output']>;
+  input_tokens?: Maybe<Scalars['Float']['output']>;
+  output_tokens?: Maybe<Scalars['Float']['output']>;
+  reserved_mc?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by avg() on columns of table "turns" */
+export type Turns_Avg_Order_By = {
+  cache_read_tokens?: InputMaybe<Order_By>;
+  cache_write_tokens?: InputMaybe<Order_By>;
+  charged_mc?: InputMaybe<Order_By>;
+  input_tokens?: InputMaybe<Order_By>;
+  output_tokens?: InputMaybe<Order_By>;
+  reserved_mc?: InputMaybe<Order_By>;
+};
+
+/** Boolean expression to filter rows from the table "turns". All fields are combined with a logical 'AND'. */
+export type Turns_Bool_Exp = {
+  _and?: InputMaybe<Array<Turns_Bool_Exp>>;
+  _not?: InputMaybe<Turns_Bool_Exp>;
+  _or?: InputMaybe<Array<Turns_Bool_Exp>>;
+  cache_read_tokens?: InputMaybe<Int_Comparison_Exp>;
+  cache_write_tokens?: InputMaybe<Int_Comparison_Exp>;
+  charged_mc?: InputMaybe<Bigint_Comparison_Exp>;
+  conversation?: InputMaybe<Conversations_Bool_Exp>;
+  conversation_id?: InputMaybe<Uuid_Comparison_Exp>;
+  created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  error?: InputMaybe<String_Comparison_Exp>;
+  finished_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  id?: InputMaybe<Uuid_Comparison_Exp>;
+  input_tokens?: InputMaybe<Int_Comparison_Exp>;
+  model_slug?: InputMaybe<String_Comparison_Exp>;
+  output_tokens?: InputMaybe<Int_Comparison_Exp>;
+  reserved_mc?: InputMaybe<Bigint_Comparison_Exp>;
+  schedule_id?: InputMaybe<Uuid_Comparison_Exp>;
+  scheduled_for?: InputMaybe<Timestamptz_Comparison_Exp>;
+  started_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  status?: InputMaybe<String_Comparison_Exp>;
+  stop_reason?: InputMaybe<String_Comparison_Exp>;
+  trigger?: InputMaybe<String_Comparison_Exp>;
+};
+
+/** aggregate max on columns */
+export type Turns_Max_Fields = {
+  __typename?: 'turns_max_fields';
+  cache_read_tokens?: Maybe<Scalars['Int']['output']>;
+  cache_write_tokens?: Maybe<Scalars['Int']['output']>;
+  charged_mc?: Maybe<Scalars['bigint']['output']>;
+  conversation_id?: Maybe<Scalars['uuid']['output']>;
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  error?: Maybe<Scalars['String']['output']>;
+  finished_at?: Maybe<Scalars['timestamptz']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  input_tokens?: Maybe<Scalars['Int']['output']>;
+  model_slug?: Maybe<Scalars['String']['output']>;
+  output_tokens?: Maybe<Scalars['Int']['output']>;
+  reserved_mc?: Maybe<Scalars['bigint']['output']>;
+  schedule_id?: Maybe<Scalars['uuid']['output']>;
+  scheduled_for?: Maybe<Scalars['timestamptz']['output']>;
+  started_at?: Maybe<Scalars['timestamptz']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  stop_reason?: Maybe<Scalars['String']['output']>;
+  trigger?: Maybe<Scalars['String']['output']>;
+};
+
+/** order by max() on columns of table "turns" */
+export type Turns_Max_Order_By = {
+  cache_read_tokens?: InputMaybe<Order_By>;
+  cache_write_tokens?: InputMaybe<Order_By>;
+  charged_mc?: InputMaybe<Order_By>;
+  conversation_id?: InputMaybe<Order_By>;
+  created_at?: InputMaybe<Order_By>;
+  error?: InputMaybe<Order_By>;
+  finished_at?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  input_tokens?: InputMaybe<Order_By>;
+  model_slug?: InputMaybe<Order_By>;
+  output_tokens?: InputMaybe<Order_By>;
+  reserved_mc?: InputMaybe<Order_By>;
+  schedule_id?: InputMaybe<Order_By>;
+  scheduled_for?: InputMaybe<Order_By>;
+  started_at?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  stop_reason?: InputMaybe<Order_By>;
+  trigger?: InputMaybe<Order_By>;
+};
+
+/** aggregate min on columns */
+export type Turns_Min_Fields = {
+  __typename?: 'turns_min_fields';
+  cache_read_tokens?: Maybe<Scalars['Int']['output']>;
+  cache_write_tokens?: Maybe<Scalars['Int']['output']>;
+  charged_mc?: Maybe<Scalars['bigint']['output']>;
+  conversation_id?: Maybe<Scalars['uuid']['output']>;
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  error?: Maybe<Scalars['String']['output']>;
+  finished_at?: Maybe<Scalars['timestamptz']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  input_tokens?: Maybe<Scalars['Int']['output']>;
+  model_slug?: Maybe<Scalars['String']['output']>;
+  output_tokens?: Maybe<Scalars['Int']['output']>;
+  reserved_mc?: Maybe<Scalars['bigint']['output']>;
+  schedule_id?: Maybe<Scalars['uuid']['output']>;
+  scheduled_for?: Maybe<Scalars['timestamptz']['output']>;
+  started_at?: Maybe<Scalars['timestamptz']['output']>;
+  status?: Maybe<Scalars['String']['output']>;
+  stop_reason?: Maybe<Scalars['String']['output']>;
+  trigger?: Maybe<Scalars['String']['output']>;
+};
+
+/** order by min() on columns of table "turns" */
+export type Turns_Min_Order_By = {
+  cache_read_tokens?: InputMaybe<Order_By>;
+  cache_write_tokens?: InputMaybe<Order_By>;
+  charged_mc?: InputMaybe<Order_By>;
+  conversation_id?: InputMaybe<Order_By>;
+  created_at?: InputMaybe<Order_By>;
+  error?: InputMaybe<Order_By>;
+  finished_at?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  input_tokens?: InputMaybe<Order_By>;
+  model_slug?: InputMaybe<Order_By>;
+  output_tokens?: InputMaybe<Order_By>;
+  reserved_mc?: InputMaybe<Order_By>;
+  schedule_id?: InputMaybe<Order_By>;
+  scheduled_for?: InputMaybe<Order_By>;
+  started_at?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  stop_reason?: InputMaybe<Order_By>;
+  trigger?: InputMaybe<Order_By>;
+};
+
+/** Ordering options when selecting data from "turns". */
+export type Turns_Order_By = {
+  cache_read_tokens?: InputMaybe<Order_By>;
+  cache_write_tokens?: InputMaybe<Order_By>;
+  charged_mc?: InputMaybe<Order_By>;
+  conversation?: InputMaybe<Conversations_Order_By>;
+  conversation_id?: InputMaybe<Order_By>;
+  created_at?: InputMaybe<Order_By>;
+  error?: InputMaybe<Order_By>;
+  finished_at?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  input_tokens?: InputMaybe<Order_By>;
+  model_slug?: InputMaybe<Order_By>;
+  output_tokens?: InputMaybe<Order_By>;
+  reserved_mc?: InputMaybe<Order_By>;
+  schedule_id?: InputMaybe<Order_By>;
+  scheduled_for?: InputMaybe<Order_By>;
+  started_at?: InputMaybe<Order_By>;
+  status?: InputMaybe<Order_By>;
+  stop_reason?: InputMaybe<Order_By>;
+  trigger?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "turns" */
+export enum Turns_Select_Column {
+  /** column name */
+  CacheReadTokens = 'cache_read_tokens',
+  /** column name */
+  CacheWriteTokens = 'cache_write_tokens',
+  /** column name */
+  ChargedMc = 'charged_mc',
+  /** column name */
+  ConversationId = 'conversation_id',
+  /** column name */
+  CreatedAt = 'created_at',
+  /** column name */
+  Error = 'error',
+  /** column name */
+  FinishedAt = 'finished_at',
+  /** column name */
+  Id = 'id',
+  /** column name */
+  InputTokens = 'input_tokens',
+  /** column name */
+  ModelSlug = 'model_slug',
+  /** column name */
+  OutputTokens = 'output_tokens',
+  /** column name */
+  ReservedMc = 'reserved_mc',
+  /** column name */
+  ScheduleId = 'schedule_id',
+  /** column name */
+  ScheduledFor = 'scheduled_for',
+  /** column name */
+  StartedAt = 'started_at',
+  /** column name */
+  Status = 'status',
+  /** column name */
+  StopReason = 'stop_reason',
+  /** column name */
+  Trigger = 'trigger'
+}
+
+/** aggregate stddev on columns */
+export type Turns_Stddev_Fields = {
+  __typename?: 'turns_stddev_fields';
+  cache_read_tokens?: Maybe<Scalars['Float']['output']>;
+  cache_write_tokens?: Maybe<Scalars['Float']['output']>;
+  charged_mc?: Maybe<Scalars['Float']['output']>;
+  input_tokens?: Maybe<Scalars['Float']['output']>;
+  output_tokens?: Maybe<Scalars['Float']['output']>;
+  reserved_mc?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by stddev() on columns of table "turns" */
+export type Turns_Stddev_Order_By = {
+  cache_read_tokens?: InputMaybe<Order_By>;
+  cache_write_tokens?: InputMaybe<Order_By>;
+  charged_mc?: InputMaybe<Order_By>;
+  input_tokens?: InputMaybe<Order_By>;
+  output_tokens?: InputMaybe<Order_By>;
+  reserved_mc?: InputMaybe<Order_By>;
+};
+
+/** aggregate stddev_pop on columns */
+export type Turns_Stddev_Pop_Fields = {
+  __typename?: 'turns_stddev_pop_fields';
+  cache_read_tokens?: Maybe<Scalars['Float']['output']>;
+  cache_write_tokens?: Maybe<Scalars['Float']['output']>;
+  charged_mc?: Maybe<Scalars['Float']['output']>;
+  input_tokens?: Maybe<Scalars['Float']['output']>;
+  output_tokens?: Maybe<Scalars['Float']['output']>;
+  reserved_mc?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by stddev_pop() on columns of table "turns" */
+export type Turns_Stddev_Pop_Order_By = {
+  cache_read_tokens?: InputMaybe<Order_By>;
+  cache_write_tokens?: InputMaybe<Order_By>;
+  charged_mc?: InputMaybe<Order_By>;
+  input_tokens?: InputMaybe<Order_By>;
+  output_tokens?: InputMaybe<Order_By>;
+  reserved_mc?: InputMaybe<Order_By>;
+};
+
+/** aggregate stddev_samp on columns */
+export type Turns_Stddev_Samp_Fields = {
+  __typename?: 'turns_stddev_samp_fields';
+  cache_read_tokens?: Maybe<Scalars['Float']['output']>;
+  cache_write_tokens?: Maybe<Scalars['Float']['output']>;
+  charged_mc?: Maybe<Scalars['Float']['output']>;
+  input_tokens?: Maybe<Scalars['Float']['output']>;
+  output_tokens?: Maybe<Scalars['Float']['output']>;
+  reserved_mc?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by stddev_samp() on columns of table "turns" */
+export type Turns_Stddev_Samp_Order_By = {
+  cache_read_tokens?: InputMaybe<Order_By>;
+  cache_write_tokens?: InputMaybe<Order_By>;
+  charged_mc?: InputMaybe<Order_By>;
+  input_tokens?: InputMaybe<Order_By>;
+  output_tokens?: InputMaybe<Order_By>;
+  reserved_mc?: InputMaybe<Order_By>;
+};
+
+/** Streaming cursor of the table "turns" */
+export type Turns_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Turns_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Turns_Stream_Cursor_Value_Input = {
+  cache_read_tokens?: InputMaybe<Scalars['Int']['input']>;
+  cache_write_tokens?: InputMaybe<Scalars['Int']['input']>;
+  charged_mc?: InputMaybe<Scalars['bigint']['input']>;
+  conversation_id?: InputMaybe<Scalars['uuid']['input']>;
+  created_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  error?: InputMaybe<Scalars['String']['input']>;
+  finished_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  input_tokens?: InputMaybe<Scalars['Int']['input']>;
+  model_slug?: InputMaybe<Scalars['String']['input']>;
+  output_tokens?: InputMaybe<Scalars['Int']['input']>;
+  reserved_mc?: InputMaybe<Scalars['bigint']['input']>;
+  schedule_id?: InputMaybe<Scalars['uuid']['input']>;
+  scheduled_for?: InputMaybe<Scalars['timestamptz']['input']>;
+  started_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+  stop_reason?: InputMaybe<Scalars['String']['input']>;
+  trigger?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregate sum on columns */
+export type Turns_Sum_Fields = {
+  __typename?: 'turns_sum_fields';
+  cache_read_tokens?: Maybe<Scalars['Int']['output']>;
+  cache_write_tokens?: Maybe<Scalars['Int']['output']>;
+  charged_mc?: Maybe<Scalars['bigint']['output']>;
+  input_tokens?: Maybe<Scalars['Int']['output']>;
+  output_tokens?: Maybe<Scalars['Int']['output']>;
+  reserved_mc?: Maybe<Scalars['bigint']['output']>;
+};
+
+/** order by sum() on columns of table "turns" */
+export type Turns_Sum_Order_By = {
+  cache_read_tokens?: InputMaybe<Order_By>;
+  cache_write_tokens?: InputMaybe<Order_By>;
+  charged_mc?: InputMaybe<Order_By>;
+  input_tokens?: InputMaybe<Order_By>;
+  output_tokens?: InputMaybe<Order_By>;
+  reserved_mc?: InputMaybe<Order_By>;
+};
+
+/** aggregate var_pop on columns */
+export type Turns_Var_Pop_Fields = {
+  __typename?: 'turns_var_pop_fields';
+  cache_read_tokens?: Maybe<Scalars['Float']['output']>;
+  cache_write_tokens?: Maybe<Scalars['Float']['output']>;
+  charged_mc?: Maybe<Scalars['Float']['output']>;
+  input_tokens?: Maybe<Scalars['Float']['output']>;
+  output_tokens?: Maybe<Scalars['Float']['output']>;
+  reserved_mc?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by var_pop() on columns of table "turns" */
+export type Turns_Var_Pop_Order_By = {
+  cache_read_tokens?: InputMaybe<Order_By>;
+  cache_write_tokens?: InputMaybe<Order_By>;
+  charged_mc?: InputMaybe<Order_By>;
+  input_tokens?: InputMaybe<Order_By>;
+  output_tokens?: InputMaybe<Order_By>;
+  reserved_mc?: InputMaybe<Order_By>;
+};
+
+/** aggregate var_samp on columns */
+export type Turns_Var_Samp_Fields = {
+  __typename?: 'turns_var_samp_fields';
+  cache_read_tokens?: Maybe<Scalars['Float']['output']>;
+  cache_write_tokens?: Maybe<Scalars['Float']['output']>;
+  charged_mc?: Maybe<Scalars['Float']['output']>;
+  input_tokens?: Maybe<Scalars['Float']['output']>;
+  output_tokens?: Maybe<Scalars['Float']['output']>;
+  reserved_mc?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by var_samp() on columns of table "turns" */
+export type Turns_Var_Samp_Order_By = {
+  cache_read_tokens?: InputMaybe<Order_By>;
+  cache_write_tokens?: InputMaybe<Order_By>;
+  charged_mc?: InputMaybe<Order_By>;
+  input_tokens?: InputMaybe<Order_By>;
+  output_tokens?: InputMaybe<Order_By>;
+  reserved_mc?: InputMaybe<Order_By>;
+};
+
+/** aggregate variance on columns */
+export type Turns_Variance_Fields = {
+  __typename?: 'turns_variance_fields';
+  cache_read_tokens?: Maybe<Scalars['Float']['output']>;
+  cache_write_tokens?: Maybe<Scalars['Float']['output']>;
+  charged_mc?: Maybe<Scalars['Float']['output']>;
+  input_tokens?: Maybe<Scalars['Float']['output']>;
+  output_tokens?: Maybe<Scalars['Float']['output']>;
+  reserved_mc?: Maybe<Scalars['Float']['output']>;
+};
+
+/** order by variance() on columns of table "turns" */
+export type Turns_Variance_Order_By = {
+  cache_read_tokens?: InputMaybe<Order_By>;
+  cache_write_tokens?: InputMaybe<Order_By>;
+  charged_mc?: InputMaybe<Order_By>;
+  input_tokens?: InputMaybe<Order_By>;
+  output_tokens?: InputMaybe<Order_By>;
+  reserved_mc?: InputMaybe<Order_By>;
+};
+
+/** The part of the caller's balance that expires: credits given back to retry a failed run, and any other grant with an expiry. */
 export type User_Credit_Balance_Breakdown = {
   __typename?: 'user_credit_balance_breakdown';
+  /** Credits on the balance that expire, in millicredits. */
   expiring_mc?: Maybe<Scalars['bigint']['output']>;
+  /** When the first of the expiring credits expires. Null when nothing expires. */
   next_expiry_at?: Maybe<Scalars['timestamptz']['output']>;
+  /** Credits given back to retry a failed run, not yet spent, in millicredits. */
   retry_mc?: Maybe<Scalars['bigint']['output']>;
-  subscription_mc?: Maybe<Scalars['bigint']['output']>;
   user_id?: Maybe<Scalars['uuid']['output']>;
 };
 
@@ -7072,7 +11349,6 @@ export type User_Credit_Balance_Breakdown_Bool_Exp = {
   expiring_mc?: InputMaybe<Bigint_Comparison_Exp>;
   next_expiry_at?: InputMaybe<Timestamptz_Comparison_Exp>;
   retry_mc?: InputMaybe<Bigint_Comparison_Exp>;
-  subscription_mc?: InputMaybe<Bigint_Comparison_Exp>;
   user_id?: InputMaybe<Uuid_Comparison_Exp>;
 };
 
@@ -7081,7 +11357,6 @@ export type User_Credit_Balance_Breakdown_Order_By = {
   expiring_mc?: InputMaybe<Order_By>;
   next_expiry_at?: InputMaybe<Order_By>;
   retry_mc?: InputMaybe<Order_By>;
-  subscription_mc?: InputMaybe<Order_By>;
   user_id?: InputMaybe<Order_By>;
 };
 
@@ -7093,8 +11368,6 @@ export enum User_Credit_Balance_Breakdown_Select_Column {
   NextExpiryAt = 'next_expiry_at',
   /** column name */
   RetryMc = 'retry_mc',
-  /** column name */
-  SubscriptionMc = 'subscription_mc',
   /** column name */
   UserId = 'user_id'
 }
@@ -7109,66 +11382,128 @@ export type User_Credit_Balance_Breakdown_Stream_Cursor_Input = {
 
 /** Initial value of the column from where the streaming should start */
 export type User_Credit_Balance_Breakdown_Stream_Cursor_Value_Input = {
+  /** Credits on the balance that expire, in millicredits. */
   expiring_mc?: InputMaybe<Scalars['bigint']['input']>;
+  /** When the first of the expiring credits expires. Null when nothing expires. */
   next_expiry_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  /** Credits given back to retry a failed run, not yet spent, in millicredits. */
   retry_mc?: InputMaybe<Scalars['bigint']['input']>;
-  subscription_mc?: InputMaybe<Scalars['bigint']['input']>;
   user_id?: InputMaybe<Scalars['uuid']['input']>;
 };
 
-/** columns and relationships of "user_subscription_credits" */
-export type User_Subscription_Credits = {
-  __typename?: 'user_subscription_credits';
-  expires_at?: Maybe<Scalars['timestamptz']['output']>;
-  remaining_mc: Scalars['bigint']['output'];
-  updated_at: Scalars['timestamptz']['output'];
-  user_id: Scalars['uuid']['output'];
+/** The caller's upload limits: the step of library storage their credits bought in the last 12 months reach, plus any extra storage on the account. */
+export type User_Storage_Quotas = {
+  __typename?: 'user_storage_quotas';
+  /** Extra library storage added to this account, in bytes. It stays whatever the step. */
+  extra_storage_bytes?: Maybe<Scalars['bigint']['output']>;
+  /** Total library storage allowed, in bytes: tier_storage_bytes plus extra_storage_bytes. */
+  max_storage_bytes?: Maybe<Scalars['bigint']['output']>;
+  /** Largest single file allowed for each asset type, in bytes, keyed by type. */
+  max_upload_bytes?: Maybe<Scalars['jsonb']['output']>;
+  /** Credits bought in the last 12 months, in millicredits, from which the next step holds. Null on the largest step. */
+  next_tier_purchased_mc?: Maybe<Scalars['bigint']['output']>;
+  /** Library storage of the next step, in bytes. Null on the largest step. */
+  next_tier_storage_bytes?: Maybe<Scalars['bigint']['output']>;
+  /** Credits bought in the last 12 months, in millicredits. Free credits do not count. */
+  purchased_mc?: Maybe<Scalars['bigint']['output']>;
+  /** Step of library storage the limits come from. */
+  tier_slug?: Maybe<Scalars['String']['output']>;
+  /** Library storage of the step, in bytes. */
+  tier_storage_bytes?: Maybe<Scalars['bigint']['output']>;
+  /** When the step ends if nothing more is bought. Null on the step everyone has. */
+  tier_until?: Maybe<Scalars['timestamptz']['output']>;
+  user_id?: Maybe<Scalars['uuid']['output']>;
 };
 
-/** Boolean expression to filter rows from the table "user_subscription_credits". All fields are combined with a logical 'AND'. */
-export type User_Subscription_Credits_Bool_Exp = {
-  _and?: InputMaybe<Array<User_Subscription_Credits_Bool_Exp>>;
-  _not?: InputMaybe<User_Subscription_Credits_Bool_Exp>;
-  _or?: InputMaybe<Array<User_Subscription_Credits_Bool_Exp>>;
-  expires_at?: InputMaybe<Timestamptz_Comparison_Exp>;
-  remaining_mc?: InputMaybe<Bigint_Comparison_Exp>;
-  updated_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+
+/** The caller's upload limits: the step of library storage their credits bought in the last 12 months reach, plus any extra storage on the account. */
+export type User_Storage_QuotasMax_Upload_BytesArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** Boolean expression to filter rows from the table "user_storage_quotas". All fields are combined with a logical 'AND'. */
+export type User_Storage_Quotas_Bool_Exp = {
+  _and?: InputMaybe<Array<User_Storage_Quotas_Bool_Exp>>;
+  _not?: InputMaybe<User_Storage_Quotas_Bool_Exp>;
+  _or?: InputMaybe<Array<User_Storage_Quotas_Bool_Exp>>;
+  extra_storage_bytes?: InputMaybe<Bigint_Comparison_Exp>;
+  max_storage_bytes?: InputMaybe<Bigint_Comparison_Exp>;
+  max_upload_bytes?: InputMaybe<Jsonb_Comparison_Exp>;
+  next_tier_purchased_mc?: InputMaybe<Bigint_Comparison_Exp>;
+  next_tier_storage_bytes?: InputMaybe<Bigint_Comparison_Exp>;
+  purchased_mc?: InputMaybe<Bigint_Comparison_Exp>;
+  tier_slug?: InputMaybe<String_Comparison_Exp>;
+  tier_storage_bytes?: InputMaybe<Bigint_Comparison_Exp>;
+  tier_until?: InputMaybe<Timestamptz_Comparison_Exp>;
   user_id?: InputMaybe<Uuid_Comparison_Exp>;
 };
 
-/** Ordering options when selecting data from "user_subscription_credits". */
-export type User_Subscription_Credits_Order_By = {
-  expires_at?: InputMaybe<Order_By>;
-  remaining_mc?: InputMaybe<Order_By>;
-  updated_at?: InputMaybe<Order_By>;
+/** Ordering options when selecting data from "user_storage_quotas". */
+export type User_Storage_Quotas_Order_By = {
+  extra_storage_bytes?: InputMaybe<Order_By>;
+  max_storage_bytes?: InputMaybe<Order_By>;
+  max_upload_bytes?: InputMaybe<Order_By>;
+  next_tier_purchased_mc?: InputMaybe<Order_By>;
+  next_tier_storage_bytes?: InputMaybe<Order_By>;
+  purchased_mc?: InputMaybe<Order_By>;
+  tier_slug?: InputMaybe<Order_By>;
+  tier_storage_bytes?: InputMaybe<Order_By>;
+  tier_until?: InputMaybe<Order_By>;
   user_id?: InputMaybe<Order_By>;
 };
 
-/** select columns of table "user_subscription_credits" */
-export enum User_Subscription_Credits_Select_Column {
+/** select columns of table "user_storage_quotas" */
+export enum User_Storage_Quotas_Select_Column {
   /** column name */
-  ExpiresAt = 'expires_at',
+  ExtraStorageBytes = 'extra_storage_bytes',
   /** column name */
-  RemainingMc = 'remaining_mc',
+  MaxStorageBytes = 'max_storage_bytes',
   /** column name */
-  UpdatedAt = 'updated_at',
+  MaxUploadBytes = 'max_upload_bytes',
+  /** column name */
+  NextTierPurchasedMc = 'next_tier_purchased_mc',
+  /** column name */
+  NextTierStorageBytes = 'next_tier_storage_bytes',
+  /** column name */
+  PurchasedMc = 'purchased_mc',
+  /** column name */
+  TierSlug = 'tier_slug',
+  /** column name */
+  TierStorageBytes = 'tier_storage_bytes',
+  /** column name */
+  TierUntil = 'tier_until',
   /** column name */
   UserId = 'user_id'
 }
 
-/** Streaming cursor of the table "user_subscription_credits" */
-export type User_Subscription_Credits_Stream_Cursor_Input = {
+/** Streaming cursor of the table "user_storage_quotas" */
+export type User_Storage_Quotas_Stream_Cursor_Input = {
   /** Stream column input with initial value */
-  initial_value: User_Subscription_Credits_Stream_Cursor_Value_Input;
+  initial_value: User_Storage_Quotas_Stream_Cursor_Value_Input;
   /** cursor ordering */
   ordering?: InputMaybe<Cursor_Ordering>;
 };
 
 /** Initial value of the column from where the streaming should start */
-export type User_Subscription_Credits_Stream_Cursor_Value_Input = {
-  expires_at?: InputMaybe<Scalars['timestamptz']['input']>;
-  remaining_mc?: InputMaybe<Scalars['bigint']['input']>;
-  updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
+export type User_Storage_Quotas_Stream_Cursor_Value_Input = {
+  /** Extra library storage added to this account, in bytes. It stays whatever the step. */
+  extra_storage_bytes?: InputMaybe<Scalars['bigint']['input']>;
+  /** Total library storage allowed, in bytes: tier_storage_bytes plus extra_storage_bytes. */
+  max_storage_bytes?: InputMaybe<Scalars['bigint']['input']>;
+  /** Largest single file allowed for each asset type, in bytes, keyed by type. */
+  max_upload_bytes?: InputMaybe<Scalars['jsonb']['input']>;
+  /** Credits bought in the last 12 months, in millicredits, from which the next step holds. Null on the largest step. */
+  next_tier_purchased_mc?: InputMaybe<Scalars['bigint']['input']>;
+  /** Library storage of the next step, in bytes. Null on the largest step. */
+  next_tier_storage_bytes?: InputMaybe<Scalars['bigint']['input']>;
+  /** Credits bought in the last 12 months, in millicredits. Free credits do not count. */
+  purchased_mc?: InputMaybe<Scalars['bigint']['input']>;
+  /** Step of library storage the limits come from. */
+  tier_slug?: InputMaybe<Scalars['String']['input']>;
+  /** Library storage of the step, in bytes. */
+  tier_storage_bytes?: InputMaybe<Scalars['bigint']['input']>;
+  /** When the step ends if nothing more is bought. Null on the step everyone has. */
+  tier_until?: InputMaybe<Scalars['timestamptz']['input']>;
   user_id?: InputMaybe<Scalars['uuid']['input']>;
 };
 
@@ -7198,6 +11533,23 @@ export enum Users_Select_Column {
 }
 
 /** Boolean expression to compare columns of type "uuid". All fields are combined with logical 'AND'. */
+export type Uuid_Array_Comparison_Exp = {
+  /** is the array contained in the given array value */
+  _contained_in?: InputMaybe<Array<Scalars['uuid']['input']>>;
+  /** does the array contain the given value */
+  _contains?: InputMaybe<Array<Scalars['uuid']['input']>>;
+  _eq?: InputMaybe<Array<Scalars['uuid']['input']>>;
+  _gt?: InputMaybe<Array<Scalars['uuid']['input']>>;
+  _gte?: InputMaybe<Array<Scalars['uuid']['input']>>;
+  _in?: InputMaybe<Array<Array<Scalars['uuid']['input']>>>;
+  _is_null?: InputMaybe<Scalars['Boolean']['input']>;
+  _lt?: InputMaybe<Array<Scalars['uuid']['input']>>;
+  _lte?: InputMaybe<Array<Scalars['uuid']['input']>>;
+  _neq?: InputMaybe<Array<Scalars['uuid']['input']>>;
+  _nin?: InputMaybe<Array<Array<Scalars['uuid']['input']>>>;
+};
+
+/** Boolean expression to compare columns of type "uuid". All fields are combined with logical 'AND'. */
 export type Uuid_Comparison_Exp = {
   _eq?: InputMaybe<Scalars['uuid']['input']>;
   _gt?: InputMaybe<Scalars['uuid']['input']>;
@@ -7208,6 +11560,52 @@ export type Uuid_Comparison_Exp = {
   _lte?: InputMaybe<Scalars['uuid']['input']>;
   _neq?: InputMaybe<Scalars['uuid']['input']>;
   _nin?: InputMaybe<Array<Scalars['uuid']['input']>>;
+};
+
+/** Credits given once to a new account. The row signup is the welcome grant every new account gets after it confirms its email. */
+export type Welcome_Grants = {
+  __typename?: 'welcome_grants';
+  /** The grant, in millicredits. */
+  credits_mc: Scalars['bigint']['output'];
+  slug: Scalars['String']['output'];
+};
+
+/** Boolean expression to filter rows from the table "welcome_grants". All fields are combined with a logical 'AND'. */
+export type Welcome_Grants_Bool_Exp = {
+  _and?: InputMaybe<Array<Welcome_Grants_Bool_Exp>>;
+  _not?: InputMaybe<Welcome_Grants_Bool_Exp>;
+  _or?: InputMaybe<Array<Welcome_Grants_Bool_Exp>>;
+  credits_mc?: InputMaybe<Bigint_Comparison_Exp>;
+  slug?: InputMaybe<String_Comparison_Exp>;
+};
+
+/** Ordering options when selecting data from "welcome_grants". */
+export type Welcome_Grants_Order_By = {
+  credits_mc?: InputMaybe<Order_By>;
+  slug?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "welcome_grants" */
+export enum Welcome_Grants_Select_Column {
+  /** column name */
+  CreditsMc = 'credits_mc',
+  /** column name */
+  Slug = 'slug'
+}
+
+/** Streaming cursor of the table "welcome_grants" */
+export type Welcome_Grants_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: Welcome_Grants_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type Welcome_Grants_Stream_Cursor_Value_Input = {
+  /** The grant, in millicredits. */
+  credits_mc?: InputMaybe<Scalars['bigint']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ChangePasswordMutationVariables = Exact<{
@@ -7224,11 +11622,6 @@ export type ChangeNameMutationVariables = Exact<{
 
 
 export type ChangeNameMutation = { __typename?: 'mutation_root', change_name: { __typename?: 'change_name_output', success: boolean, message: string, name: string } };
-
-export type CancelSubscriptionMutationVariables = Exact<{ [key: string]: never; }>;
-
-
-export type CancelSubscriptionMutation = { __typename?: 'mutation_root', cancel_subscription: { __typename?: 'cancel_subscription_output', success: boolean, message: string, cancel_at_period_end: boolean } };
 
 export type RequestAvatarUploadMutationVariables = Exact<{
   filename: Scalars['String']['input'];
@@ -7270,7 +11663,12 @@ export type GetMyAffiliateCodesQuery = { __typename?: 'query_root', affiliate_co
 export type GetMyAffiliateQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetMyAffiliateQuery = { __typename?: 'query_root', affiliates: Array<{ __typename?: 'affiliates', id: any, whop_affiliate_id?: string | null, commission_percent?: number | null, is_active?: boolean | null, codes: Array<{ __typename?: 'affiliate_codes', id: any, code: string, is_primary?: boolean | null, redirect_path?: string | null, created_at?: any | null }> }> };
+export type GetMyAffiliateQuery = { __typename?: 'query_root', affiliates: Array<{ __typename?: 'affiliates', id: any, commission_percent?: number | null, is_active?: boolean | null, codes: Array<{ __typename?: 'affiliate_codes', id: any, code: string, is_primary?: boolean | null, redirect_path?: string | null, created_at?: any | null }> }> };
+
+export type GetAffiliateTermsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetAffiliateTermsQuery = { __typename?: 'query_root', affiliate_terms_by_pk?: { __typename?: 'affiliate_terms', commission_percent: number } | null };
 
 export type AddAffiliateCodeMutationVariables = Exact<{
   code: Scalars['String']['input'];
@@ -7288,12 +11686,12 @@ export type EnsureAffiliateMutation = { __typename?: 'mutation_root', ensure_aff
 export type GetMyReferralsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetMyReferralsQuery = { __typename?: 'query_root', get_my_referrals: { __typename?: 'get_my_referrals_output', total_referrals: number, active_referrals: number, total_commission_cents: number, referrals: Array<{ __typename?: 'referral_entry', user_id: string, email: string, name: string, signed_up_at: string, subscription_status: string, plan_name: string, commission_cents: number }> } };
+export type GetMyReferralsQuery = { __typename?: 'query_root', get_my_referrals: { __typename?: 'get_my_referrals_output', total_referrals: number, active_referrals: number, total_commission_cents: number, referrals: Array<{ __typename?: 'referral_entry', user_id: string, email: string, name: string, signed_up_at: string, purchases: number, credits_bought: number, commission_cents: number }> } };
 
 export type GetMyStorageUsageQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetMyStorageUsageQuery = { __typename?: 'query_root', assets_aggregate: { __typename?: 'assets_aggregate', aggregate?: { __typename?: 'assets_aggregate_fields', count: number, sum?: { __typename?: 'assets_sum_fields', size_bytes?: any | null } | null } | null } };
+export type GetMyStorageUsageQuery = { __typename?: 'query_root', assets_aggregate: { __typename?: 'assets_aggregate', aggregate?: { __typename?: 'assets_aggregate_fields', count: number, sum?: { __typename?: 'assets_sum_fields', size_bytes?: any | null } | null } | null }, projects_aggregate: { __typename?: 'projects_aggregate', aggregate?: { __typename?: 'projects_aggregate_fields', sum?: { __typename?: 'projects_sum_fields', size_bytes?: any | null } | null } | null }, user_storage_quotas: Array<{ __typename?: 'user_storage_quotas', tier_slug?: string | null, purchased_mc?: any | null, tier_until?: any | null, tier_storage_bytes?: any | null, extra_storage_bytes?: any | null, max_storage_bytes?: any | null, max_upload_bytes?: any | null, next_tier_purchased_mc?: any | null, next_tier_storage_bytes?: any | null }> };
 
 export type GetAssetThumbnailQueryVariables = Exact<{
   id: Scalars['uuid']['input'];
@@ -7316,7 +11714,25 @@ export type GetUserAssetsQueryVariables = Exact<{
 }>;
 
 
-export type GetUserAssetsQuery = { __typename?: 'query_root', assets: Array<{ __typename?: 'assets', id: any, type: string, url: string, thumbnail_url?: string | null, preview_frames?: Array<string> | null, metadata?: any | null, tags: Array<string>, created_at: any, pipeline_run_id?: any | null }>, assets_aggregate: { __typename?: 'assets_aggregate', aggregate?: { __typename?: 'assets_aggregate_fields', count: number } | null } };
+export type GetUserAssetsQuery = { __typename?: 'query_root', assets: Array<{ __typename?: 'assets', id: any, type: string, url: string, thumbnail_url?: string | null, preview_frames?: Array<string> | null, duration_sec?: any | null, metadata?: any | null, tags: Array<string>, created_at: any, last_used_at: any, pipeline_run_id?: any | null }>, assets_aggregate: { __typename?: 'assets_aggregate', aggregate?: { __typename?: 'assets_aggregate_fields', count: number } | null } };
+
+export type GetAssetTagsQueryVariables = Exact<{
+  where?: InputMaybe<Asset_Tags_Bool_Exp>;
+  limit: Scalars['Int']['input'];
+  offset: Scalars['Int']['input'];
+}>;
+
+
+export type GetAssetTagsQuery = { __typename?: 'query_root', asset_tags: Array<{ __typename?: 'asset_tags', tag?: string | null }>, asset_tags_aggregate: { __typename?: 'asset_tags_aggregate', aggregate?: { __typename?: 'asset_tags_aggregate_fields', count: number } | null } };
+
+export type GetAssetTagCountsQueryVariables = Exact<{
+  where?: InputMaybe<Asset_Tag_Counts_Bool_Exp>;
+  limit: Scalars['Int']['input'];
+  offset: Scalars['Int']['input'];
+}>;
+
+
+export type GetAssetTagCountsQuery = { __typename?: 'query_root', asset_tag_counts: Array<{ __typename?: 'asset_tag_counts', tag?: string | null, type?: string | null, asset_count?: number | null }>, asset_tag_counts_aggregate: { __typename?: 'asset_tag_counts_aggregate', aggregate?: { __typename?: 'asset_tag_counts_aggregate_fields', count: number } | null } };
 
 export type RequestUploadMutationVariables = Exact<{
   filename: Scalars['String']['input'];
@@ -7390,7 +11806,7 @@ export type AssetImportStatusQueryVariables = Exact<{
 }>;
 
 
-export type AssetImportStatusQuery = { __typename?: 'query_root', asset_imports_by_pk?: { __typename?: 'asset_imports', id: any, status: string, phase: string, bytes: any, total_bytes: any, code?: string | null, error?: string | null, asset_id?: any | null, finished_at?: any | null, asset?: { __typename?: 'assets', url: string } | null } | null };
+export type AssetImportStatusQuery = { __typename?: 'query_root', asset_imports_by_pk?: { __typename?: 'asset_imports', id: any, status: string, phase: string, bytes: any, total_bytes: any, code?: string | null, error?: string | null, asset_id?: any | null, finished_at?: any | null, asset?: { __typename?: 'assets', url: string, type: string, thumbnail_url?: string | null, duration_sec?: any | null, size_bytes: any } | null } | null };
 
 export type UserAssetImportsQueryVariables = Exact<{
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -7415,6 +11831,443 @@ export type UpdateAssetTagsMutationVariables = Exact<{
 
 export type UpdateAssetTagsMutation = { __typename?: 'mutation_root', update_assets_by_pk?: { __typename?: 'assets', id: any, tags: Array<string> } | null };
 
+export type ChatMessageFragment = { __typename?: 'messages', id: any, conversation_id: any, turn_id?: any | null, seq: any, role: string, kind: string, status?: string | null, parts: any, text: string, created_at: any };
+
+export type GetConversationsQueryVariables = Exact<{
+  limit: Scalars['Int']['input'];
+  offset: Scalars['Int']['input'];
+  where?: InputMaybe<Conversations_Bool_Exp>;
+  order_by?: InputMaybe<Array<Conversations_Order_By> | Conversations_Order_By>;
+}>;
+
+
+export type GetConversationsQuery = { __typename?: 'query_root', conversations: Array<{ __typename?: 'conversations', id: any, title: string, last_line: string, last_message_at: any, created_at: any, archived_at?: any | null, last_seen_at?: any | null, status?: string | null, files?: any | null, credits_mc?: any | null }>, conversations_aggregate: { __typename?: 'conversations_aggregate', aggregate?: { __typename?: 'conversations_aggregate_fields', count: number } | null } };
+
+export type WatchConversationListSubscriptionVariables = Exact<{
+  limit: Scalars['Int']['input'];
+}>;
+
+
+export type WatchConversationListSubscription = { __typename?: 'subscription_root', conversations: Array<{ __typename?: 'conversations', id: any, title: string, last_line: string, last_message_at: any, last_seen_at?: any | null, status?: string | null }> };
+
+export type GetConversationQueryVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type GetConversationQuery = { __typename?: 'query_root', conversations_by_pk?: { __typename?: 'conversations', id: any, title: string, archived_at?: any | null, last_seen_at?: any | null, created_at: any } | null };
+
+export type WatchConversationSubscriptionVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type WatchConversationSubscription = { __typename?: 'subscription_root', conversations_by_pk?: { __typename?: 'conversations', id: any, title: string, archived_at?: any | null } | null };
+
+export type GetMessagesQueryVariables = Exact<{
+  conversation_id: Scalars['uuid']['input'];
+  before_seq?: InputMaybe<Scalars['bigint']['input']>;
+  limit: Scalars['Int']['input'];
+}>;
+
+
+export type GetMessagesQuery = { __typename?: 'query_root', messages: Array<{ __typename?: 'messages', id: any, conversation_id: any, turn_id?: any | null, seq: any, role: string, kind: string, status?: string | null, parts: any, text: string, created_at: any }> };
+
+export type GetChatFileMessagesQueryVariables = Exact<{
+  conversation_id: Scalars['uuid']['input'];
+  matches: Array<Messages_Bool_Exp> | Messages_Bool_Exp;
+  limit: Scalars['Int']['input'];
+}>;
+
+
+export type GetChatFileMessagesQuery = { __typename?: 'query_root', messages: Array<{ __typename?: 'messages', id: any, conversation_id: any, turn_id?: any | null, seq: any, role: string, kind: string, status?: string | null, parts: any, text: string, created_at: any }> };
+
+export type WatchMessagesSubscriptionVariables = Exact<{
+  conversation_id: Scalars['uuid']['input'];
+  after_seq: Scalars['bigint']['input'];
+}>;
+
+
+export type WatchMessagesSubscription = { __typename?: 'subscription_root', messages_stream: Array<{ __typename?: 'messages', id: any, conversation_id: any, turn_id?: any | null, seq: any, role: string, kind: string, status?: string | null, parts: any, text: string, created_at: any }> };
+
+export type WatchChatPlansSubscriptionVariables = Exact<{
+  conversation_id: Scalars['uuid']['input'];
+}>;
+
+
+export type WatchChatPlansSubscription = { __typename?: 'subscription_root', messages: Array<{ __typename?: 'messages', id: any, conversation_id: any, turn_id?: any | null, seq: any, role: string, kind: string, status?: string | null, parts: any, text: string, created_at: any }> };
+
+export type AssistantAnswerScheduleMutationVariables = Exact<{
+  message_id: Scalars['uuid']['input'];
+  approve: Scalars['Boolean']['input'];
+}>;
+
+
+export type AssistantAnswerScheduleMutation = { __typename?: 'mutation_root', assistant_answer_schedule: { __typename?: 'assistant_answer_schedule_output', message_id: any, status: string, schedule_id: any } };
+
+export type WatchScheduleReviewsSubscriptionVariables = Exact<{
+  ids: Array<Scalars['uuid']['input']> | Scalars['uuid']['input'];
+}>;
+
+
+export type WatchScheduleReviewsSubscription = { __typename?: 'subscription_root', messages: Array<{ __typename?: 'messages', id: any, conversation_id: any, turn_id?: any | null, seq: any, role: string, kind: string, status?: string | null, parts: any, text: string, created_at: any }> };
+
+export type WatchMessageUpdatesSubscriptionVariables = Exact<{
+  ids: Array<Scalars['uuid']['input']> | Scalars['uuid']['input'];
+}>;
+
+
+export type WatchMessageUpdatesSubscription = { __typename?: 'subscription_root', messages: Array<{ __typename?: 'messages', id: any, conversation_id: any, turn_id?: any | null, seq: any, role: string, kind: string, status?: string | null, parts: any, text: string, created_at: any }> };
+
+export type WatchTurnChunksSubscriptionVariables = Exact<{
+  turn_id: Scalars['uuid']['input'];
+  after_seq?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type WatchTurnChunksSubscription = { __typename?: 'subscription_root', message_chunks_stream: Array<{ __typename?: 'message_chunks', seq: number, text: string }> };
+
+export type GetTurnChunksQueryVariables = Exact<{
+  turn_id: Scalars['uuid']['input'];
+  after_seq: Scalars['Int']['input'];
+}>;
+
+
+export type GetTurnChunksQuery = { __typename?: 'query_root', message_chunks: Array<{ __typename?: 'message_chunks', seq: number, text: string }> };
+
+export type ChatTurnStateFragment = { __typename?: 'turns', id: any, status: string, stop_reason?: string | null, error?: string | null, charged_mc: any, created_at: any };
+
+export type GetLatestTurnQueryVariables = Exact<{
+  conversation_id: Scalars['uuid']['input'];
+}>;
+
+
+export type GetLatestTurnQuery = { __typename?: 'query_root', turns: Array<{ __typename?: 'turns', id: any, status: string, stop_reason?: string | null, error?: string | null, charged_mc: any, created_at: any }> };
+
+export type WatchLatestTurnSubscriptionVariables = Exact<{
+  conversation_id: Scalars['uuid']['input'];
+}>;
+
+
+export type WatchLatestTurnSubscription = { __typename?: 'subscription_root', turns: Array<{ __typename?: 'turns', finished_at?: any | null, id: any, status: string, stop_reason?: string | null, error?: string | null, charged_mc: any, created_at: any }> };
+
+export type AssistantSendMessageMutationVariables = Exact<{
+  conversation_id?: InputMaybe<Scalars['uuid']['input']>;
+  text: Scalars['String']['input'];
+  asset_ids?: InputMaybe<Array<Scalars['uuid']['input']> | Scalars['uuid']['input']>;
+  style_kit_id?: InputMaybe<Scalars['uuid']['input']>;
+  references?: InputMaybe<Scalars['jsonb']['input']>;
+  idempotency_key: Scalars['String']['input'];
+}>;
+
+
+export type AssistantSendMessageMutation = { __typename?: 'mutation_root', assistant_send_message: { __typename?: 'assistant_send_message_output', conversation_id: any, message_id: any, turn_id: any } };
+
+export type AssistantCancelTurnMutationVariables = Exact<{
+  turn_id: Scalars['uuid']['input'];
+}>;
+
+
+export type AssistantCancelTurnMutation = { __typename?: 'mutation_root', assistant_cancel_turn: { __typename?: 'assistant_cancel_turn_output', success: boolean } };
+
+export type AssistantAnswerPlanMutationVariables = Exact<{
+  plan_message_id: Scalars['uuid']['input'];
+  approve: Scalars['Boolean']['input'];
+  idempotency_key: Scalars['String']['input'];
+}>;
+
+
+export type AssistantAnswerPlanMutation = { __typename?: 'mutation_root', assistant_answer_plan: { __typename?: 'assistant_answer_plan_output', plan_message_id: any, status: string, price_changed: boolean } };
+
+export type AssistantAnswerPlanRevisionMutationVariables = Exact<{
+  plan_message_id: Scalars['uuid']['input'];
+  approve: Scalars['Boolean']['input'];
+  idempotency_key: Scalars['String']['input'];
+  plan_revision: Scalars['String']['input'];
+}>;
+
+
+export type AssistantAnswerPlanRevisionMutation = { __typename?: 'mutation_root', assistant_answer_plan: { __typename?: 'assistant_answer_plan_output', plan_message_id: any, status: string, price_changed: boolean } };
+
+export type AssistantStopPlanMutationVariables = Exact<{
+  plan_message_id: Scalars['uuid']['input'];
+}>;
+
+
+export type AssistantStopPlanMutation = { __typename?: 'mutation_root', assistant_stop_plan: { __typename?: 'assistant_stop_plan_output', status: string } };
+
+export type AssistantEditCheckpointMutationVariables = Exact<{
+  plan_message_id: Scalars['uuid']['input'];
+  approve: Scalars['Boolean']['input'];
+  note?: InputMaybe<Scalars['String']['input']>;
+  approved_keyframe_urls?: InputMaybe<Array<Scalars['String']['input']> | Scalars['String']['input']>;
+}>;
+
+
+export type AssistantEditCheckpointMutation = { __typename?: 'mutation_root', assistant_edit_checkpoint: { __typename?: 'assistant_edit_checkpoint_output', plan_message_id: any, status: string } };
+
+export type AssistantEditOverageMutationVariables = Exact<{
+  plan_message_id: Scalars['uuid']['input'];
+  request_id: Scalars['String']['input'];
+  approve: Scalars['Boolean']['input'];
+  additional_cap_mc?: InputMaybe<Scalars['Int']['input']>;
+  note?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+
+export type AssistantEditOverageMutation = { __typename?: 'mutation_root', assistant_edit_overage: { __typename?: 'assistant_edit_overage_output', plan_message_id: any, status: string } };
+
+export type AssistantPatchProjectMutationVariables = Exact<{
+  project_id: Scalars['uuid']['input'];
+  ops: Scalars['jsonb']['input'];
+  idempotency_key?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+
+export type AssistantPatchProjectMutation = { __typename?: 'mutation_root', assistant_patch_project: { __typename?: 'assistant_patch_project_output', run_id: any, project_id: any, audio_only: boolean, status: string } };
+
+export type AssistantRollbackProjectMutationVariables = Exact<{
+  project_id: Scalars['uuid']['input'];
+  version: Scalars['Int']['input'];
+  idempotency_key?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+
+export type AssistantRollbackProjectMutation = { __typename?: 'mutation_root', assistant_rollback_project: { __typename?: 'assistant_rollback_project_output', run_id: any, project_id: any, version: number, status: string } };
+
+export type AssistantChangeStepFilesMutationVariables = Exact<{
+  plan_message_id: Scalars['uuid']['input'];
+  step: Scalars['String']['input'];
+  numbers: Array<Scalars['Int']['input']> | Scalars['Int']['input'];
+}>;
+
+
+export type AssistantChangeStepFilesMutation = { __typename?: 'mutation_root', assistant_change_step_files: { __typename?: 'assistant_change_step_files_output', status: string } };
+
+export type AssistantStepModelsQueryVariables = Exact<{
+  plan_message_id: Scalars['uuid']['input'];
+  step: Scalars['String']['input'];
+}>;
+
+
+export type AssistantStepModelsQuery = { __typename?: 'query_root', assistant_step_models: { __typename?: 'assistant_step_models_output', plan_message_id: any, step: string, pipeline: string, current_model: string, routed_model?: string | null, routed_model_label?: string | null, group_size: number, options: Array<{ __typename?: 'assistant_step_model_option', slug: string, label: string, provider?: string | null, description?: string | null, is_auto: boolean, routed_model?: string | null, routed_model_label?: string | null, estimate_mc: number, ceiling_mc: number, partial: boolean, compatible: boolean, incompatible_reason?: string | null, may_refuse: boolean, over_plan_limit: boolean }> } };
+
+export type AssistantChangeStepModelMutationVariables = Exact<{
+  plan_message_id: Scalars['uuid']['input'];
+  step: Scalars['String']['input'];
+  model: Scalars['String']['input'];
+}>;
+
+
+export type AssistantChangeStepModelMutation = { __typename?: 'mutation_root', assistant_change_step_model: { __typename?: 'assistant_change_step_model_output', plan_message_id: any, status: string } };
+
+export type WatchChatRunsSubscriptionVariables = Exact<{
+  conversation_id: Scalars['uuid']['input'];
+}>;
+
+
+export type WatchChatRunsSubscription = { __typename?: 'subscription_root', pipeline_runs: Array<{ __typename?: 'pipeline_runs', id: any, status: string, parent_run_id?: any | null, plan_message_id?: any | null, plan_step?: string | null, error_message?: string | null, credits_charged?: number | null, agent_actual_credits_mc?: number | null, envelope_breakdown?: any | null, created_at: any, started_at?: any | null, completed_at?: any | null, output_video_url?: any | null, output_image_url?: any | null, progress?: any | null, review_pass?: any | null, review_summary?: any | null, review_unmet?: any | null, review_findings?: any | null, review_kept?: any | null, review_why?: any | null, notice?: any | null, pipeline: { __typename?: 'pipelines', slug: string, name: string, cancellable: boolean }, assets?: Array<{ __typename?: 'assets', id: any, type: string, url: string, thumbnail_url?: string | null, duration_sec?: any | null, meta?: any | null }> | null }> };
+
+export type GetChatRunsQueryVariables = Exact<{
+  conversation_id: Scalars['uuid']['input'];
+}>;
+
+
+export type GetChatRunsQuery = { __typename?: 'query_root', pipeline_runs: Array<{ __typename?: 'pipeline_runs', id: any, status: string, parent_run_id?: any | null, plan_message_id?: any | null, plan_step?: string | null, error_message?: string | null, credits_charged?: number | null, agent_actual_credits_mc?: number | null, envelope_breakdown?: any | null, created_at: any, started_at?: any | null, completed_at?: any | null, output_video_url?: any | null, output_image_url?: any | null, progress?: any | null, review_pass?: any | null, review_summary?: any | null, review_unmet?: any | null, review_findings?: any | null, review_kept?: any | null, review_why?: any | null, notice?: any | null, pipeline: { __typename?: 'pipelines', slug: string, name: string, cancellable: boolean }, assets?: Array<{ __typename?: 'assets', id: any, type: string, url: string, thumbnail_url?: string | null, duration_sec?: any | null, meta?: any | null }> | null }> };
+
+export type AssistantTranscribeMutationVariables = Exact<{
+  audio: Scalars['String']['input'];
+  mime_type: Scalars['String']['input'];
+}>;
+
+
+export type AssistantTranscribeMutation = { __typename?: 'mutation_root', assistant_transcribe: { __typename?: 'assistant_transcribe_output', text: string } };
+
+export type RenameConversationMutationVariables = Exact<{
+  id: Scalars['uuid']['input'];
+  title: Scalars['String']['input'];
+}>;
+
+
+export type RenameConversationMutation = { __typename?: 'mutation_root', update_conversations_by_pk?: { __typename?: 'conversations', id: any, title: string } | null };
+
+export type ArchiveConversationMutationVariables = Exact<{
+  id: Scalars['uuid']['input'];
+  archived_at?: InputMaybe<Scalars['timestamptz']['input']>;
+}>;
+
+
+export type ArchiveConversationMutation = { __typename?: 'mutation_root', update_conversations_by_pk?: { __typename?: 'conversations', id: any, archived_at?: any | null } | null };
+
+export type DeleteConversationMutationVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type DeleteConversationMutation = { __typename?: 'mutation_root', delete_conversations_by_pk?: { __typename?: 'conversations', id: any } | null };
+
+export type MarkConversationSeenMutationVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type MarkConversationSeenMutation = { __typename?: 'mutation_root', update_conversations_by_pk?: { __typename?: 'conversations', id: any } | null };
+
+export type GetAssistantSettingsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetAssistantSettingsQuery = { __typename?: 'query_root', assistant_settings: Array<{ __typename?: 'assistant_settings', memory_enabled: boolean, no_ask_mc: any, plan_cap_mc: any }>, assistant_memory: Array<{ __typename?: 'assistant_memory', id: any, text: string, created_at: any }>, schedules: { __typename?: 'assistant_schedules_aggregate', aggregate?: { __typename?: 'assistant_schedules_aggregate_fields', count: number } | null }, paused_schedules: { __typename?: 'assistant_schedules_aggregate', aggregate?: { __typename?: 'assistant_schedules_aggregate_fields', count: number } | null }, next_schedule: Array<{ __typename?: 'assistant_schedules', next_run_at?: any | null, timezone: string }> };
+
+export type GetHouseStyleQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetHouseStyleQuery = { __typename?: 'query_root', assistant_settings: Array<{ __typename?: 'assistant_settings', memory_enabled: boolean }>, assistant_memory: Array<{ __typename?: 'assistant_memory', id: any, text: string, created_at: any }> };
+
+export type SaveAssistantLimitsMutationVariables = Exact<{
+  no_ask_mc: Scalars['bigint']['input'];
+  plan_cap_mc: Scalars['bigint']['input'];
+}>;
+
+
+export type SaveAssistantLimitsMutation = { __typename?: 'mutation_root', insert_assistant_settings_one?: { __typename?: 'assistant_settings', memory_enabled: boolean, no_ask_mc: any, plan_cap_mc: any } | null };
+
+export type SetAssistantMemoryMutationVariables = Exact<{
+  memory_enabled: Scalars['Boolean']['input'];
+}>;
+
+
+export type SetAssistantMemoryMutation = { __typename?: 'mutation_root', insert_assistant_settings_one?: { __typename?: 'assistant_settings', memory_enabled: boolean, no_ask_mc: any, plan_cap_mc: any } | null };
+
+export type ForgetFactMutationVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type ForgetFactMutation = { __typename?: 'mutation_root', delete_assistant_memory?: { __typename?: 'assistant_memory_mutation_response', affected_rows: number } | null };
+
+export type UndoSavedFactMutationVariables = Exact<{
+  id: Scalars['uuid']['input'];
+  expected_text: Scalars['String']['input'];
+}>;
+
+
+export type UndoSavedFactMutation = { __typename?: 'mutation_root', delete_assistant_memory?: { __typename?: 'assistant_memory_mutation_response', affected_rows: number } | null };
+
+export type AssistantScheduleRowFragment = { __typename?: 'assistant_schedules', id: any, conversation_id?: any | null, title: string, task: string, asset_ids: Array<any>, cadence: string, weekday?: any | null, month_day?: any | null, at_time: string, timezone: string, max_run_mc: any, max_month_mc: any, status: string, paused_reason?: string | null, next_run_at?: any | null, last_run_at?: any | null, month_spent_mc?: any | null, last_status?: string | null };
+
+export type GetAssistantSchedulesQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetAssistantSchedulesQuery = { __typename?: 'query_root', assistant_schedules: Array<{ __typename?: 'assistant_schedules', id: any, conversation_id?: any | null, title: string, task: string, asset_ids: Array<any>, cadence: string, weekday?: any | null, month_day?: any | null, at_time: string, timezone: string, max_run_mc: any, max_month_mc: any, status: string, paused_reason?: string | null, next_run_at?: any | null, last_run_at?: any | null, month_spent_mc?: any | null, last_status?: string | null }> };
+
+export type GetAssistantScheduleOfChatQueryVariables = Exact<{
+  conversation_id: Scalars['uuid']['input'];
+}>;
+
+
+export type GetAssistantScheduleOfChatQuery = { __typename?: 'query_root', assistant_schedules: Array<{ __typename?: 'assistant_schedules', id: any, conversation_id?: any | null, title: string, task: string, asset_ids: Array<any>, cadence: string, weekday?: any | null, month_day?: any | null, at_time: string, timezone: string, max_run_mc: any, max_month_mc: any, status: string, paused_reason?: string | null, next_run_at?: any | null, last_run_at?: any | null, month_spent_mc?: any | null, last_status?: string | null }> };
+
+export type AssistantSaveScheduleMutationVariables = Exact<{
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  title: Scalars['String']['input'];
+  task: Scalars['String']['input'];
+  asset_ids?: InputMaybe<Array<Scalars['uuid']['input']> | Scalars['uuid']['input']>;
+  cadence: Scalars['String']['input'];
+  weekday?: InputMaybe<Scalars['Int']['input']>;
+  month_day?: InputMaybe<Scalars['Int']['input']>;
+  at_time: Scalars['String']['input'];
+  timezone: Scalars['String']['input'];
+  max_run_mc: Scalars['Int']['input'];
+  max_month_mc: Scalars['Int']['input'];
+}>;
+
+
+export type AssistantSaveScheduleMutation = { __typename?: 'mutation_root', assistant_save_schedule: { __typename?: 'assistant_save_schedule_output', id: any, status: string, next_run_at?: string | null } };
+
+export type AssistantPauseScheduleMutationVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type AssistantPauseScheduleMutation = { __typename?: 'mutation_root', update_assistant_schedules_by_pk?: { __typename?: 'assistant_schedules', id: any, status: string } | null };
+
+export type AssistantSetScheduleStatusMutationVariables = Exact<{
+  id: Scalars['uuid']['input'];
+  status: Scalars['String']['input'];
+}>;
+
+
+export type AssistantSetScheduleStatusMutation = { __typename?: 'mutation_root', assistant_set_schedule_status: { __typename?: 'assistant_save_schedule_output', id: any, status: string, next_run_at?: string | null } };
+
+export type AssistantDeleteScheduleMutationVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type AssistantDeleteScheduleMutation = { __typename?: 'mutation_root', delete_assistant_schedules_by_pk?: { __typename?: 'assistant_schedules', id: any } | null };
+
+export type AssistantRunScheduleMutationVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type AssistantRunScheduleMutation = { __typename?: 'mutation_root', assistant_run_schedule: { __typename?: 'assistant_send_message_output', conversation_id: any, turn_id: any } };
+
+export type ForgetAllFactsMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type ForgetAllFactsMutation = { __typename?: 'mutation_root', delete_assistant_memory?: { __typename?: 'assistant_memory_mutation_response', affected_rows: number } | null };
+
+export type GetSavedFactsQueryVariables = Exact<{
+  ids: Array<Scalars['uuid']['input']> | Scalars['uuid']['input'];
+}>;
+
+
+export type GetSavedFactsQuery = { __typename?: 'query_root', assistant_memory: Array<{ __typename?: 'assistant_memory', id: any, text: string }> };
+
+export type GetMessageRatingsQueryVariables = Exact<{
+  conversation_id: Scalars['uuid']['input'];
+}>;
+
+
+export type GetMessageRatingsQuery = { __typename?: 'query_root', message_ratings: Array<{ __typename?: 'message_ratings', message_id: any, rating: string }> };
+
+export type RateMessageMutationVariables = Exact<{
+  message_id: Scalars['uuid']['input'];
+  rating: Scalars['String']['input'];
+}>;
+
+
+export type RateMessageMutation = { __typename?: 'mutation_root', insert_message_ratings_one?: { __typename?: 'message_ratings', message_id: any, rating: string } | null };
+
+export type ClearMessageRatingMutationVariables = Exact<{
+  message_id: Scalars['uuid']['input'];
+}>;
+
+
+export type ClearMessageRatingMutation = { __typename?: 'mutation_root', delete_message_ratings?: { __typename?: 'message_ratings_mutation_response', affected_rows: number } | null };
+
+export type GetChatProjectsQueryVariables = Exact<{
+  chat_id: Scalars['uuid']['input'];
+}>;
+
+
+export type GetChatProjectsQuery = { __typename?: 'query_root', projects: Array<{ __typename?: 'projects', id: any, chat_id?: any | null, size_bytes: any, created_at: any, updated_at: any, view?: any | null }> };
+
+export type GetProjectQueryVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type GetProjectQuery = { __typename?: 'query_root', projects_by_pk?: { __typename?: 'projects', id: any, chat_id?: any | null, size_bytes: any, created_at: any, updated_at: any, view?: any | null } | null };
+
+export type DeleteProjectMutationVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type DeleteProjectMutation = { __typename?: 'mutation_root', delete_projects_by_pk?: { __typename?: 'projects', id: any } | null };
+
 export type LoginMutationVariables = Exact<{
   email: Scalars['String']['input'];
   password: Scalars['String']['input'];
@@ -7422,7 +12275,7 @@ export type LoginMutationVariables = Exact<{
 }>;
 
 
-export type LoginMutation = { __typename?: 'mutation_root', login: { __typename?: 'auth_result', success: boolean, message: string, token?: string | null, affiliate_id?: string | null } };
+export type LoginMutation = { __typename?: 'mutation_root', login: { __typename?: 'auth_result', success: boolean, message: string, token?: string | null } };
 
 export type RegisterMutationVariables = Exact<{
   email: Scalars['String']['input'];
@@ -7432,7 +12285,7 @@ export type RegisterMutationVariables = Exact<{
 }>;
 
 
-export type RegisterMutation = { __typename?: 'mutation_root', register: { __typename?: 'auth_result', success: boolean, message: string, token?: string | null, affiliate_id?: string | null } };
+export type RegisterMutation = { __typename?: 'mutation_root', register: { __typename?: 'auth_result', success: boolean, message: string, token?: string | null } };
 
 export type CreateAuthHandoffCodeMutationVariables = Exact<{
   redirect_uri: Scalars['String']['input'];
@@ -7489,6 +12342,28 @@ export type ResetPasswordMutationVariables = Exact<{
 
 export type ResetPasswordMutation = { __typename?: 'mutation_root', reset_password: { __typename?: 'auth_result', success: boolean, message: string } };
 
+export type GetCreditPacksQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetCreditPacksQuery = { __typename?: 'query_root', credit_packs: Array<{ __typename?: 'credit_packs', id: any, slug: string, name: string, sort_order: number, translations: Array<{ __typename?: 'credit_pack_translations', locale: string, name?: string | null }>, versions: Array<{ __typename?: 'credit_pack_versions', id: any, price_cents: number, credits: number }> }> };
+
+export type GetStorageTiersQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetStorageTiersQuery = { __typename?: 'query_root', storage_tiers: Array<{ __typename?: 'storage_tiers', slug: string, min_purchased_mc: any, max_storage_bytes: any, max_upload_bytes: any }> };
+
+export type GetWelcomeGrantQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetWelcomeGrantQuery = { __typename?: 'query_root', welcome_grants_by_pk?: { __typename?: 'welcome_grants', credits_mc: any } | null };
+
+export type GetLocalizedPricesQueryVariables = Exact<{
+  country: Scalars['String']['input'];
+}>;
+
+
+export type GetLocalizedPricesQuery = { __typename?: 'query_root', localized_product_prices: Array<{ __typename?: 'localized_product_prices', product_kind?: string | null, product_slug?: string | null, country?: string | null, currency?: string | null, usd_price_cents?: number | null, converted_price?: any | null }>, countries: Array<{ __typename?: 'countries', code: string, name: string, currency?: string | null }> };
+
 export type GetCreditBalanceQueryVariables = Exact<{ [key: string]: never; }>;
 
 
@@ -7497,25 +12372,23 @@ export type GetCreditBalanceQuery = { __typename?: 'query_root', get_credit_bala
 export type GetCreditHistoryQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetCreditHistoryQuery = { __typename?: 'query_root', get_credit_history: Array<{ __typename?: 'credit_history_entry', type: string, amount: number, description: string, created_at: string, pipeline_run_id?: string | null, pipeline_slug?: string | null, pipeline_name?: string | null, status?: string | null, reservation_mc?: number | null }> };
+export type GetCreditHistoryQuery = { __typename?: 'query_root', get_credit_history: Array<{ __typename?: 'credit_history_entry', type: string, amount: number, description: string, created_at: string, pipeline_run_id?: string | null, pipeline_slug?: string | null, pipeline_name?: string | null, status?: string | null, reservation_mc?: number | null, conversation_id?: string | null }> };
 
 export type CreatePaymentMutationVariables = Exact<{
   provider: Scalars['String']['input'];
   attempt_id: Scalars['uuid']['input'];
-  credit_pack_slug?: InputMaybe<Scalars['String']['input']>;
-  plan_slug?: InputMaybe<Scalars['String']['input']>;
+  credit_pack_slug: Scalars['String']['input'];
   currency_id?: InputMaybe<Scalars['String']['input']>;
   country?: InputMaybe<Scalars['String']['input']>;
-  recurring_consent?: InputMaybe<Scalars['Boolean']['input']>;
 }>;
 
 
 export type CreatePaymentMutation = { __typename?: 'mutation_root', create_payment: { __typename?: 'payment_output', success: boolean, payment_id: string, deposit_address?: string | null, expected_usdt?: number | null, credits: number, network?: string | null, currency_id?: string | null, expires_at: string, provider: string, status: string, asset?: string | null, amount: string, remaining_amount?: string | null, payment_uri?: string | null, qr_code_data_url?: string | null, top_up_payment_uri?: string | null, top_up_qr_code_data_url?: string | null, required_confirmations?: number | null, confirmations?: number | null, amount_paid_usdt?: number | null, granted_at?: string | null, tx_hash?: string | null, currency?: string | null, detail?: string | null } };
 
-export type GetUserSubscriptionCreditsQueryVariables = Exact<{ [key: string]: never; }>;
+export type GetExpiringCreditsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetUserSubscriptionCreditsQuery = { __typename?: 'query_root', user_credit_balance_breakdown: Array<{ __typename?: 'user_credit_balance_breakdown', subscription_mc?: any | null, retry_mc?: any | null, expiring_mc?: any | null, next_expiry_at?: any | null }> };
+export type GetExpiringCreditsQuery = { __typename?: 'query_root', user_credit_balance_breakdown: Array<{ __typename?: 'user_credit_balance_breakdown', retry_mc?: any | null, expiring_mc?: any | null, next_expiry_at?: any | null }> };
 
 export type GetCryptoPaymentCurrenciesQueryVariables = Exact<{
   provider: Scalars['String']['input'];
@@ -7540,10 +12413,15 @@ export type GetPaymentsQueryVariables = Exact<{
 
 export type GetPaymentsQuery = { __typename?: 'query_root', payments: Array<{ __typename?: 'payment_output', payment_id: string, provider: string, kind?: string | null, status: string, credits: number, amount: string, currency?: string | null, expires_at: string, granted_at?: string | null, created_at?: string | null }> };
 
+export type ProviderTermsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type ProviderTermsQuery = { __typename?: 'query_root', providers: Array<{ __typename?: 'providers', slug: string, label?: string | null, terms_url?: string | null, acceptable_use_url?: string | null, privacy_url?: string | null, terms_verified_at?: any | null }> };
+
 export type ModelsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type ModelsQuery = { __typename?: 'query_root', models: Array<{ __typename?: 'models', slug: string, provider: string, label: string, public_name?: string | null, aliases: Array<string>, description: string, long_description?: string | null, icon_url?: string | null, poster_url?: string | null, max_input_images?: number | null, featured: boolean, quality_score?: any | null, sort_order: number, provider_info: { __typename?: 'providers', label?: string | null }, capabilities: Array<{ __typename?: 'model_capabilities', capability_slug: string }>, pipeline_models: Array<{ __typename?: 'pipeline_models', pipeline_slug: string, sort_order: number, input_schema: any, auto_route_order?: number | null }>, translations: Array<{ __typename?: 'model_translations', locale: string, description?: string | null, long_description?: string | null }> }> };
+export type ModelsQuery = { __typename?: 'query_root', models: Array<{ __typename?: 'models', slug: string, provider: string, label: string, public_name?: string | null, aliases: Array<string>, description: string, long_description?: string | null, icon_url?: string | null, poster_url?: string | null, max_input_images?: number | null, featured: boolean, quality_score?: any | null, sort_order: number, provider_info: { __typename?: 'providers', label?: string | null }, capabilities: Array<{ __typename?: 'model_capabilities', capability_slug: string }>, content_restrictions: Array<{ __typename?: 'model_content_restrictions', restriction_slug: string, source_url: string, restriction: { __typename?: 'content_restrictions', description: string } }>, pipeline_models: Array<{ __typename?: 'pipeline_models', pipeline_slug: string, sort_order: number, input_schema: any, auto_route_order?: number | null }>, translations: Array<{ __typename?: 'model_translations', locale: string, description?: string | null, long_description?: string | null }> }> };
 
 export type GetNotificationsQueryVariables = Exact<{
   limit: Scalars['Int']['input'];
@@ -7572,12 +12450,17 @@ export type GetCheckoutProvidersQueryVariables = Exact<{
 }>;
 
 
-export type GetCheckoutProvidersQuery = { __typename?: 'query_root', resolve_payment_providers: Array<{ __typename?: 'payment_provider_resolved_row', slug?: string | null, kind?: string | null, label?: string | null, description?: string | null, fee_bps?: number | null, price_source?: string | null, sort_order?: number | null, supports_recurring?: boolean | null }> };
+export type GetCheckoutProvidersQuery = { __typename?: 'query_root', resolve_payment_providers: Array<{ __typename?: 'payment_provider_resolved_row', slug?: string | null, kind?: string | null, label?: string | null, description?: string | null, fee_bps?: number | null, price_source?: string | null, sort_order?: number | null }> };
 
 export type GetPipelinesQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetPipelinesQuery = { __typename?: 'query_root', pipelines: Array<{ __typename?: 'pipelines', id: any, slug: string, name: string, description?: string | null, category: string, icon_url?: string | null, preview_url?: string | null, providers: Array<string>, models: Array<string>, input_schema: any, ui_schema: any, output_schema: any, seo_content?: string | null, seo_faq?: any | null, tags: Array<string>, hints: any, cancellable: boolean, translations: Array<{ __typename?: 'pipeline_translations', locale: string, name?: string | null, description?: string | null, seo_content?: string | null, seo_faq?: any | null, hints?: any | null, form_i18n?: any | null }>, examples: Array<{ __typename?: 'pipeline_examples', id: any, title: string, caption?: string | null, output_url?: string | null, output_kind: string, input_url?: string | null, input_kind?: string | null, content?: string | null, inputs?: any | null, thumbnail_url?: string | null, model_slug?: string | null, model?: { __typename?: 'models', slug: string, label: string, public_name?: string | null } | null, translations: Array<{ __typename?: 'pipeline_examples_translations', locale: string, title?: string | null, caption?: string | null }> }> }> };
+export type GetPipelinesQuery = { __typename?: 'query_root', pipelines: Array<{ __typename?: 'pipelines', id: any, slug: string, name: string, description?: string | null, category: string, icon_url?: string | null, preview_url?: string | null, providers: Array<string>, models: Array<string>, input_schema: any, ui_schema: any, output_schema: any, seo_content?: string | null, seo_faq?: any | null, tags: Array<string>, hints: any, cancellable: boolean, api_only: boolean, parameter_aliases: Array<{ __typename?: 'pipeline_parameter_aliases', alias: string, name: string, value_map?: any | null, number_scale?: any | null, numeric_string: boolean }>, translations: Array<{ __typename?: 'pipeline_translations', locale: string, name?: string | null, description?: string | null, seo_content?: string | null, seo_faq?: any | null, hints?: any | null, form_i18n?: any | null }>, shares: Array<{ __typename?: 'shares', id: any, slug: string, title: string, caption?: string | null, content?: string | null, content_kind?: string | null, inputs?: any | null, model_slug?: string | null, model?: { __typename?: 'models', slug: string, label: string, public_name?: string | null } | null, media: Array<{ __typename?: 'share_media', role: string, kind: string, url: string, poster_url?: string | null }>, translations: Array<{ __typename?: 'share_translations', locale: string, title?: string | null, caption?: string | null }> }> }> };
+
+export type GetPipelineSlugAliasesQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetPipelineSlugAliasesQuery = { __typename?: 'query_root', pipeline_slug_aliases: Array<{ __typename?: 'pipeline_slug_aliases', slug: string, pipeline_slug: string }> };
 
 export type GetPipelinesListQueryVariables = Exact<{
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -7585,7 +12468,7 @@ export type GetPipelinesListQueryVariables = Exact<{
 }>;
 
 
-export type GetPipelinesListQuery = { __typename?: 'query_root', pipelines: Array<{ __typename?: 'pipelines', id: any, slug: string, name: string, description?: string | null, category: string, icon_url?: string | null, preview_url?: string | null, providers: Array<string>, models: Array<string>, tags: Array<string>, hints: any, cancellable: boolean }> };
+export type GetPipelinesListQuery = { __typename?: 'query_root', pipelines: Array<{ __typename?: 'pipelines', id: any, slug: string, name: string, description?: string | null, category: string, icon_url?: string | null, preview_url?: string | null, providers: Array<string>, models: Array<string>, tags: Array<string>, hints: any, cancellable: boolean, api_only: boolean }> };
 
 export type SearchPipelinesQueryVariables = Exact<{
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -7601,7 +12484,7 @@ export type GetPipelineBySlugQueryVariables = Exact<{
 }>;
 
 
-export type GetPipelineBySlugQuery = { __typename?: 'query_root', pipelines: Array<{ __typename?: 'pipelines', id: any, slug: string, name: string, description?: string | null, category: string, icon_url?: string | null, preview_url?: string | null, providers: Array<string>, models: Array<string>, input_schema: any, ui_schema: any, output_schema: any, tags: Array<string>, hints: any, cancellable: boolean, translations: Array<{ __typename?: 'pipeline_translations', locale: string, name?: string | null, description?: string | null, form_i18n?: any | null }> }> };
+export type GetPipelineBySlugQuery = { __typename?: 'query_root', pipelines: Array<{ __typename?: 'pipelines', id: any, slug: string, name: string, description?: string | null, category: string, icon_url?: string | null, preview_url?: string | null, providers: Array<string>, models: Array<string>, input_schema: any, ui_schema: any, output_schema: any, tags: Array<string>, hints: any, cancellable: boolean, parameter_aliases: Array<{ __typename?: 'pipeline_parameter_aliases', alias: string, name: string, value_map?: any | null, number_scale?: any | null, numeric_string: boolean }>, translations: Array<{ __typename?: 'pipeline_translations', locale: string, name?: string | null, description?: string | null, form_i18n?: any | null }> }> };
 
 export type EstimatePipelineCostQueryVariables = Exact<{
   pipeline_slug: Scalars['String']['input'];
@@ -7609,7 +12492,7 @@ export type EstimatePipelineCostQueryVariables = Exact<{
 }>;
 
 
-export type EstimatePipelineCostQuery = { __typename?: 'query_root', estimate_pipeline_cost?: { __typename?: 'estimate_pipeline_cost_output', pipeline_slug: string, reservation_mc: number, estimated_mc: number, is_metered: boolean, routed_model?: string | null, routed_reason_code?: string | null, routed_reason_params?: any | null, incompatible_models?: any | null, model_input_schema?: any | null } | null };
+export type EstimatePipelineCostQuery = { __typename?: 'query_root', estimate_pipeline_cost?: { __typename?: 'estimate_pipeline_cost_output', pipeline_slug: string, reservation_mc: number, estimated_mc: number, is_metered: boolean, estimate_is_partial: boolean, ceiling_mc?: number | null, length_unknown: boolean, routed_model?: string | null, routed_reason_code?: string | null, routed_reason_params?: any | null, incompatible_models?: any | null, model_input_schema?: any | null } | null };
 
 export type PipelineModelsQueryVariables = Exact<{
   slug: Scalars['String']['input'];
@@ -7621,7 +12504,7 @@ export type PipelineModelsQuery = { __typename?: 'query_root', pipeline_models: 
 export type PipelinePricingQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type PipelinePricingQuery = { __typename?: 'query_root', pipeline_pricing: Array<{ __typename?: 'pipeline_pricing_row', slug: string, from_mc: number, to_mc?: number | null, metered: boolean }> };
+export type PipelinePricingQuery = { __typename?: 'query_root', pipeline_pricing: Array<{ __typename?: 'pipeline_pricing_row', slug: string, from_mc: number, to_mc?: number | null, metered: boolean, estimate_is_partial: boolean }> };
 
 export type RunPipelineMutationVariables = Exact<{
   pipeline_slug: Scalars['String']['input'];
@@ -7630,6 +12513,17 @@ export type RunPipelineMutationVariables = Exact<{
 
 
 export type RunPipelineMutation = { __typename?: 'mutation_root', run_pipeline?: { __typename?: 'run_pipeline_output', run_id: string, workflow_id: string } | null };
+
+export type ImprovePromptMutationVariables = Exact<{
+  pipeline: Scalars['String']['input'];
+  text: Scalars['String']['input'];
+  model?: InputMaybe<Scalars['String']['input']>;
+  mode?: InputMaybe<Scalars['String']['input']>;
+  references?: InputMaybe<Array<Scalars['String']['input']> | Scalars['String']['input']>;
+}>;
+
+
+export type ImprovePromptMutation = { __typename?: 'mutation_root', improve_prompt: { __typename?: 'improve_prompt_output', text: string } };
 
 export type CancelPipelineRunMutationVariables = Exact<{
   run_id: Scalars['String']['input'];
@@ -7643,7 +12537,14 @@ export type GetPipelineRunQueryVariables = Exact<{
 }>;
 
 
-export type GetPipelineRunQuery = { __typename?: 'query_root', pipeline_runs_by_pk?: { __typename?: 'pipeline_runs', id: any, status: string, input: any, output?: any | null, error_message?: string | null, credits_charged?: number | null, parent_run_id?: any | null, agent_actual_credits_mc?: number | null, created_at: any, completed_at?: any | null, share_token?: any | null, share_watermark: boolean, pipeline: { __typename?: 'pipelines', name: string, slug: string, output_schema: any, input_schema: any, ui_schema: any, cancellable: boolean, translations: Array<{ __typename?: 'pipeline_translations', locale: string, name?: string | null }> }, assets: Array<{ __typename?: 'assets', id: any, type: string, url: string, thumbnail_url?: string | null, created_at: any }>, workflow_execution?: { __typename?: 'executions_visibility', status: number, start_time: any, close_time?: any | null } | null } | null };
+export type GetPipelineRunQuery = { __typename?: 'query_root', pipeline_runs_by_pk?: { __typename?: 'pipeline_runs', id: any, status: string, input: any, output?: any | null, error_message?: string | null, credits_charged?: number | null, parent_run_id?: any | null, agent_actual_credits_mc?: number | null, started_at?: any | null, created_at: any, completed_at?: any | null, share_token?: any | null, share_watermark: boolean, conversation_id?: any | null, pipeline_name?: string | null, pipeline: { __typename?: 'pipelines', name: string, slug: string, output_schema: any, input_schema: any, ui_schema: any, cancellable: boolean, parameter_aliases: Array<{ __typename?: 'pipeline_parameter_aliases', alias: string, name: string, value_map?: any | null, number_scale?: any | null, numeric_string: boolean }>, translations: Array<{ __typename?: 'pipeline_translations', locale: string, name?: string | null }> }, assets?: Array<{ __typename?: 'assets', id: any, type: string, url: string, thumbnail_url?: string | null, created_at: any }> | null, workflow_execution?: { __typename?: 'executions_visibility', status: number, start_time: any, close_time?: any | null } | null } | null };
+
+export type GetDashboardRunQueryVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type GetDashboardRunQuery = { __typename?: 'query_root', pipeline_runs_by_pk?: { __typename?: 'pipeline_runs', id: any, status: string, input: any, output?: any | null, error_message?: string | null, credits_charged?: number | null, parent_run_id?: any | null, agent_actual_credits_mc?: number | null, started_at?: any | null, created_at: any, completed_at?: any | null, share_token?: any | null, share_watermark: boolean, conversation_id?: any | null, pipeline_name?: string | null, conversation?: { __typename?: 'conversations', id: any, title: string } | null, pipeline: { __typename?: 'pipelines', name: string, slug: string, output_schema: any, input_schema: any, ui_schema: any, cancellable: boolean, parameter_aliases: Array<{ __typename?: 'pipeline_parameter_aliases', alias: string, name: string, value_map?: any | null, number_scale?: any | null, numeric_string: boolean }>, translations: Array<{ __typename?: 'pipeline_translations', locale: string, name?: string | null }> }, assets?: Array<{ __typename?: 'assets', id: any, type: string, url: string, thumbnail_url?: string | null, created_at: any }> | null, workflow_execution?: { __typename?: 'executions_visibility', status: number, start_time: any, close_time?: any | null } | null } | null };
 
 export type GetPipelineRunsQueryVariables = Exact<{
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -7652,7 +12553,16 @@ export type GetPipelineRunsQueryVariables = Exact<{
 }>;
 
 
-export type GetPipelineRunsQuery = { __typename?: 'query_root', pipeline_runs: Array<{ __typename?: 'pipeline_runs', id: any, status: string, input: any, output?: any | null, error_message?: string | null, credits_charged?: number | null, parent_run_id?: any | null, agent_actual_credits_mc?: number | null, created_at: any, completed_at?: any | null, share_token?: any | null, share_watermark: boolean, pipeline: { __typename?: 'pipelines', name: string, slug: string, output_schema: any, input_schema: any, ui_schema: any, cancellable: boolean, translations: Array<{ __typename?: 'pipeline_translations', locale: string, name?: string | null }> }, workflow_execution?: { __typename?: 'executions_visibility', status: number, start_time: any, close_time?: any | null } | null }>, pipeline_runs_aggregate: { __typename?: 'pipeline_runs_aggregate', aggregate?: { __typename?: 'pipeline_runs_aggregate_fields', count: number } | null }, completed: { __typename?: 'pipeline_runs_aggregate', aggregate?: { __typename?: 'pipeline_runs_aggregate_fields', count: number, sum?: { __typename?: 'pipeline_runs_sum_fields', credits_charged?: number | null } | null } | null } };
+export type GetPipelineRunsQuery = { __typename?: 'query_root', pipeline_runs: Array<{ __typename?: 'pipeline_runs', id: any, pipeline_name?: string | null, status: string, input: any, output?: any | null, error_message?: string | null, credits_charged?: number | null, parent_run_id?: any | null, agent_actual_credits_mc?: number | null, started_at?: any | null, created_at: any, completed_at?: any | null, share_token?: any | null, share_watermark: boolean, conversation_id?: any | null, pipeline: { __typename?: 'pipelines', name: string, slug: string, output_schema: any, input_schema: any, ui_schema: any, cancellable: boolean, parameter_aliases: Array<{ __typename?: 'pipeline_parameter_aliases', alias: string, name: string, value_map?: any | null, number_scale?: any | null, numeric_string: boolean }>, translations: Array<{ __typename?: 'pipeline_translations', locale: string, name?: string | null }> }, workflow_execution?: { __typename?: 'executions_visibility', status: number, start_time: any, close_time?: any | null } | null }>, pipeline_runs_aggregate: { __typename?: 'pipeline_runs_aggregate', aggregate?: { __typename?: 'pipeline_runs_aggregate_fields', count: number } | null }, completed: { __typename?: 'pipeline_runs_aggregate', aggregate?: { __typename?: 'pipeline_runs_aggregate_fields', count: number, sum?: { __typename?: 'pipeline_runs_sum_fields', credits_charged?: number | null } | null } | null }, charged: { __typename?: 'pipeline_runs_aggregate', aggregate?: { __typename?: 'pipeline_runs_aggregate_fields', sum?: { __typename?: 'pipeline_runs_sum_fields', credits_charged?: number | null, agent_actual_credits_mc?: number | null } | null } | null } };
+
+export type GetDashboardRunsQueryVariables = Exact<{
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  where?: InputMaybe<Pipeline_Runs_Bool_Exp>;
+}>;
+
+
+export type GetDashboardRunsQuery = { __typename?: 'query_root', pipeline_runs: Array<{ __typename?: 'pipeline_runs', id: any, pipeline_name?: string | null, status: string, input: any, output?: any | null, error_message?: string | null, credits_charged?: number | null, parent_run_id?: any | null, agent_actual_credits_mc?: number | null, started_at?: any | null, created_at: any, completed_at?: any | null, share_token?: any | null, share_watermark: boolean, conversation_id?: any | null, pipeline: { __typename?: 'pipelines', name: string, slug: string, output_schema: any, input_schema: any, ui_schema: any, cancellable: boolean, parameter_aliases: Array<{ __typename?: 'pipeline_parameter_aliases', alias: string, name: string, value_map?: any | null, number_scale?: any | null, numeric_string: boolean }>, translations: Array<{ __typename?: 'pipeline_translations', locale: string, name?: string | null }> }, conversation?: { __typename?: 'conversations', id: any, title: string } | null, workflow_execution?: { __typename?: 'executions_visibility', status: number, start_time: any, close_time?: any | null } | null }>, pipeline_runs_aggregate: { __typename?: 'pipeline_runs_aggregate', aggregate?: { __typename?: 'pipeline_runs_aggregate_fields', count: number } | null }, completed: { __typename?: 'pipeline_runs_aggregate', aggregate?: { __typename?: 'pipeline_runs_aggregate_fields', count: number, sum?: { __typename?: 'pipeline_runs_sum_fields', credits_charged?: number | null } | null } | null }, charged: { __typename?: 'pipeline_runs_aggregate', aggregate?: { __typename?: 'pipeline_runs_aggregate_fields', sum?: { __typename?: 'pipeline_runs_sum_fields', credits_charged?: number | null, agent_actual_credits_mc?: number | null } | null } | null } };
 
 export type GetPipelineRunsBySlugQueryVariables = Exact<{
   slug: Scalars['String']['input'];
@@ -7661,7 +12571,7 @@ export type GetPipelineRunsBySlugQueryVariables = Exact<{
 }>;
 
 
-export type GetPipelineRunsBySlugQuery = { __typename?: 'query_root', pipeline_runs: Array<{ __typename?: 'pipeline_runs', id: any, status: string, input: any, output?: any | null, error_message?: string | null, credits_charged?: number | null, parent_run_id?: any | null, agent_actual_credits_mc?: number | null, created_at: any, completed_at?: any | null, share_token?: any | null, share_watermark: boolean, pipeline: { __typename?: 'pipelines', name: string, slug: string, output_schema: any, input_schema: any, ui_schema: any, cancellable: boolean }, assets: Array<{ __typename?: 'assets', id: any, type: string, url: string, thumbnail_url?: string | null }>, workflow_execution?: { __typename?: 'executions_visibility', status: number, start_time: any, close_time?: any | null } | null }>, pipeline_runs_aggregate: { __typename?: 'pipeline_runs_aggregate', aggregate?: { __typename?: 'pipeline_runs_aggregate_fields', count: number } | null } };
+export type GetPipelineRunsBySlugQuery = { __typename?: 'query_root', pipeline_runs: Array<{ __typename?: 'pipeline_runs', id: any, status: string, input: any, output?: any | null, error_message?: string | null, credits_charged?: number | null, parent_run_id?: any | null, agent_actual_credits_mc?: number | null, started_at?: any | null, created_at: any, completed_at?: any | null, share_token?: any | null, share_watermark: boolean, conversation_id?: any | null, pipeline: { __typename?: 'pipelines', name: string, slug: string, output_schema: any, input_schema: any, ui_schema: any, cancellable: boolean, parameter_aliases: Array<{ __typename?: 'pipeline_parameter_aliases', alias: string, name: string, value_map?: any | null, number_scale?: any | null, numeric_string: boolean }> }, conversation?: { __typename?: 'conversations', id: any, title: string } | null, assets?: Array<{ __typename?: 'assets', id: any, type: string, url: string, thumbnail_url?: string | null }> | null, workflow_execution?: { __typename?: 'executions_visibility', status: number, start_time: any, close_time?: any | null } | null }>, pipeline_runs_aggregate: { __typename?: 'pipeline_runs_aggregate', aggregate?: { __typename?: 'pipeline_runs_aggregate_fields', count: number } | null } };
 
 export type GetActivePipelineRunsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -7682,51 +12592,75 @@ export type GetDispatchBlocksQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type GetDispatchBlocksQuery = { __typename?: 'query_root', dispatch_blocks: Array<{ __typename?: 'dispatch_blocks', id: any, pipeline_slug?: string | null, user_id?: any | null, reason: string, created_at: any }> };
 
-export type GetPlansQueryVariables = Exact<{ [key: string]: never; }>;
-
-
-export type GetPlansQuery = { __typename?: 'query_root', plans: Array<{ __typename?: 'plans', id: any, slug: string, name: string, description?: string | null, features: any, sort_order: number, translations: Array<{ __typename?: 'plan_translations', locale: string, name?: string | null, description?: string | null, features?: any | null }>, versions: Array<{ __typename?: 'plan_versions', id: any, whop_plan_id?: string | null, price_cents: number, monthly_credits: number, max_storage_bytes: any, max_upload_bytes: any }> }> };
-
-export type GetCreditPacksQueryVariables = Exact<{ [key: string]: never; }>;
-
-
-export type GetCreditPacksQuery = { __typename?: 'query_root', credit_packs: Array<{ __typename?: 'credit_packs', id: any, slug: string, name: string, sort_order: number, translations: Array<{ __typename?: 'credit_pack_translations', locale: string, name?: string | null }>, versions: Array<{ __typename?: 'credit_pack_versions', id: any, whop_plan_id?: string | null, price_cents: number, credits: number }> }> };
-
-export type GetLocalizedPricesQueryVariables = Exact<{
-  country: Scalars['String']['input'];
+export type GetShareQueryVariables = Exact<{
+  slug: Scalars['String']['input'];
 }>;
 
 
-export type GetLocalizedPricesQuery = { __typename?: 'query_root', localized_product_prices: Array<{ __typename?: 'localized_product_prices', product_kind?: string | null, product_slug?: string | null, country?: string | null, currency?: string | null, usd_price_cents?: number | null, converted_price?: any | null }>, countries: Array<{ __typename?: 'countries', code: string, name: string, currency?: string | null }> };
+export type GetShareQuery = { __typename?: 'query_root', shares: Array<{ __typename?: 'shares', id: any, slug: string, title: string, caption?: string | null, content?: string | null, content_kind?: string | null, inputs?: any | null, model_slug?: string | null, credits_mc?: number | null, ceiling_mc?: number | null, is_official?: boolean | null, visibility: string, watermark: boolean, published_at: any, model?: { __typename?: 'models', slug: string, label: string, public_name?: string | null } | null, media: Array<{ __typename?: 'share_media', role: string, kind: string, url: string, poster_url?: string | null, width?: number | null, height?: number | null, duration_sec?: any | null }>, translations: Array<{ __typename?: 'share_translations', locale: string, title?: string | null, caption?: string | null }>, pipeline: { __typename?: 'pipelines', slug: string, name: string, translations: Array<{ __typename?: 'pipeline_translations', locale: string, name?: string | null }> } }> };
 
-export type GetSubscriptionQueryVariables = Exact<{ [key: string]: never; }>;
-
-
-export type GetSubscriptionQuery = { __typename?: 'query_root', subscriptions: Array<{ __typename?: 'subscriptions', id: any, plan_id: any, plan_version_id: any, status: string, period_start: any, period_end: any, cancel_at_period_end: boolean, metadata?: any | null, plan: { __typename?: 'plans', slug: string, name: string, sort_order: number }, plan_version: { __typename?: 'plan_versions', id: any, version: number, monthly_credits: number, price_cents: number, max_storage_bytes: any, max_upload_bytes: any } }> };
-
-export type GetPendingSubscriptionPlanChangeQueryVariables = Exact<{ [key: string]: never; }>;
+export type OfficialSharesQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetPendingSubscriptionPlanChangeQuery = { __typename?: 'query_root', subscription_plan_changes: Array<{ __typename?: 'subscription_plan_changes', id: any, kind: string, status: string, effective_at: any, to_plan_version: { __typename?: 'plan_versions', id: any, plan: { __typename?: 'plans', slug: string, name: string, sort_order: number } } }> };
+export type OfficialSharesQuery = { __typename?: 'query_root', shares: Array<{ __typename?: 'shares', slug: string, updated_at: any, translations: Array<{ __typename?: 'share_translations', locale: string }> }> };
 
-export type ScheduleSubscriptionPlanChangeMutationVariables = Exact<{
-  plan_slug: Scalars['String']['input'];
+export type GetMyStyleKitsQueryVariables = Exact<{
+  where?: InputMaybe<Style_Kits_Bool_Exp>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
 }>;
 
 
-export type ScheduleSubscriptionPlanChangeMutation = { __typename?: 'mutation_root', schedule_subscription_plan_change: { __typename?: 'subscription_plan_change_output', success: boolean, change_id: any, status: string, effective_at: any } };
+export type GetMyStyleKitsQuery = { __typename?: 'query_root', style_kits: Array<{ __typename?: 'style_kits', id: any, slug?: string | null, name: string, summary: string, category: string, input_mode: string, style_markdown: string, reference_asset_ids: any, source_project_id?: any | null, is_builtin: boolean, preview_poster_url?: string | null, preview_video_url?: string | null, before_poster_url?: string | null, before_video_url?: string | null, prompt_hint: string, featured: boolean, tags: any, i18n: any, example_slug?: string | null, sort_order: number, created_at: any, updated_at: any }>, style_kits_aggregate: { __typename?: 'style_kits_aggregate', aggregate?: { __typename?: 'style_kits_aggregate_fields', count: number } | null } };
 
-export type CancelSubscriptionPlanChangeMutationVariables = Exact<{ [key: string]: never; }>;
+export type GetAvailableStyleKitsQueryVariables = Exact<{
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+}>;
 
 
-export type CancelSubscriptionPlanChangeMutation = { __typename?: 'mutation_root', cancel_subscription_plan_change: { __typename?: 'cancel_subscription_plan_change_output', success: boolean, cancelled: boolean } };
+export type GetAvailableStyleKitsQuery = { __typename?: 'query_root', style_kits: Array<{ __typename?: 'style_kits', id: any, slug?: string | null, name: string, summary: string, category: string, input_mode: string, style_markdown: string, reference_asset_ids: any, source_project_id?: any | null, is_builtin: boolean, preview_poster_url?: string | null, preview_video_url?: string | null, before_poster_url?: string | null, before_video_url?: string | null, prompt_hint: string, featured: boolean, tags: any, i18n: any, example_slug?: string | null, sort_order: number, created_at: any, updated_at: any }> };
+
+export type GetBuiltinStylePresetsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetBuiltinStylePresetsQuery = { __typename?: 'query_root', style_kits: Array<{ __typename?: 'style_kits', id: any, slug?: string | null, name: string, summary: string, category: string, input_mode: string, preview_poster_url?: string | null, preview_video_url?: string | null, before_poster_url?: string | null, before_video_url?: string | null, prompt_hint: string, featured: boolean, tags: any, i18n: any, example_slug?: string | null, is_builtin: boolean, sort_order: number }> };
+
+export type GetStyleKitByIdQueryVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type GetStyleKitByIdQuery = { __typename?: 'query_root', style_kits_by_pk?: { __typename?: 'style_kits', id: any, slug?: string | null, name: string, summary: string, category: string, input_mode: string, style_markdown: string, reference_asset_ids: any, source_project_id?: any | null, is_builtin: boolean, preview_poster_url?: string | null, preview_video_url?: string | null, before_poster_url?: string | null, before_video_url?: string | null, prompt_hint: string, featured: boolean, tags: any, i18n: any, example_slug?: string | null, sort_order: number, created_at: any, updated_at: any } | null };
+
+export type CreateStyleKitMutationVariables = Exact<{
+  object: Style_Kits_Insert_Input;
+}>;
+
+
+export type CreateStyleKitMutation = { __typename?: 'mutation_root', insert_style_kits_one?: { __typename?: 'style_kits', id: any, slug?: string | null, name: string, summary: string, category: string, input_mode: string, style_markdown: string, reference_asset_ids: any, source_project_id?: any | null, is_builtin: boolean, preview_poster_url?: string | null, preview_video_url?: string | null, before_poster_url?: string | null, before_video_url?: string | null, prompt_hint: string, featured: boolean, tags: any, i18n: any, example_slug?: string | null, sort_order: number, created_at: any, updated_at: any } | null };
+
+export type UpdateStyleKitMutationVariables = Exact<{
+  id: Scalars['uuid']['input'];
+  set: Style_Kits_Set_Input;
+}>;
+
+
+export type UpdateStyleKitMutation = { __typename?: 'mutation_root', update_style_kits_by_pk?: { __typename?: 'style_kits', id: any, slug?: string | null, name: string, summary: string, category: string, input_mode: string, style_markdown: string, reference_asset_ids: any, source_project_id?: any | null, is_builtin: boolean, preview_poster_url?: string | null, preview_video_url?: string | null, before_poster_url?: string | null, before_video_url?: string | null, prompt_hint: string, featured: boolean, tags: any, i18n: any, example_slug?: string | null, sort_order: number, created_at: any, updated_at: any } | null };
+
+export type DeleteStyleKitMutationVariables = Exact<{
+  id: Scalars['uuid']['input'];
+}>;
+
+
+export type DeleteStyleKitMutation = { __typename?: 'mutation_root', delete_style_kits_by_pk?: { __typename?: 'style_kits', id: any } | null };
 
 export type WatchPipelineRunSubscriptionVariables = Exact<{
   run_id: Scalars['uuid']['input'];
 }>;
 
 
-export type WatchPipelineRunSubscription = { __typename?: 'subscription_root', pipeline_runs_by_pk?: { __typename?: 'pipeline_runs', id: any, status: string, input: any, output?: any | null, error_message?: string | null, credits_charged?: number | null, parent_run_id?: any | null, agent_actual_credits_mc?: number | null, created_at: any, completed_at?: any | null, pipeline: { __typename?: 'pipelines', name: string, slug: string, output_schema: any, input_schema: any, ui_schema: any, cancellable: boolean }, assets: Array<{ __typename?: 'assets', id: any, type: string, url: string, thumbnail_url?: string | null }> } | null };
+export type WatchPipelineRunSubscription = { __typename?: 'subscription_root', pipeline_runs_by_pk?: { __typename?: 'pipeline_runs', id: any, status: string, input: any, output?: any | null, error_message?: string | null, credits_charged?: number | null, parent_run_id?: any | null, agent_actual_credits_mc?: number | null, created_at: any, completed_at?: any | null, pipeline: { __typename?: 'pipelines', name: string, slug: string, output_schema: any, input_schema: any, ui_schema: any, cancellable: boolean, parameter_aliases: Array<{ __typename?: 'pipeline_parameter_aliases', alias: string, name: string, value_map?: any | null, number_scale?: any | null, numeric_string: boolean }> }, assets?: Array<{ __typename?: 'assets', id: any, type: string, url: string, thumbnail_url?: string | null }> | null } | null };
 
 export type WatchActivePipelineRunsSubscriptionVariables = Exact<{ [key: string]: never; }>;
 
@@ -7740,7 +12674,7 @@ export type WatchPipelineRunsBySlugSubscriptionVariables = Exact<{
 }>;
 
 
-export type WatchPipelineRunsBySlugSubscription = { __typename?: 'subscription_root', pipeline_runs: Array<{ __typename?: 'pipeline_runs', id: any, status: string, input: any, output?: any | null, error_message?: string | null, credits_charged?: number | null, created_at: any, completed_at?: any | null, share_token?: any | null, share_watermark: boolean, pipeline: { __typename?: 'pipelines', name: string, slug: string, output_schema: any, input_schema: any, ui_schema: any, cancellable: boolean }, assets: Array<{ __typename?: 'assets', id: any, type: string, url: string, thumbnail_url?: string | null }> }> };
+export type WatchPipelineRunsBySlugSubscription = { __typename?: 'subscription_root', pipeline_runs: Array<{ __typename?: 'pipeline_runs', id: any, status: string, input: any, output?: any | null, error_message?: string | null, credits_charged?: number | null, parent_run_id?: any | null, agent_actual_credits_mc?: number | null, created_at: any, completed_at?: any | null, share_token?: any | null, share_watermark: boolean, pipeline: { __typename?: 'pipelines', name: string, slug: string, output_schema: any, input_schema: any, ui_schema: any, cancellable: boolean, parameter_aliases: Array<{ __typename?: 'pipeline_parameter_aliases', alias: string, name: string, value_map?: any | null, number_scale?: any | null, numeric_string: boolean }> }, assets?: Array<{ __typename?: 'assets', id: any, type: string, url: string, thumbnail_url?: string | null }> | null }> };
 
 export type WatchPipelineRunCountBySlugSubscriptionVariables = Exact<{
   slug: Scalars['String']['input'];
@@ -7792,7 +12726,52 @@ export type GetCurrentUserQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type GetCurrentUserQuery = { __typename?: 'query_root', current_user: { __typename?: 'current_user_output', id: string, email: string, name: string, email_verified: boolean, avatar_url?: string | null, deletion_scheduled_at?: string | null, deletion_effective_at?: string | null } };
 
-
+export const ChatMessageFragmentDoc = gql`
+    fragment ChatMessage on messages {
+  id
+  conversation_id
+  turn_id
+  seq
+  role
+  kind
+  status
+  parts
+  text
+  created_at
+}
+    `;
+export const ChatTurnStateFragmentDoc = gql`
+    fragment ChatTurnState on turns {
+  id
+  status
+  stop_reason
+  error
+  charged_mc
+  created_at
+}
+    `;
+export const AssistantScheduleRowFragmentDoc = gql`
+    fragment AssistantScheduleRow on assistant_schedules {
+  id
+  conversation_id
+  title
+  task
+  asset_ids
+  cadence
+  weekday
+  month_day
+  at_time
+  timezone
+  max_run_mc
+  max_month_mc
+  status
+  paused_reason
+  next_run_at
+  last_run_at
+  month_spent_mc
+  last_status
+}
+    `;
 export const ChangePasswordDocument = gql`
     mutation ChangePassword($current_password: String!, $new_password: String!) {
   change_password(
@@ -7810,15 +12789,6 @@ export const ChangeNameDocument = gql`
     success
     message
     name
-  }
-}
-    `;
-export const CancelSubscriptionDocument = gql`
-    mutation CancelSubscription {
-  cancel_subscription {
-    success
-    message
-    cancel_at_period_end
   }
 }
     `;
@@ -7883,7 +12853,6 @@ export const GetMyAffiliateDocument = gql`
     query GetMyAffiliate {
   affiliates(limit: 1) {
     id
-    whop_affiliate_id
     commission_percent
     is_active
     codes(order_by: {created_at: desc}) {
@@ -7893,6 +12862,13 @@ export const GetMyAffiliateDocument = gql`
       redirect_path
       created_at
     }
+  }
+}
+    `;
+export const GetAffiliateTermsDocument = gql`
+    query GetAffiliateTerms {
+  affiliate_terms_by_pk(slug: "standard") {
+    commission_percent
   }
 }
     `;
@@ -7923,8 +12899,8 @@ export const GetMyReferralsDocument = gql`
       email
       name
       signed_up_at
-      subscription_status
-      plan_name
+      purchases
+      credits_bought
       commission_cents
     }
   }
@@ -7939,6 +12915,24 @@ export const GetMyStorageUsageDocument = gql`
       }
       count
     }
+  }
+  projects_aggregate {
+    aggregate {
+      sum {
+        size_bytes
+      }
+    }
+  }
+  user_storage_quotas {
+    tier_slug
+    purchased_mc
+    tier_until
+    tier_storage_bytes
+    extra_storage_bytes
+    max_storage_bytes
+    max_upload_bytes
+    next_tier_purchased_mc
+    next_tier_storage_bytes
   }
 }
     `;
@@ -7968,7 +12962,7 @@ export const GetUserAssetsDocument = gql`
     query GetUserAssets($where: assets_bool_exp = {}, $limit: Int = 20, $offset: Int = 0) {
   assets(
     where: $where
-    order_by: {created_at: desc}
+    order_by: [{last_used_at: desc}, {created_at: desc}, {id: desc}]
     limit: $limit
     offset: $offset
   ) {
@@ -7977,12 +12971,51 @@ export const GetUserAssetsDocument = gql`
     url
     thumbnail_url
     preview_frames
+    duration_sec
     metadata
     tags
     created_at
+    last_used_at
     pipeline_run_id
   }
   assets_aggregate(where: $where) {
+    aggregate {
+      count
+    }
+  }
+}
+    `;
+export const GetAssetTagsDocument = gql`
+    query GetAssetTags($where: asset_tags_bool_exp = {}, $limit: Int!, $offset: Int!) {
+  asset_tags(
+    where: $where
+    distinct_on: tag
+    order_by: {tag: asc}
+    limit: $limit
+    offset: $offset
+  ) {
+    tag
+  }
+  asset_tags_aggregate(where: $where) {
+    aggregate {
+      count(columns: tag, distinct: true)
+    }
+  }
+}
+    `;
+export const GetAssetTagCountsDocument = gql`
+    query GetAssetTagCounts($where: asset_tag_counts_bool_exp = {}, $limit: Int!, $offset: Int!) {
+  asset_tag_counts(
+    where: $where
+    order_by: [{asset_count: desc}, {tag: asc}, {type: asc}]
+    limit: $limit
+    offset: $offset
+  ) {
+    tag
+    type
+    asset_count
+  }
+  asset_tag_counts_aggregate(where: $where) {
     aggregate {
       count
     }
@@ -8088,6 +13121,10 @@ export const AssetImportStatusDocument = gql`
     asset_id
     asset {
       url
+      type
+      thumbnail_url
+      duration_sec
+      size_bytes
     }
     finished_at
   }
@@ -8129,13 +13166,708 @@ export const UpdateAssetTagsDocument = gql`
   }
 }
     `;
+export const GetConversationsDocument = gql`
+    query GetConversations($limit: Int!, $offset: Int!, $where: conversations_bool_exp, $order_by: [conversations_order_by!]) {
+  conversations(
+    where: $where
+    order_by: $order_by
+    limit: $limit
+    offset: $offset
+  ) {
+    id
+    title
+    last_line
+    last_message_at
+    created_at
+    archived_at
+    last_seen_at
+    status
+    files
+    credits_mc
+  }
+  conversations_aggregate(where: $where) {
+    aggregate {
+      count
+    }
+  }
+}
+    `;
+export const WatchConversationListDocument = gql`
+    subscription WatchConversationList($limit: Int!) {
+  conversations(
+    where: {archived_at: {_is_null: true}}
+    order_by: [{last_message_at: desc}]
+    limit: $limit
+  ) {
+    id
+    title
+    last_line
+    last_message_at
+    last_seen_at
+    status
+  }
+}
+    `;
+export const GetConversationDocument = gql`
+    query GetConversation($id: uuid!) {
+  conversations_by_pk(id: $id) {
+    id
+    title
+    archived_at
+    last_seen_at
+    created_at
+  }
+}
+    `;
+export const WatchConversationDocument = gql`
+    subscription WatchConversation($id: uuid!) {
+  conversations_by_pk(id: $id) {
+    id
+    title
+    archived_at
+  }
+}
+    `;
+export const GetMessagesDocument = gql`
+    query GetMessages($conversation_id: uuid!, $before_seq: bigint, $limit: Int!) {
+  messages(
+    where: {conversation_id: {_eq: $conversation_id}, seq: {_lt: $before_seq}}
+    order_by: [{seq: desc}]
+    limit: $limit
+  ) {
+    ...ChatMessage
+  }
+}
+    ${ChatMessageFragmentDoc}`;
+export const GetChatFileMessagesDocument = gql`
+    query GetChatFileMessages($conversation_id: uuid!, $matches: [messages_bool_exp!]!, $limit: Int!) {
+  messages(
+    where: {conversation_id: {_eq: $conversation_id}, role: {_eq: "user"}, _or: $matches}
+    order_by: [{seq: asc}]
+    limit: $limit
+  ) {
+    ...ChatMessage
+  }
+}
+    ${ChatMessageFragmentDoc}`;
+export const WatchMessagesDocument = gql`
+    subscription WatchMessages($conversation_id: uuid!, $after_seq: bigint!) {
+  messages_stream(
+    cursor: [{initial_value: {seq: $after_seq}, ordering: ASC}]
+    batch_size: 20
+    where: {conversation_id: {_eq: $conversation_id}}
+  ) {
+    ...ChatMessage
+  }
+}
+    ${ChatMessageFragmentDoc}`;
+export const WatchChatPlansDocument = gql`
+    subscription WatchChatPlans($conversation_id: uuid!) {
+  messages(
+    where: {conversation_id: {_eq: $conversation_id}, kind: {_eq: "plan"}}
+    order_by: [{seq: asc}]
+  ) {
+    ...ChatMessage
+  }
+}
+    ${ChatMessageFragmentDoc}`;
+export const AssistantAnswerScheduleDocument = gql`
+    mutation AssistantAnswerSchedule($message_id: uuid!, $approve: Boolean!) {
+  assistant_answer_schedule(message_id: $message_id, approve: $approve) {
+    message_id
+    status
+    schedule_id
+  }
+}
+    `;
+export const WatchScheduleReviewsDocument = gql`
+    subscription WatchScheduleReviews($ids: [uuid!]!) {
+  messages(
+    where: {id: {_in: $ids}, parts: {_contains: [{type: "schedule_request"}]}}
+    order_by: [{seq: asc}]
+  ) {
+    ...ChatMessage
+  }
+}
+    ${ChatMessageFragmentDoc}`;
+export const WatchMessageUpdatesDocument = gql`
+    subscription WatchMessageUpdates($ids: [uuid!]!) {
+  messages(where: {id: {_in: $ids}}, order_by: [{seq: asc}]) {
+    ...ChatMessage
+  }
+}
+    ${ChatMessageFragmentDoc}`;
+export const WatchTurnChunksDocument = gql`
+    subscription WatchTurnChunks($turn_id: uuid!, $after_seq: Int = -1) {
+  message_chunks_stream(
+    cursor: [{initial_value: {seq: $after_seq}, ordering: ASC}]
+    batch_size: 50
+    where: {turn_id: {_eq: $turn_id}}
+  ) {
+    seq
+    text
+  }
+}
+    `;
+export const GetTurnChunksDocument = gql`
+    query GetTurnChunks($turn_id: uuid!, $after_seq: Int!) {
+  message_chunks(
+    where: {turn_id: {_eq: $turn_id}, seq: {_gt: $after_seq}}
+    order_by: [{seq: asc}]
+    limit: 50
+  ) {
+    seq
+    text
+  }
+}
+    `;
+export const GetLatestTurnDocument = gql`
+    query GetLatestTurn($conversation_id: uuid!) {
+  turns(
+    where: {conversation_id: {_eq: $conversation_id}}
+    order_by: [{created_at: desc}]
+    limit: 1
+  ) {
+    ...ChatTurnState
+  }
+}
+    ${ChatTurnStateFragmentDoc}`;
+export const WatchLatestTurnDocument = gql`
+    subscription WatchLatestTurn($conversation_id: uuid!) {
+  turns(
+    where: {conversation_id: {_eq: $conversation_id}}
+    order_by: [{created_at: desc}]
+    limit: 1
+  ) {
+    ...ChatTurnState
+    finished_at
+  }
+}
+    ${ChatTurnStateFragmentDoc}`;
+export const AssistantSendMessageDocument = gql`
+    mutation AssistantSendMessage($conversation_id: uuid, $text: String!, $asset_ids: [uuid!], $style_kit_id: uuid, $references: jsonb, $idempotency_key: String!) {
+  assistant_send_message(
+    conversation_id: $conversation_id
+    text: $text
+    asset_ids: $asset_ids
+    style_kit_id: $style_kit_id
+    references: $references
+    idempotency_key: $idempotency_key
+  ) {
+    conversation_id
+    message_id
+    turn_id
+  }
+}
+    `;
+export const AssistantCancelTurnDocument = gql`
+    mutation AssistantCancelTurn($turn_id: uuid!) {
+  assistant_cancel_turn(turn_id: $turn_id) {
+    success
+  }
+}
+    `;
+export const AssistantAnswerPlanDocument = gql`
+    mutation AssistantAnswerPlan($plan_message_id: uuid!, $approve: Boolean!, $idempotency_key: String!) {
+  assistant_answer_plan(
+    plan_message_id: $plan_message_id
+    approve: $approve
+    idempotency_key: $idempotency_key
+  ) {
+    plan_message_id
+    status
+    price_changed
+  }
+}
+    `;
+export const AssistantAnswerPlanRevisionDocument = gql`
+    mutation AssistantAnswerPlanRevision($plan_message_id: uuid!, $approve: Boolean!, $idempotency_key: String!, $plan_revision: String!) {
+  assistant_answer_plan(
+    plan_message_id: $plan_message_id
+    approve: $approve
+    idempotency_key: $idempotency_key
+    plan_revision: $plan_revision
+  ) {
+    plan_message_id
+    status
+    price_changed
+  }
+}
+    `;
+export const AssistantStopPlanDocument = gql`
+    mutation AssistantStopPlan($plan_message_id: uuid!) {
+  assistant_stop_plan(plan_message_id: $plan_message_id) {
+    status
+  }
+}
+    `;
+export const AssistantEditCheckpointDocument = gql`
+    mutation AssistantEditCheckpoint($plan_message_id: uuid!, $approve: Boolean!, $note: String, $approved_keyframe_urls: [String!]) {
+  assistant_edit_checkpoint(
+    plan_message_id: $plan_message_id
+    approve: $approve
+    note: $note
+    approved_keyframe_urls: $approved_keyframe_urls
+  ) {
+    plan_message_id
+    status
+  }
+}
+    `;
+export const AssistantEditOverageDocument = gql`
+    mutation AssistantEditOverage($plan_message_id: uuid!, $request_id: String!, $approve: Boolean!, $additional_cap_mc: Int, $note: String) {
+  assistant_edit_overage(
+    plan_message_id: $plan_message_id
+    request_id: $request_id
+    approve: $approve
+    additional_cap_mc: $additional_cap_mc
+    note: $note
+  ) {
+    plan_message_id
+    status
+  }
+}
+    `;
+export const AssistantPatchProjectDocument = gql`
+    mutation AssistantPatchProject($project_id: uuid!, $ops: jsonb!, $idempotency_key: String) {
+  assistant_patch_project(
+    project_id: $project_id
+    ops: $ops
+    idempotency_key: $idempotency_key
+  ) {
+    run_id
+    project_id
+    audio_only
+    status
+  }
+}
+    `;
+export const AssistantRollbackProjectDocument = gql`
+    mutation AssistantRollbackProject($project_id: uuid!, $version: Int!, $idempotency_key: String) {
+  assistant_rollback_project(
+    project_id: $project_id
+    version: $version
+    idempotency_key: $idempotency_key
+  ) {
+    run_id
+    project_id
+    version
+    status
+  }
+}
+    `;
+export const AssistantChangeStepFilesDocument = gql`
+    mutation AssistantChangeStepFiles($plan_message_id: uuid!, $step: String!, $numbers: [Int!]!) {
+  assistant_change_step_files(
+    plan_message_id: $plan_message_id
+    step: $step
+    numbers: $numbers
+  ) {
+    status
+  }
+}
+    `;
+export const AssistantStepModelsDocument = gql`
+    query AssistantStepModels($plan_message_id: uuid!, $step: String!) {
+  assistant_step_models(plan_message_id: $plan_message_id, step: $step) {
+    plan_message_id
+    step
+    pipeline
+    current_model
+    routed_model
+    routed_model_label
+    group_size
+    options {
+      slug
+      label
+      provider
+      description
+      is_auto
+      routed_model
+      routed_model_label
+      estimate_mc
+      ceiling_mc
+      partial
+      compatible
+      incompatible_reason
+      may_refuse
+      over_plan_limit
+    }
+  }
+}
+    `;
+export const AssistantChangeStepModelDocument = gql`
+    mutation AssistantChangeStepModel($plan_message_id: uuid!, $step: String!, $model: String!) {
+  assistant_change_step_model(
+    plan_message_id: $plan_message_id
+    step: $step
+    model: $model
+  ) {
+    plan_message_id
+    status
+  }
+}
+    `;
+export const WatchChatRunsDocument = gql`
+    subscription WatchChatRuns($conversation_id: uuid!) {
+  pipeline_runs(
+    where: {conversation_id: {_eq: $conversation_id}}
+    order_by: [{created_at: asc}]
+  ) {
+    id
+    status
+    parent_run_id
+    plan_message_id
+    plan_step
+    error_message
+    credits_charged
+    agent_actual_credits_mc
+    envelope_breakdown
+    output_video_url: output(path: "video_url")
+    output_image_url: output(path: "image_url")
+    created_at
+    started_at
+    completed_at
+    progress: output(path: "_progress")
+    review_pass: output(path: "pass")
+    review_summary: output(path: "summary")
+    review_unmet: output(path: "unmet")
+    review_findings: output(path: "findings")
+    review_kept: output(path: "kept")
+    review_why: output(path: "why")
+    notice: output(path: "notice")
+    pipeline {
+      slug
+      name
+      cancellable
+    }
+    assets {
+      id
+      type
+      url
+      thumbnail_url
+      duration_sec
+      meta: metadata(path: "meta")
+    }
+  }
+}
+    `;
+export const GetChatRunsDocument = gql`
+    query GetChatRuns($conversation_id: uuid!) {
+  pipeline_runs(
+    where: {conversation_id: {_eq: $conversation_id}}
+    order_by: [{created_at: asc}]
+  ) {
+    id
+    status
+    parent_run_id
+    plan_message_id
+    plan_step
+    error_message
+    credits_charged
+    agent_actual_credits_mc
+    envelope_breakdown
+    output_video_url: output(path: "video_url")
+    output_image_url: output(path: "image_url")
+    created_at
+    started_at
+    completed_at
+    progress: output(path: "_progress")
+    review_pass: output(path: "pass")
+    review_summary: output(path: "summary")
+    review_unmet: output(path: "unmet")
+    review_findings: output(path: "findings")
+    review_kept: output(path: "kept")
+    review_why: output(path: "why")
+    notice: output(path: "notice")
+    pipeline {
+      slug
+      name
+      cancellable
+    }
+    assets {
+      id
+      type
+      url
+      thumbnail_url
+      duration_sec
+      meta: metadata(path: "meta")
+    }
+  }
+}
+    `;
+export const AssistantTranscribeDocument = gql`
+    mutation AssistantTranscribe($audio: String!, $mime_type: String!) {
+  assistant_transcribe(audio: $audio, mime_type: $mime_type) {
+    text
+  }
+}
+    `;
+export const RenameConversationDocument = gql`
+    mutation RenameConversation($id: uuid!, $title: String!) {
+  update_conversations_by_pk(pk_columns: {id: $id}, _set: {title: $title}) {
+    id
+    title
+  }
+}
+    `;
+export const ArchiveConversationDocument = gql`
+    mutation ArchiveConversation($id: uuid!, $archived_at: timestamptz) {
+  update_conversations_by_pk(
+    pk_columns: {id: $id}
+    _set: {archived_at: $archived_at}
+  ) {
+    id
+    archived_at
+  }
+}
+    `;
+export const DeleteConversationDocument = gql`
+    mutation DeleteConversation($id: uuid!) {
+  delete_conversations_by_pk(id: $id) {
+    id
+  }
+}
+    `;
+export const MarkConversationSeenDocument = gql`
+    mutation MarkConversationSeen($id: uuid!) {
+  update_conversations_by_pk(pk_columns: {id: $id}, _set: {last_seen_at: "now()"}) {
+    id
+  }
+}
+    `;
+export const GetAssistantSettingsDocument = gql`
+    query GetAssistantSettings {
+  assistant_settings {
+    memory_enabled
+    no_ask_mc
+    plan_cap_mc
+  }
+  assistant_memory(order_by: [{created_at: desc}, {id: asc}]) {
+    id
+    text
+    created_at
+  }
+  schedules: assistant_schedules_aggregate {
+    aggregate {
+      count
+    }
+  }
+  paused_schedules: assistant_schedules_aggregate(
+    where: {status: {_eq: "paused"}}
+  ) {
+    aggregate {
+      count
+    }
+  }
+  next_schedule: assistant_schedules(
+    where: {status: {_eq: "active"}}
+    order_by: [{next_run_at: asc}]
+    limit: 1
+  ) {
+    next_run_at
+    timezone
+  }
+}
+    `;
+export const GetHouseStyleDocument = gql`
+    query GetHouseStyle {
+  assistant_settings {
+    memory_enabled
+  }
+  assistant_memory(order_by: [{created_at: desc}, {id: asc}]) {
+    id
+    text
+    created_at
+  }
+}
+    `;
+export const SaveAssistantLimitsDocument = gql`
+    mutation SaveAssistantLimits($no_ask_mc: bigint!, $plan_cap_mc: bigint!) {
+  insert_assistant_settings_one(
+    object: {no_ask_mc: $no_ask_mc, plan_cap_mc: $plan_cap_mc}
+    on_conflict: {constraint: assistant_settings_pkey, update_columns: [no_ask_mc, plan_cap_mc]}
+  ) {
+    memory_enabled
+    no_ask_mc
+    plan_cap_mc
+  }
+}
+    `;
+export const SetAssistantMemoryDocument = gql`
+    mutation SetAssistantMemory($memory_enabled: Boolean!) {
+  insert_assistant_settings_one(
+    object: {memory_enabled: $memory_enabled}
+    on_conflict: {constraint: assistant_settings_pkey, update_columns: [memory_enabled]}
+  ) {
+    memory_enabled
+    no_ask_mc
+    plan_cap_mc
+  }
+}
+    `;
+export const ForgetFactDocument = gql`
+    mutation ForgetFact($id: uuid!) {
+  delete_assistant_memory(where: {id: {_eq: $id}}) {
+    affected_rows
+  }
+}
+    `;
+export const UndoSavedFactDocument = gql`
+    mutation UndoSavedFact($id: uuid!, $expected_text: String!) {
+  delete_assistant_memory(where: {id: {_eq: $id}, text: {_eq: $expected_text}}) {
+    affected_rows
+  }
+}
+    `;
+export const GetAssistantSchedulesDocument = gql`
+    query GetAssistantSchedules {
+  assistant_schedules(order_by: [{created_at: asc}]) {
+    ...AssistantScheduleRow
+  }
+}
+    ${AssistantScheduleRowFragmentDoc}`;
+export const GetAssistantScheduleOfChatDocument = gql`
+    query GetAssistantScheduleOfChat($conversation_id: uuid!) {
+  assistant_schedules(where: {conversation_id: {_eq: $conversation_id}}, limit: 1) {
+    ...AssistantScheduleRow
+  }
+}
+    ${AssistantScheduleRowFragmentDoc}`;
+export const AssistantSaveScheduleDocument = gql`
+    mutation AssistantSaveSchedule($id: uuid, $title: String!, $task: String!, $asset_ids: [uuid!], $cadence: String!, $weekday: Int, $month_day: Int, $at_time: String!, $timezone: String!, $max_run_mc: Int!, $max_month_mc: Int!) {
+  assistant_save_schedule(
+    id: $id
+    title: $title
+    task: $task
+    asset_ids: $asset_ids
+    cadence: $cadence
+    weekday: $weekday
+    month_day: $month_day
+    at_time: $at_time
+    timezone: $timezone
+    max_run_mc: $max_run_mc
+    max_month_mc: $max_month_mc
+  ) {
+    id
+    status
+    next_run_at
+  }
+}
+    `;
+export const AssistantPauseScheduleDocument = gql`
+    mutation AssistantPauseSchedule($id: uuid!) {
+  update_assistant_schedules_by_pk(
+    pk_columns: {id: $id}
+    _set: {status: "paused", paused_reason: "person", next_run_at: null}
+  ) {
+    id
+    status
+  }
+}
+    `;
+export const AssistantSetScheduleStatusDocument = gql`
+    mutation AssistantSetScheduleStatus($id: uuid!, $status: String!) {
+  assistant_set_schedule_status(id: $id, status: $status) {
+    id
+    status
+    next_run_at
+  }
+}
+    `;
+export const AssistantDeleteScheduleDocument = gql`
+    mutation AssistantDeleteSchedule($id: uuid!) {
+  delete_assistant_schedules_by_pk(id: $id) {
+    id
+  }
+}
+    `;
+export const AssistantRunScheduleDocument = gql`
+    mutation AssistantRunSchedule($id: uuid!) {
+  assistant_run_schedule(id: $id) {
+    conversation_id
+    turn_id
+  }
+}
+    `;
+export const ForgetAllFactsDocument = gql`
+    mutation ForgetAllFacts {
+  delete_assistant_memory(where: {}) {
+    affected_rows
+  }
+}
+    `;
+export const GetSavedFactsDocument = gql`
+    query GetSavedFacts($ids: [uuid!]!) {
+  assistant_memory(where: {id: {_in: $ids}}) {
+    id
+    text
+  }
+}
+    `;
+export const GetMessageRatingsDocument = gql`
+    query GetMessageRatings($conversation_id: uuid!) {
+  message_ratings(where: {message: {conversation_id: {_eq: $conversation_id}}}) {
+    message_id
+    rating
+  }
+}
+    `;
+export const RateMessageDocument = gql`
+    mutation RateMessage($message_id: uuid!, $rating: String!) {
+  insert_message_ratings_one(
+    object: {message_id: $message_id, rating: $rating}
+    on_conflict: {constraint: message_ratings_pkey, update_columns: [rating]}
+  ) {
+    message_id
+    rating
+  }
+}
+    `;
+export const ClearMessageRatingDocument = gql`
+    mutation ClearMessageRating($message_id: uuid!) {
+  delete_message_ratings(where: {message_id: {_eq: $message_id}}) {
+    affected_rows
+  }
+}
+    `;
+export const GetChatProjectsDocument = gql`
+    query GetChatProjects($chat_id: uuid!) {
+  projects(where: {chat_id: {_eq: $chat_id}}, order_by: [{created_at: asc}]) {
+    id
+    chat_id
+    size_bytes
+    created_at
+    updated_at
+    view
+  }
+}
+    `;
+export const GetProjectDocument = gql`
+    query GetProject($id: uuid!) {
+  projects_by_pk(id: $id) {
+    id
+    chat_id
+    size_bytes
+    created_at
+    updated_at
+    view
+  }
+}
+    `;
+export const DeleteProjectDocument = gql`
+    mutation DeleteProject($id: uuid!) {
+  delete_projects_by_pk(id: $id) {
+    id
+  }
+}
+    `;
 export const LoginDocument = gql`
     mutation Login($email: String!, $password: String!, $referral_code: String) {
   login(email: $email, password: $password, referral_code: $referral_code) {
     success
     message
     token
-    affiliate_id
   }
 }
     `;
@@ -8150,7 +13882,6 @@ export const RegisterDocument = gql`
     success
     message
     token
-    affiliate_id
   }
 }
     `;
@@ -8216,6 +13947,59 @@ export const ResetPasswordDocument = gql`
   }
 }
     `;
+export const GetCreditPacksDocument = gql`
+    query GetCreditPacks {
+  credit_packs(order_by: {sort_order: asc}) {
+    id
+    slug
+    name
+    sort_order
+    translations {
+      locale
+      name
+    }
+    versions(where: {is_current: {_eq: true}}, limit: 1) {
+      id
+      price_cents
+      credits
+    }
+  }
+}
+    `;
+export const GetStorageTiersDocument = gql`
+    query GetStorageTiers {
+  storage_tiers(order_by: {min_purchased_mc: asc}) {
+    slug
+    min_purchased_mc
+    max_storage_bytes
+    max_upload_bytes
+  }
+}
+    `;
+export const GetWelcomeGrantDocument = gql`
+    query GetWelcomeGrant {
+  welcome_grants_by_pk(slug: "signup") {
+    credits_mc
+  }
+}
+    `;
+export const GetLocalizedPricesDocument = gql`
+    query GetLocalizedPrices($country: String!) {
+  localized_product_prices(where: {country: {_eq: $country}}) {
+    product_kind
+    product_slug
+    country
+    currency
+    usd_price_cents
+    converted_price
+  }
+  countries(order_by: {name: asc}) {
+    code
+    name
+    currency
+  }
+}
+    `;
 export const GetCreditBalanceDocument = gql`
     query GetCreditBalance {
   get_credit_balance {
@@ -8237,19 +14021,18 @@ export const GetCreditHistoryDocument = gql`
     pipeline_name
     status
     reservation_mc
+    conversation_id
   }
 }
     `;
 export const CreatePaymentDocument = gql`
-    mutation CreatePayment($provider: String!, $attempt_id: uuid!, $credit_pack_slug: String, $plan_slug: String, $currency_id: String, $country: String, $recurring_consent: Boolean) {
+    mutation CreatePayment($provider: String!, $attempt_id: uuid!, $credit_pack_slug: String!, $currency_id: String, $country: String) {
   create_payment(
     provider: $provider
     attempt_id: $attempt_id
     credit_pack_slug: $credit_pack_slug
-    plan_slug: $plan_slug
     currency_id: $currency_id
     country: $country
-    recurring_consent: $recurring_consent
   ) {
     success
     payment_id
@@ -8278,10 +14061,9 @@ export const CreatePaymentDocument = gql`
   }
 }
     `;
-export const GetUserSubscriptionCreditsDocument = gql`
-    query GetUserSubscriptionCredits {
+export const GetExpiringCreditsDocument = gql`
+    query GetExpiringCredits {
   user_credit_balance_breakdown {
-    subscription_mc
     retry_mc
     expiring_mc
     next_expiry_at
@@ -8349,6 +14131,18 @@ export const GetPaymentsDocument = gql`
   }
 }
     `;
+export const ProviderTermsDocument = gql`
+    query ProviderTerms {
+  providers(where: {terms_url: {_is_null: false}}, order_by: {label: asc}) {
+    slug
+    label
+    terms_url
+    acceptable_use_url
+    privacy_url
+    terms_verified_at
+  }
+}
+    `;
 export const ModelsDocument = gql`
     query Models {
   models(order_by: {sort_order: asc, slug: asc}) {
@@ -8370,6 +14164,13 @@ export const ModelsDocument = gql`
     sort_order
     capabilities {
       capability_slug
+    }
+    content_restrictions(order_by: {restriction_slug: asc}) {
+      restriction_slug
+      source_url
+      restriction {
+        description
+      }
     }
     pipeline_models(order_by: {sort_order: asc}) {
       pipeline_slug
@@ -8430,13 +14231,15 @@ export const GetCheckoutProvidersDocument = gql`
     fee_bps
     price_source
     sort_order
-    supports_recurring
   }
 }
     `;
 export const GetPipelinesDocument = gql`
     query GetPipelines {
-  pipelines(where: {is_active: {_eq: true}}, order_by: {sort_order: asc}) {
+  pipelines(
+    where: {is_active: {_eq: true}, internal: {_eq: false}}
+    order_by: {sort_order: asc}
+  ) {
     id
     slug
     name
@@ -8447,6 +14250,13 @@ export const GetPipelinesDocument = gql`
     providers
     models
     input_schema
+    parameter_aliases(where: {side: {_eq: "input"}}) {
+      alias
+      name
+      value_map
+      number_scale
+      numeric_string
+    }
     ui_schema
     output_schema
     seo_content
@@ -8454,6 +14264,7 @@ export const GetPipelinesDocument = gql`
     tags
     hints
     cancellable
+    api_only
     translations {
       locale
       name
@@ -8463,22 +14274,28 @@ export const GetPipelinesDocument = gql`
       hints
       form_i18n
     }
-    examples(order_by: [{sort_order: asc}, {created_at: asc}]) {
+    shares(
+      where: {featured_rank: {_is_null: false}, status: {_eq: "active"}, visibility: {_eq: "public"}}
+      order_by: [{featured_rank: asc}, {created_at: asc}]
+    ) {
       id
+      slug
       title
       caption
-      output_url
-      output_kind
-      input_url
-      input_kind
       content
+      content_kind
       inputs
-      thumbnail_url
       model_slug
       model {
         slug
         label
         public_name
+      }
+      media(order_by: {position: asc}) {
+        role
+        kind
+        url
+        poster_url
       }
       translations {
         locale
@@ -8489,10 +14306,18 @@ export const GetPipelinesDocument = gql`
   }
 }
     `;
+export const GetPipelineSlugAliasesDocument = gql`
+    query GetPipelineSlugAliases {
+  pipeline_slug_aliases(order_by: {slug: asc}) {
+    slug
+    pipeline_slug
+  }
+}
+    `;
 export const GetPipelinesListDocument = gql`
     query GetPipelinesList($limit: Int = 20, $offset: Int = 0) {
   pipelines(
-    where: {is_active: {_eq: true}}
+    where: {is_active: {_eq: true}, internal: {_eq: false}}
     order_by: {sort_order: asc}
     limit: $limit
     offset: $offset
@@ -8509,13 +14334,14 @@ export const GetPipelinesListDocument = gql`
     tags
     hints
     cancellable
+    api_only
   }
 }
     `;
 export const SearchPipelinesDocument = gql`
     query SearchPipelines($limit: Int = 20, $offset: Int = 0, $search: String = "%%") {
   pipelines(
-    where: {_and: [{is_active: {_eq: true}}, {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}, {category: {_ilike: $search}}, {translations: {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}]}}]}]}
+    where: {_and: [{is_active: {_eq: true}}, {internal: {_eq: false}}, {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}, {category: {_ilike: $search}}, {translations: {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}]}}]}]}
     order_by: [{sort_order: asc}, {slug: asc}]
     limit: $limit
     offset: $offset
@@ -8539,7 +14365,7 @@ export const SearchPipelinesDocument = gql`
     }
   }
   pipelines_aggregate(
-    where: {_and: [{is_active: {_eq: true}}, {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}, {category: {_ilike: $search}}, {translations: {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}]}}]}]}
+    where: {_and: [{is_active: {_eq: true}}, {internal: {_eq: false}}, {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}, {category: {_ilike: $search}}, {translations: {_or: [{name: {_ilike: $search}}, {description: {_ilike: $search}}]}}]}]}
   ) {
     aggregate {
       count
@@ -8549,7 +14375,10 @@ export const SearchPipelinesDocument = gql`
     `;
 export const GetPipelineBySlugDocument = gql`
     query GetPipelineBySlug($slug: String!) {
-  pipelines(where: {slug: {_eq: $slug}, is_active: {_eq: true}}, limit: 1) {
+  pipelines(
+    where: {slug: {_eq: $slug}, is_active: {_eq: true}, internal: {_eq: false}}
+    limit: 1
+  ) {
     id
     slug
     name
@@ -8560,6 +14389,13 @@ export const GetPipelineBySlugDocument = gql`
     providers
     models
     input_schema
+    parameter_aliases(where: {side: {_eq: "input"}}) {
+      alias
+      name
+      value_map
+      number_scale
+      numeric_string
+    }
     ui_schema
     output_schema
     tags
@@ -8581,6 +14417,9 @@ export const EstimatePipelineCostDocument = gql`
     reservation_mc
     estimated_mc
     is_metered
+    estimate_is_partial
+    ceiling_mc
+    length_unknown
     routed_model
     routed_reason_code
     routed_reason_params
@@ -8629,6 +14468,7 @@ export const PipelinePricingDocument = gql`
     from_mc
     to_mc
     metered
+    estimate_is_partial
   }
 }
     `;
@@ -8637,6 +14477,19 @@ export const RunPipelineDocument = gql`
   run_pipeline(pipeline_slug: $pipeline_slug, input: $input) {
     run_id
     workflow_id
+  }
+}
+    `;
+export const ImprovePromptDocument = gql`
+    mutation ImprovePrompt($pipeline: String!, $text: String!, $model: String, $mode: String, $references: [String!]) {
+  improve_prompt(
+    pipeline: $pipeline
+    text: $text
+    model: $model
+    mode: $mode
+    references: $references
+  ) {
+    text
   }
 }
     `;
@@ -8658,15 +14511,81 @@ export const GetPipelineRunDocument = gql`
     credits_charged
     parent_run_id
     agent_actual_credits_mc
+    started_at
     created_at
     completed_at
     share_token
     share_watermark
+    conversation_id
+    pipeline_name
     pipeline {
       name
       slug
       output_schema
       input_schema
+      parameter_aliases(where: {side: {_eq: "input"}}) {
+        alias
+        name
+        value_map
+        number_scale
+        numeric_string
+      }
+      ui_schema
+      cancellable
+      translations {
+        locale
+        name
+      }
+    }
+    assets {
+      id
+      type
+      url
+      thumbnail_url
+      created_at
+    }
+    workflow_execution {
+      status
+      start_time
+      close_time
+    }
+  }
+}
+    `;
+export const GetDashboardRunDocument = gql`
+    query GetDashboardRun($id: uuid!) {
+  pipeline_runs_by_pk(id: $id) {
+    id
+    status
+    input
+    output
+    error_message
+    credits_charged
+    parent_run_id
+    agent_actual_credits_mc
+    started_at
+    created_at
+    completed_at
+    share_token
+    share_watermark
+    conversation_id
+    conversation {
+      id
+      title
+    }
+    pipeline_name
+    pipeline {
+      name
+      slug
+      output_schema
+      input_schema
+      parameter_aliases(where: {side: {_eq: "input"}}) {
+        alias
+        name
+        value_map
+        number_scale
+        numeric_string
+      }
       ui_schema
       cancellable
       translations {
@@ -8703,6 +14622,13 @@ export const GetPipelineRunsDocument = gql`
       slug
       output_schema
       input_schema
+      parameter_aliases(where: {side: {_eq: "input"}}) {
+        alias
+        name
+        value_map
+        number_scale
+        numeric_string
+      }
       ui_schema
       cancellable
       translations {
@@ -8710,6 +14636,7 @@ export const GetPipelineRunsDocument = gql`
         name
       }
     }
+    pipeline_name
     status
     input
     output
@@ -8717,10 +14644,12 @@ export const GetPipelineRunsDocument = gql`
     credits_charged
     parent_run_id
     agent_actual_credits_mc
+    started_at
     created_at
     completed_at
     share_token
     share_watermark
+    conversation_id
     workflow_execution {
       status
       start_time
@@ -8742,6 +14671,95 @@ export const GetPipelineRunsDocument = gql`
       }
     }
   }
+  charged: pipeline_runs_aggregate(
+    where: {_and: [$where, {status: {_in: ["completed", "cancelled"]}}]}
+  ) {
+    aggregate {
+      sum {
+        credits_charged
+        agent_actual_credits_mc
+      }
+    }
+  }
+}
+    `;
+export const GetDashboardRunsDocument = gql`
+    query GetDashboardRuns($limit: Int = 12, $offset: Int = 0, $where: pipeline_runs_bool_exp = {}) {
+  pipeline_runs(
+    order_by: {created_at: desc}
+    limit: $limit
+    offset: $offset
+    where: $where
+  ) {
+    id
+    pipeline {
+      name
+      slug
+      output_schema
+      input_schema
+      parameter_aliases(where: {side: {_eq: "input"}}) {
+        alias
+        name
+        value_map
+        number_scale
+        numeric_string
+      }
+      ui_schema
+      cancellable
+      translations {
+        locale
+        name
+      }
+    }
+    pipeline_name
+    status
+    input
+    output
+    error_message
+    credits_charged
+    parent_run_id
+    agent_actual_credits_mc
+    started_at
+    created_at
+    completed_at
+    share_token
+    share_watermark
+    conversation_id
+    conversation {
+      id
+      title
+    }
+    workflow_execution {
+      status
+      start_time
+      close_time
+    }
+  }
+  pipeline_runs_aggregate(where: $where) {
+    aggregate {
+      count
+    }
+  }
+  completed: pipeline_runs_aggregate(
+    where: {_and: [$where, {status: {_eq: "completed"}}]}
+  ) {
+    aggregate {
+      count
+      sum {
+        credits_charged
+      }
+    }
+  }
+  charged: pipeline_runs_aggregate(
+    where: {_and: [$where, {status: {_in: ["completed", "cancelled"]}}]}
+  ) {
+    aggregate {
+      sum {
+        credits_charged
+        agent_actual_credits_mc
+      }
+    }
+  }
 }
     `;
 export const GetPipelineRunsBySlugDocument = gql`
@@ -8759,6 +14777,13 @@ export const GetPipelineRunsBySlugDocument = gql`
       slug
       output_schema
       input_schema
+      parameter_aliases(where: {side: {_eq: "input"}}) {
+        alias
+        name
+        value_map
+        number_scale
+        numeric_string
+      }
       ui_schema
       cancellable
     }
@@ -8768,10 +14793,16 @@ export const GetPipelineRunsBySlugDocument = gql`
     credits_charged
     parent_run_id
     agent_actual_credits_mc
+    started_at
     created_at
     completed_at
     share_token
     share_watermark
+    conversation_id
+    conversation {
+      id
+      title
+    }
     assets {
       id
       type
@@ -8794,7 +14825,7 @@ export const GetPipelineRunsBySlugDocument = gql`
 export const GetActivePipelineRunsDocument = gql`
     query GetActivePipelineRuns {
   pipeline_runs(
-    where: {status: {_in: ["pending", "running"]}}
+    where: {status: {_in: ["pending", "running"]}, internal: {_eq: false}}
     order_by: {created_at: desc}
     limit: 10
   ) {
@@ -8808,7 +14839,7 @@ export const GetActivePipelineRunsDocument = gql`
     }
   }
   active_count: pipeline_runs_aggregate(
-    where: {status: {_in: ["pending", "running"]}}
+    where: {status: {_in: ["pending", "running"]}, internal: {_eq: false}}
   ) {
     aggregate {
       count
@@ -8839,129 +14870,248 @@ export const GetDispatchBlocksDocument = gql`
   }
 }
     `;
-export const GetPlansDocument = gql`
-    query GetPlans {
-  plans(order_by: {sort_order: asc}) {
+export const GetShareDocument = gql`
+    query GetShare($slug: String!) {
+  shares(where: {slug: {_eq: $slug}, status: {_eq: "active"}}, limit: 1) {
     id
     slug
-    name
-    description
-    features
-    sort_order
+    title
+    caption
+    content
+    content_kind
+    inputs
+    model_slug
+    model {
+      slug
+      label
+      public_name
+    }
+    credits_mc
+    ceiling_mc
+    media(order_by: {position: asc}) {
+      role
+      kind
+      url
+      poster_url
+      width
+      height
+      duration_sec
+    }
     translations {
       locale
-      name
-      description
-      features
+      title
+      caption
     }
-    versions(where: {is_current: {_eq: true}}, limit: 1) {
-      id
-      whop_plan_id
-      price_cents
-      monthly_credits
-      max_storage_bytes
-      max_upload_bytes
-    }
-  }
-}
-    `;
-export const GetCreditPacksDocument = gql`
-    query GetCreditPacks {
-  credit_packs(order_by: {sort_order: asc}) {
-    id
-    slug
-    name
-    sort_order
-    translations {
-      locale
-      name
-    }
-    versions(where: {is_current: {_eq: true}}, limit: 1) {
-      id
-      whop_plan_id
-      price_cents
-      credits
-    }
-  }
-}
-    `;
-export const GetLocalizedPricesDocument = gql`
-    query GetLocalizedPrices($country: String!) {
-  localized_product_prices(where: {country: {_eq: $country}}) {
-    product_kind
-    product_slug
-    country
-    currency
-    usd_price_cents
-    converted_price
-  }
-  countries(order_by: {name: asc}) {
-    code
-    name
-    currency
-  }
-}
-    `;
-export const GetSubscriptionDocument = gql`
-    query GetSubscription {
-  subscriptions(where: {status: {_in: ["active", "past_due"]}}, limit: 1) {
-    id
-    plan_id
-    plan_version_id
-    status
-    period_start
-    period_end
-    cancel_at_period_end
-    metadata
-    plan {
+    is_official
+    visibility
+    watermark
+    published_at
+    pipeline {
       slug
       name
-      sort_order
-    }
-    plan_version {
-      id
-      version
-      monthly_credits
-      price_cents
-      max_storage_bytes
-      max_upload_bytes
-    }
-  }
-}
-    `;
-export const GetPendingSubscriptionPlanChangeDocument = gql`
-    query GetPendingSubscriptionPlanChange {
-  subscription_plan_changes(where: {status: {_eq: "pending"}}, limit: 1) {
-    id
-    kind
-    status
-    effective_at
-    to_plan_version {
-      id
-      plan {
-        slug
+      translations {
+        locale
         name
-        sort_order
       }
     }
   }
 }
     `;
-export const ScheduleSubscriptionPlanChangeDocument = gql`
-    mutation ScheduleSubscriptionPlanChange($plan_slug: String!) {
-  schedule_subscription_plan_change(plan_slug: $plan_slug) {
-    success
-    change_id
-    status
-    effective_at
+export const OfficialSharesDocument = gql`
+    query OfficialShares {
+  shares(
+    where: {is_official: {_eq: true}, visibility: {_eq: "public"}, status: {_eq: "active"}}
+    order_by: {published_at: desc}
+  ) {
+    slug
+    updated_at
+    translations {
+      locale
+    }
   }
 }
     `;
-export const CancelSubscriptionPlanChangeDocument = gql`
-    mutation CancelSubscriptionPlanChange {
-  cancel_subscription_plan_change {
-    success
-    cancelled
+export const GetMyStyleKitsDocument = gql`
+    query GetMyStyleKits($where: style_kits_bool_exp = {}, $limit: Int = 20, $offset: Int = 0) {
+  style_kits(
+    where: $where
+    order_by: [{is_builtin: desc}, {sort_order: asc}, {updated_at: desc}]
+    limit: $limit
+    offset: $offset
+  ) {
+    id
+    slug
+    name
+    summary
+    category
+    input_mode
+    style_markdown
+    reference_asset_ids
+    source_project_id
+    is_builtin
+    preview_poster_url
+    preview_video_url
+    before_poster_url
+    before_video_url
+    prompt_hint
+    featured
+    tags
+    i18n
+    example_slug
+    sort_order
+    created_at
+    updated_at
+  }
+  style_kits_aggregate(where: $where) {
+    aggregate {
+      count
+    }
+  }
+}
+    `;
+export const GetAvailableStyleKitsDocument = gql`
+    query GetAvailableStyleKits($limit: Int = 50, $offset: Int = 0) {
+  style_kits(
+    order_by: [{is_builtin: desc}, {sort_order: asc}, {updated_at: desc}]
+    limit: $limit
+    offset: $offset
+  ) {
+    id
+    slug
+    name
+    summary
+    category
+    input_mode
+    style_markdown
+    reference_asset_ids
+    source_project_id
+    is_builtin
+    preview_poster_url
+    preview_video_url
+    before_poster_url
+    before_video_url
+    prompt_hint
+    featured
+    tags
+    i18n
+    example_slug
+    sort_order
+    created_at
+    updated_at
+  }
+}
+    `;
+export const GetBuiltinStylePresetsDocument = gql`
+    query GetBuiltinStylePresets {
+  style_kits(where: {is_builtin: {_eq: true}}, order_by: [{sort_order: asc}]) {
+    id
+    slug
+    name
+    summary
+    category
+    input_mode
+    preview_poster_url
+    preview_video_url
+    before_poster_url
+    before_video_url
+    prompt_hint
+    featured
+    tags
+    i18n
+    example_slug
+    is_builtin
+    sort_order
+  }
+}
+    `;
+export const GetStyleKitByIdDocument = gql`
+    query GetStyleKitById($id: uuid!) {
+  style_kits_by_pk(id: $id) {
+    id
+    slug
+    name
+    summary
+    category
+    input_mode
+    style_markdown
+    reference_asset_ids
+    source_project_id
+    is_builtin
+    preview_poster_url
+    preview_video_url
+    before_poster_url
+    before_video_url
+    prompt_hint
+    featured
+    tags
+    i18n
+    example_slug
+    sort_order
+    created_at
+    updated_at
+  }
+}
+    `;
+export const CreateStyleKitDocument = gql`
+    mutation CreateStyleKit($object: style_kits_insert_input!) {
+  insert_style_kits_one(object: $object) {
+    id
+    slug
+    name
+    summary
+    category
+    input_mode
+    style_markdown
+    reference_asset_ids
+    source_project_id
+    is_builtin
+    preview_poster_url
+    preview_video_url
+    before_poster_url
+    before_video_url
+    prompt_hint
+    featured
+    tags
+    i18n
+    example_slug
+    sort_order
+    created_at
+    updated_at
+  }
+}
+    `;
+export const UpdateStyleKitDocument = gql`
+    mutation UpdateStyleKit($id: uuid!, $set: style_kits_set_input!) {
+  update_style_kits_by_pk(pk_columns: {id: $id}, _set: $set) {
+    id
+    slug
+    name
+    summary
+    category
+    input_mode
+    style_markdown
+    reference_asset_ids
+    source_project_id
+    is_builtin
+    preview_poster_url
+    preview_video_url
+    before_poster_url
+    before_video_url
+    prompt_hint
+    featured
+    tags
+    i18n
+    example_slug
+    sort_order
+    created_at
+    updated_at
+  }
+}
+    `;
+export const DeleteStyleKitDocument = gql`
+    mutation DeleteStyleKit($id: uuid!) {
+  delete_style_kits_by_pk(id: $id) {
+    id
   }
 }
     `;
@@ -8983,6 +15133,13 @@ export const WatchPipelineRunDocument = gql`
       slug
       output_schema
       input_schema
+      parameter_aliases(where: {side: {_eq: "input"}}) {
+        alias
+        name
+        value_map
+        number_scale
+        numeric_string
+      }
       ui_schema
       cancellable
     }
@@ -8998,7 +15155,7 @@ export const WatchPipelineRunDocument = gql`
 export const WatchActivePipelineRunsDocument = gql`
     subscription WatchActivePipelineRuns {
   pipeline_runs(
-    where: {status: {_in: ["pending", "running"]}}
+    where: {status: {_in: ["pending", "running"]}, internal: {_eq: false}}
     order_by: {created_at: desc}
     limit: 10
   ) {
@@ -9027,6 +15184,13 @@ export const WatchPipelineRunsBySlugDocument = gql`
       slug
       output_schema
       input_schema
+      parameter_aliases(where: {side: {_eq: "input"}}) {
+        alias
+        name
+        value_map
+        number_scale
+        numeric_string
+      }
       ui_schema
       cancellable
     }
@@ -9034,6 +15198,8 @@ export const WatchPipelineRunsBySlugDocument = gql`
     output
     error_message
     credits_charged
+    parent_run_id
+    agent_actual_credits_mc
     created_at
     completed_at
     share_token
@@ -9151,9 +15317,6 @@ export function getSdk<C>(requester: Requester<C>) {
     ChangeName(variables: ChangeNameMutationVariables, options?: C): Promise<ChangeNameMutation> {
       return requester<ChangeNameMutation, ChangeNameMutationVariables>(ChangeNameDocument, variables, options) as Promise<ChangeNameMutation>;
     },
-    CancelSubscription(variables?: CancelSubscriptionMutationVariables, options?: C): Promise<CancelSubscriptionMutation> {
-      return requester<CancelSubscriptionMutation, CancelSubscriptionMutationVariables>(CancelSubscriptionDocument, variables, options) as Promise<CancelSubscriptionMutation>;
-    },
     RequestAvatarUpload(variables: RequestAvatarUploadMutationVariables, options?: C): Promise<RequestAvatarUploadMutation> {
       return requester<RequestAvatarUploadMutation, RequestAvatarUploadMutationVariables>(RequestAvatarUploadDocument, variables, options) as Promise<RequestAvatarUploadMutation>;
     },
@@ -9175,6 +15338,9 @@ export function getSdk<C>(requester: Requester<C>) {
     GetMyAffiliate(variables?: GetMyAffiliateQueryVariables, options?: C): Promise<GetMyAffiliateQuery> {
       return requester<GetMyAffiliateQuery, GetMyAffiliateQueryVariables>(GetMyAffiliateDocument, variables, options) as Promise<GetMyAffiliateQuery>;
     },
+    GetAffiliateTerms(variables?: GetAffiliateTermsQueryVariables, options?: C): Promise<GetAffiliateTermsQuery> {
+      return requester<GetAffiliateTermsQuery, GetAffiliateTermsQueryVariables>(GetAffiliateTermsDocument, variables, options) as Promise<GetAffiliateTermsQuery>;
+    },
     AddAffiliateCode(variables: AddAffiliateCodeMutationVariables, options?: C): Promise<AddAffiliateCodeMutation> {
       return requester<AddAffiliateCodeMutation, AddAffiliateCodeMutationVariables>(AddAffiliateCodeDocument, variables, options) as Promise<AddAffiliateCodeMutation>;
     },
@@ -9195,6 +15361,12 @@ export function getSdk<C>(requester: Requester<C>) {
     },
     GetUserAssets(variables?: GetUserAssetsQueryVariables, options?: C): Promise<GetUserAssetsQuery> {
       return requester<GetUserAssetsQuery, GetUserAssetsQueryVariables>(GetUserAssetsDocument, variables, options) as Promise<GetUserAssetsQuery>;
+    },
+    GetAssetTags(variables: GetAssetTagsQueryVariables, options?: C): Promise<GetAssetTagsQuery> {
+      return requester<GetAssetTagsQuery, GetAssetTagsQueryVariables>(GetAssetTagsDocument, variables, options) as Promise<GetAssetTagsQuery>;
+    },
+    GetAssetTagCounts(variables: GetAssetTagCountsQueryVariables, options?: C): Promise<GetAssetTagCountsQuery> {
+      return requester<GetAssetTagCountsQuery, GetAssetTagCountsQueryVariables>(GetAssetTagCountsDocument, variables, options) as Promise<GetAssetTagCountsQuery>;
     },
     RequestUpload(variables: RequestUploadMutationVariables, options?: C): Promise<RequestUploadMutation> {
       return requester<RequestUploadMutation, RequestUploadMutationVariables>(RequestUploadDocument, variables, options) as Promise<RequestUploadMutation>;
@@ -9232,6 +15404,171 @@ export function getSdk<C>(requester: Requester<C>) {
     UpdateAssetTags(variables: UpdateAssetTagsMutationVariables, options?: C): Promise<UpdateAssetTagsMutation> {
       return requester<UpdateAssetTagsMutation, UpdateAssetTagsMutationVariables>(UpdateAssetTagsDocument, variables, options) as Promise<UpdateAssetTagsMutation>;
     },
+    GetConversations(variables: GetConversationsQueryVariables, options?: C): Promise<GetConversationsQuery> {
+      return requester<GetConversationsQuery, GetConversationsQueryVariables>(GetConversationsDocument, variables, options) as Promise<GetConversationsQuery>;
+    },
+    WatchConversationList(variables: WatchConversationListSubscriptionVariables, options?: C): AsyncIterable<WatchConversationListSubscription> {
+      return requester<WatchConversationListSubscription, WatchConversationListSubscriptionVariables>(WatchConversationListDocument, variables, options) as AsyncIterable<WatchConversationListSubscription>;
+    },
+    GetConversation(variables: GetConversationQueryVariables, options?: C): Promise<GetConversationQuery> {
+      return requester<GetConversationQuery, GetConversationQueryVariables>(GetConversationDocument, variables, options) as Promise<GetConversationQuery>;
+    },
+    WatchConversation(variables: WatchConversationSubscriptionVariables, options?: C): AsyncIterable<WatchConversationSubscription> {
+      return requester<WatchConversationSubscription, WatchConversationSubscriptionVariables>(WatchConversationDocument, variables, options) as AsyncIterable<WatchConversationSubscription>;
+    },
+    GetMessages(variables: GetMessagesQueryVariables, options?: C): Promise<GetMessagesQuery> {
+      return requester<GetMessagesQuery, GetMessagesQueryVariables>(GetMessagesDocument, variables, options) as Promise<GetMessagesQuery>;
+    },
+    GetChatFileMessages(variables: GetChatFileMessagesQueryVariables, options?: C): Promise<GetChatFileMessagesQuery> {
+      return requester<GetChatFileMessagesQuery, GetChatFileMessagesQueryVariables>(GetChatFileMessagesDocument, variables, options) as Promise<GetChatFileMessagesQuery>;
+    },
+    WatchMessages(variables: WatchMessagesSubscriptionVariables, options?: C): AsyncIterable<WatchMessagesSubscription> {
+      return requester<WatchMessagesSubscription, WatchMessagesSubscriptionVariables>(WatchMessagesDocument, variables, options) as AsyncIterable<WatchMessagesSubscription>;
+    },
+    WatchChatPlans(variables: WatchChatPlansSubscriptionVariables, options?: C): AsyncIterable<WatchChatPlansSubscription> {
+      return requester<WatchChatPlansSubscription, WatchChatPlansSubscriptionVariables>(WatchChatPlansDocument, variables, options) as AsyncIterable<WatchChatPlansSubscription>;
+    },
+    AssistantAnswerSchedule(variables: AssistantAnswerScheduleMutationVariables, options?: C): Promise<AssistantAnswerScheduleMutation> {
+      return requester<AssistantAnswerScheduleMutation, AssistantAnswerScheduleMutationVariables>(AssistantAnswerScheduleDocument, variables, options) as Promise<AssistantAnswerScheduleMutation>;
+    },
+    WatchScheduleReviews(variables: WatchScheduleReviewsSubscriptionVariables, options?: C): AsyncIterable<WatchScheduleReviewsSubscription> {
+      return requester<WatchScheduleReviewsSubscription, WatchScheduleReviewsSubscriptionVariables>(WatchScheduleReviewsDocument, variables, options) as AsyncIterable<WatchScheduleReviewsSubscription>;
+    },
+    WatchMessageUpdates(variables: WatchMessageUpdatesSubscriptionVariables, options?: C): AsyncIterable<WatchMessageUpdatesSubscription> {
+      return requester<WatchMessageUpdatesSubscription, WatchMessageUpdatesSubscriptionVariables>(WatchMessageUpdatesDocument, variables, options) as AsyncIterable<WatchMessageUpdatesSubscription>;
+    },
+    WatchTurnChunks(variables: WatchTurnChunksSubscriptionVariables, options?: C): AsyncIterable<WatchTurnChunksSubscription> {
+      return requester<WatchTurnChunksSubscription, WatchTurnChunksSubscriptionVariables>(WatchTurnChunksDocument, variables, options) as AsyncIterable<WatchTurnChunksSubscription>;
+    },
+    GetTurnChunks(variables: GetTurnChunksQueryVariables, options?: C): Promise<GetTurnChunksQuery> {
+      return requester<GetTurnChunksQuery, GetTurnChunksQueryVariables>(GetTurnChunksDocument, variables, options) as Promise<GetTurnChunksQuery>;
+    },
+    GetLatestTurn(variables: GetLatestTurnQueryVariables, options?: C): Promise<GetLatestTurnQuery> {
+      return requester<GetLatestTurnQuery, GetLatestTurnQueryVariables>(GetLatestTurnDocument, variables, options) as Promise<GetLatestTurnQuery>;
+    },
+    WatchLatestTurn(variables: WatchLatestTurnSubscriptionVariables, options?: C): AsyncIterable<WatchLatestTurnSubscription> {
+      return requester<WatchLatestTurnSubscription, WatchLatestTurnSubscriptionVariables>(WatchLatestTurnDocument, variables, options) as AsyncIterable<WatchLatestTurnSubscription>;
+    },
+    AssistantSendMessage(variables: AssistantSendMessageMutationVariables, options?: C): Promise<AssistantSendMessageMutation> {
+      return requester<AssistantSendMessageMutation, AssistantSendMessageMutationVariables>(AssistantSendMessageDocument, variables, options) as Promise<AssistantSendMessageMutation>;
+    },
+    AssistantCancelTurn(variables: AssistantCancelTurnMutationVariables, options?: C): Promise<AssistantCancelTurnMutation> {
+      return requester<AssistantCancelTurnMutation, AssistantCancelTurnMutationVariables>(AssistantCancelTurnDocument, variables, options) as Promise<AssistantCancelTurnMutation>;
+    },
+    AssistantAnswerPlan(variables: AssistantAnswerPlanMutationVariables, options?: C): Promise<AssistantAnswerPlanMutation> {
+      return requester<AssistantAnswerPlanMutation, AssistantAnswerPlanMutationVariables>(AssistantAnswerPlanDocument, variables, options) as Promise<AssistantAnswerPlanMutation>;
+    },
+    AssistantAnswerPlanRevision(variables: AssistantAnswerPlanRevisionMutationVariables, options?: C): Promise<AssistantAnswerPlanRevisionMutation> {
+      return requester<AssistantAnswerPlanRevisionMutation, AssistantAnswerPlanRevisionMutationVariables>(AssistantAnswerPlanRevisionDocument, variables, options) as Promise<AssistantAnswerPlanRevisionMutation>;
+    },
+    AssistantStopPlan(variables: AssistantStopPlanMutationVariables, options?: C): Promise<AssistantStopPlanMutation> {
+      return requester<AssistantStopPlanMutation, AssistantStopPlanMutationVariables>(AssistantStopPlanDocument, variables, options) as Promise<AssistantStopPlanMutation>;
+    },
+    AssistantEditCheckpoint(variables: AssistantEditCheckpointMutationVariables, options?: C): Promise<AssistantEditCheckpointMutation> {
+      return requester<AssistantEditCheckpointMutation, AssistantEditCheckpointMutationVariables>(AssistantEditCheckpointDocument, variables, options) as Promise<AssistantEditCheckpointMutation>;
+    },
+    AssistantEditOverage(variables: AssistantEditOverageMutationVariables, options?: C): Promise<AssistantEditOverageMutation> {
+      return requester<AssistantEditOverageMutation, AssistantEditOverageMutationVariables>(AssistantEditOverageDocument, variables, options) as Promise<AssistantEditOverageMutation>;
+    },
+    AssistantPatchProject(variables: AssistantPatchProjectMutationVariables, options?: C): Promise<AssistantPatchProjectMutation> {
+      return requester<AssistantPatchProjectMutation, AssistantPatchProjectMutationVariables>(AssistantPatchProjectDocument, variables, options) as Promise<AssistantPatchProjectMutation>;
+    },
+    AssistantRollbackProject(variables: AssistantRollbackProjectMutationVariables, options?: C): Promise<AssistantRollbackProjectMutation> {
+      return requester<AssistantRollbackProjectMutation, AssistantRollbackProjectMutationVariables>(AssistantRollbackProjectDocument, variables, options) as Promise<AssistantRollbackProjectMutation>;
+    },
+    AssistantChangeStepFiles(variables: AssistantChangeStepFilesMutationVariables, options?: C): Promise<AssistantChangeStepFilesMutation> {
+      return requester<AssistantChangeStepFilesMutation, AssistantChangeStepFilesMutationVariables>(AssistantChangeStepFilesDocument, variables, options) as Promise<AssistantChangeStepFilesMutation>;
+    },
+    AssistantStepModels(variables: AssistantStepModelsQueryVariables, options?: C): Promise<AssistantStepModelsQuery> {
+      return requester<AssistantStepModelsQuery, AssistantStepModelsQueryVariables>(AssistantStepModelsDocument, variables, options) as Promise<AssistantStepModelsQuery>;
+    },
+    AssistantChangeStepModel(variables: AssistantChangeStepModelMutationVariables, options?: C): Promise<AssistantChangeStepModelMutation> {
+      return requester<AssistantChangeStepModelMutation, AssistantChangeStepModelMutationVariables>(AssistantChangeStepModelDocument, variables, options) as Promise<AssistantChangeStepModelMutation>;
+    },
+    WatchChatRuns(variables: WatchChatRunsSubscriptionVariables, options?: C): AsyncIterable<WatchChatRunsSubscription> {
+      return requester<WatchChatRunsSubscription, WatchChatRunsSubscriptionVariables>(WatchChatRunsDocument, variables, options) as AsyncIterable<WatchChatRunsSubscription>;
+    },
+    GetChatRuns(variables: GetChatRunsQueryVariables, options?: C): Promise<GetChatRunsQuery> {
+      return requester<GetChatRunsQuery, GetChatRunsQueryVariables>(GetChatRunsDocument, variables, options) as Promise<GetChatRunsQuery>;
+    },
+    AssistantTranscribe(variables: AssistantTranscribeMutationVariables, options?: C): Promise<AssistantTranscribeMutation> {
+      return requester<AssistantTranscribeMutation, AssistantTranscribeMutationVariables>(AssistantTranscribeDocument, variables, options) as Promise<AssistantTranscribeMutation>;
+    },
+    RenameConversation(variables: RenameConversationMutationVariables, options?: C): Promise<RenameConversationMutation> {
+      return requester<RenameConversationMutation, RenameConversationMutationVariables>(RenameConversationDocument, variables, options) as Promise<RenameConversationMutation>;
+    },
+    ArchiveConversation(variables: ArchiveConversationMutationVariables, options?: C): Promise<ArchiveConversationMutation> {
+      return requester<ArchiveConversationMutation, ArchiveConversationMutationVariables>(ArchiveConversationDocument, variables, options) as Promise<ArchiveConversationMutation>;
+    },
+    DeleteConversation(variables: DeleteConversationMutationVariables, options?: C): Promise<DeleteConversationMutation> {
+      return requester<DeleteConversationMutation, DeleteConversationMutationVariables>(DeleteConversationDocument, variables, options) as Promise<DeleteConversationMutation>;
+    },
+    MarkConversationSeen(variables: MarkConversationSeenMutationVariables, options?: C): Promise<MarkConversationSeenMutation> {
+      return requester<MarkConversationSeenMutation, MarkConversationSeenMutationVariables>(MarkConversationSeenDocument, variables, options) as Promise<MarkConversationSeenMutation>;
+    },
+    GetAssistantSettings(variables?: GetAssistantSettingsQueryVariables, options?: C): Promise<GetAssistantSettingsQuery> {
+      return requester<GetAssistantSettingsQuery, GetAssistantSettingsQueryVariables>(GetAssistantSettingsDocument, variables, options) as Promise<GetAssistantSettingsQuery>;
+    },
+    GetHouseStyle(variables?: GetHouseStyleQueryVariables, options?: C): Promise<GetHouseStyleQuery> {
+      return requester<GetHouseStyleQuery, GetHouseStyleQueryVariables>(GetHouseStyleDocument, variables, options) as Promise<GetHouseStyleQuery>;
+    },
+    SaveAssistantLimits(variables: SaveAssistantLimitsMutationVariables, options?: C): Promise<SaveAssistantLimitsMutation> {
+      return requester<SaveAssistantLimitsMutation, SaveAssistantLimitsMutationVariables>(SaveAssistantLimitsDocument, variables, options) as Promise<SaveAssistantLimitsMutation>;
+    },
+    SetAssistantMemory(variables: SetAssistantMemoryMutationVariables, options?: C): Promise<SetAssistantMemoryMutation> {
+      return requester<SetAssistantMemoryMutation, SetAssistantMemoryMutationVariables>(SetAssistantMemoryDocument, variables, options) as Promise<SetAssistantMemoryMutation>;
+    },
+    ForgetFact(variables: ForgetFactMutationVariables, options?: C): Promise<ForgetFactMutation> {
+      return requester<ForgetFactMutation, ForgetFactMutationVariables>(ForgetFactDocument, variables, options) as Promise<ForgetFactMutation>;
+    },
+    UndoSavedFact(variables: UndoSavedFactMutationVariables, options?: C): Promise<UndoSavedFactMutation> {
+      return requester<UndoSavedFactMutation, UndoSavedFactMutationVariables>(UndoSavedFactDocument, variables, options) as Promise<UndoSavedFactMutation>;
+    },
+    GetAssistantSchedules(variables?: GetAssistantSchedulesQueryVariables, options?: C): Promise<GetAssistantSchedulesQuery> {
+      return requester<GetAssistantSchedulesQuery, GetAssistantSchedulesQueryVariables>(GetAssistantSchedulesDocument, variables, options) as Promise<GetAssistantSchedulesQuery>;
+    },
+    GetAssistantScheduleOfChat(variables: GetAssistantScheduleOfChatQueryVariables, options?: C): Promise<GetAssistantScheduleOfChatQuery> {
+      return requester<GetAssistantScheduleOfChatQuery, GetAssistantScheduleOfChatQueryVariables>(GetAssistantScheduleOfChatDocument, variables, options) as Promise<GetAssistantScheduleOfChatQuery>;
+    },
+    AssistantSaveSchedule(variables: AssistantSaveScheduleMutationVariables, options?: C): Promise<AssistantSaveScheduleMutation> {
+      return requester<AssistantSaveScheduleMutation, AssistantSaveScheduleMutationVariables>(AssistantSaveScheduleDocument, variables, options) as Promise<AssistantSaveScheduleMutation>;
+    },
+    AssistantPauseSchedule(variables: AssistantPauseScheduleMutationVariables, options?: C): Promise<AssistantPauseScheduleMutation> {
+      return requester<AssistantPauseScheduleMutation, AssistantPauseScheduleMutationVariables>(AssistantPauseScheduleDocument, variables, options) as Promise<AssistantPauseScheduleMutation>;
+    },
+    AssistantSetScheduleStatus(variables: AssistantSetScheduleStatusMutationVariables, options?: C): Promise<AssistantSetScheduleStatusMutation> {
+      return requester<AssistantSetScheduleStatusMutation, AssistantSetScheduleStatusMutationVariables>(AssistantSetScheduleStatusDocument, variables, options) as Promise<AssistantSetScheduleStatusMutation>;
+    },
+    AssistantDeleteSchedule(variables: AssistantDeleteScheduleMutationVariables, options?: C): Promise<AssistantDeleteScheduleMutation> {
+      return requester<AssistantDeleteScheduleMutation, AssistantDeleteScheduleMutationVariables>(AssistantDeleteScheduleDocument, variables, options) as Promise<AssistantDeleteScheduleMutation>;
+    },
+    AssistantRunSchedule(variables: AssistantRunScheduleMutationVariables, options?: C): Promise<AssistantRunScheduleMutation> {
+      return requester<AssistantRunScheduleMutation, AssistantRunScheduleMutationVariables>(AssistantRunScheduleDocument, variables, options) as Promise<AssistantRunScheduleMutation>;
+    },
+    ForgetAllFacts(variables?: ForgetAllFactsMutationVariables, options?: C): Promise<ForgetAllFactsMutation> {
+      return requester<ForgetAllFactsMutation, ForgetAllFactsMutationVariables>(ForgetAllFactsDocument, variables, options) as Promise<ForgetAllFactsMutation>;
+    },
+    GetSavedFacts(variables: GetSavedFactsQueryVariables, options?: C): Promise<GetSavedFactsQuery> {
+      return requester<GetSavedFactsQuery, GetSavedFactsQueryVariables>(GetSavedFactsDocument, variables, options) as Promise<GetSavedFactsQuery>;
+    },
+    GetMessageRatings(variables: GetMessageRatingsQueryVariables, options?: C): Promise<GetMessageRatingsQuery> {
+      return requester<GetMessageRatingsQuery, GetMessageRatingsQueryVariables>(GetMessageRatingsDocument, variables, options) as Promise<GetMessageRatingsQuery>;
+    },
+    RateMessage(variables: RateMessageMutationVariables, options?: C): Promise<RateMessageMutation> {
+      return requester<RateMessageMutation, RateMessageMutationVariables>(RateMessageDocument, variables, options) as Promise<RateMessageMutation>;
+    },
+    ClearMessageRating(variables: ClearMessageRatingMutationVariables, options?: C): Promise<ClearMessageRatingMutation> {
+      return requester<ClearMessageRatingMutation, ClearMessageRatingMutationVariables>(ClearMessageRatingDocument, variables, options) as Promise<ClearMessageRatingMutation>;
+    },
+    GetChatProjects(variables: GetChatProjectsQueryVariables, options?: C): Promise<GetChatProjectsQuery> {
+      return requester<GetChatProjectsQuery, GetChatProjectsQueryVariables>(GetChatProjectsDocument, variables, options) as Promise<GetChatProjectsQuery>;
+    },
+    GetProject(variables: GetProjectQueryVariables, options?: C): Promise<GetProjectQuery> {
+      return requester<GetProjectQuery, GetProjectQueryVariables>(GetProjectDocument, variables, options) as Promise<GetProjectQuery>;
+    },
+    DeleteProject(variables: DeleteProjectMutationVariables, options?: C): Promise<DeleteProjectMutation> {
+      return requester<DeleteProjectMutation, DeleteProjectMutationVariables>(DeleteProjectDocument, variables, options) as Promise<DeleteProjectMutation>;
+    },
     Login(variables: LoginMutationVariables, options?: C): Promise<LoginMutation> {
       return requester<LoginMutation, LoginMutationVariables>(LoginDocument, variables, options) as Promise<LoginMutation>;
     },
@@ -9259,6 +15596,18 @@ export function getSdk<C>(requester: Requester<C>) {
     ResetPassword(variables: ResetPasswordMutationVariables, options?: C): Promise<ResetPasswordMutation> {
       return requester<ResetPasswordMutation, ResetPasswordMutationVariables>(ResetPasswordDocument, variables, options) as Promise<ResetPasswordMutation>;
     },
+    GetCreditPacks(variables?: GetCreditPacksQueryVariables, options?: C): Promise<GetCreditPacksQuery> {
+      return requester<GetCreditPacksQuery, GetCreditPacksQueryVariables>(GetCreditPacksDocument, variables, options) as Promise<GetCreditPacksQuery>;
+    },
+    GetStorageTiers(variables?: GetStorageTiersQueryVariables, options?: C): Promise<GetStorageTiersQuery> {
+      return requester<GetStorageTiersQuery, GetStorageTiersQueryVariables>(GetStorageTiersDocument, variables, options) as Promise<GetStorageTiersQuery>;
+    },
+    GetWelcomeGrant(variables?: GetWelcomeGrantQueryVariables, options?: C): Promise<GetWelcomeGrantQuery> {
+      return requester<GetWelcomeGrantQuery, GetWelcomeGrantQueryVariables>(GetWelcomeGrantDocument, variables, options) as Promise<GetWelcomeGrantQuery>;
+    },
+    GetLocalizedPrices(variables: GetLocalizedPricesQueryVariables, options?: C): Promise<GetLocalizedPricesQuery> {
+      return requester<GetLocalizedPricesQuery, GetLocalizedPricesQueryVariables>(GetLocalizedPricesDocument, variables, options) as Promise<GetLocalizedPricesQuery>;
+    },
     GetCreditBalance(variables?: GetCreditBalanceQueryVariables, options?: C): Promise<GetCreditBalanceQuery> {
       return requester<GetCreditBalanceQuery, GetCreditBalanceQueryVariables>(GetCreditBalanceDocument, variables, options) as Promise<GetCreditBalanceQuery>;
     },
@@ -9268,8 +15617,8 @@ export function getSdk<C>(requester: Requester<C>) {
     CreatePayment(variables: CreatePaymentMutationVariables, options?: C): Promise<CreatePaymentMutation> {
       return requester<CreatePaymentMutation, CreatePaymentMutationVariables>(CreatePaymentDocument, variables, options) as Promise<CreatePaymentMutation>;
     },
-    GetUserSubscriptionCredits(variables?: GetUserSubscriptionCreditsQueryVariables, options?: C): Promise<GetUserSubscriptionCreditsQuery> {
-      return requester<GetUserSubscriptionCreditsQuery, GetUserSubscriptionCreditsQueryVariables>(GetUserSubscriptionCreditsDocument, variables, options) as Promise<GetUserSubscriptionCreditsQuery>;
+    GetExpiringCredits(variables?: GetExpiringCreditsQueryVariables, options?: C): Promise<GetExpiringCreditsQuery> {
+      return requester<GetExpiringCreditsQuery, GetExpiringCreditsQueryVariables>(GetExpiringCreditsDocument, variables, options) as Promise<GetExpiringCreditsQuery>;
     },
     GetCryptoPaymentCurrencies(variables: GetCryptoPaymentCurrenciesQueryVariables, options?: C): Promise<GetCryptoPaymentCurrenciesQuery> {
       return requester<GetCryptoPaymentCurrenciesQuery, GetCryptoPaymentCurrenciesQueryVariables>(GetCryptoPaymentCurrenciesDocument, variables, options) as Promise<GetCryptoPaymentCurrenciesQuery>;
@@ -9279,6 +15628,9 @@ export function getSdk<C>(requester: Requester<C>) {
     },
     GetPayments(variables?: GetPaymentsQueryVariables, options?: C): Promise<GetPaymentsQuery> {
       return requester<GetPaymentsQuery, GetPaymentsQueryVariables>(GetPaymentsDocument, variables, options) as Promise<GetPaymentsQuery>;
+    },
+    ProviderTerms(variables?: ProviderTermsQueryVariables, options?: C): Promise<ProviderTermsQuery> {
+      return requester<ProviderTermsQuery, ProviderTermsQueryVariables>(ProviderTermsDocument, variables, options) as Promise<ProviderTermsQuery>;
     },
     Models(variables?: ModelsQueryVariables, options?: C): Promise<ModelsQuery> {
       return requester<ModelsQuery, ModelsQueryVariables>(ModelsDocument, variables, options) as Promise<ModelsQuery>;
@@ -9297,6 +15649,9 @@ export function getSdk<C>(requester: Requester<C>) {
     },
     GetPipelines(variables?: GetPipelinesQueryVariables, options?: C): Promise<GetPipelinesQuery> {
       return requester<GetPipelinesQuery, GetPipelinesQueryVariables>(GetPipelinesDocument, variables, options) as Promise<GetPipelinesQuery>;
+    },
+    GetPipelineSlugAliases(variables?: GetPipelineSlugAliasesQueryVariables, options?: C): Promise<GetPipelineSlugAliasesQuery> {
+      return requester<GetPipelineSlugAliasesQuery, GetPipelineSlugAliasesQueryVariables>(GetPipelineSlugAliasesDocument, variables, options) as Promise<GetPipelineSlugAliasesQuery>;
     },
     GetPipelinesList(variables?: GetPipelinesListQueryVariables, options?: C): Promise<GetPipelinesListQuery> {
       return requester<GetPipelinesListQuery, GetPipelinesListQueryVariables>(GetPipelinesListDocument, variables, options) as Promise<GetPipelinesListQuery>;
@@ -9319,14 +15674,23 @@ export function getSdk<C>(requester: Requester<C>) {
     RunPipeline(variables: RunPipelineMutationVariables, options?: C): Promise<RunPipelineMutation> {
       return requester<RunPipelineMutation, RunPipelineMutationVariables>(RunPipelineDocument, variables, options) as Promise<RunPipelineMutation>;
     },
+    ImprovePrompt(variables: ImprovePromptMutationVariables, options?: C): Promise<ImprovePromptMutation> {
+      return requester<ImprovePromptMutation, ImprovePromptMutationVariables>(ImprovePromptDocument, variables, options) as Promise<ImprovePromptMutation>;
+    },
     CancelPipelineRun(variables: CancelPipelineRunMutationVariables, options?: C): Promise<CancelPipelineRunMutation> {
       return requester<CancelPipelineRunMutation, CancelPipelineRunMutationVariables>(CancelPipelineRunDocument, variables, options) as Promise<CancelPipelineRunMutation>;
     },
     GetPipelineRun(variables: GetPipelineRunQueryVariables, options?: C): Promise<GetPipelineRunQuery> {
       return requester<GetPipelineRunQuery, GetPipelineRunQueryVariables>(GetPipelineRunDocument, variables, options) as Promise<GetPipelineRunQuery>;
     },
+    GetDashboardRun(variables: GetDashboardRunQueryVariables, options?: C): Promise<GetDashboardRunQuery> {
+      return requester<GetDashboardRunQuery, GetDashboardRunQueryVariables>(GetDashboardRunDocument, variables, options) as Promise<GetDashboardRunQuery>;
+    },
     GetPipelineRuns(variables?: GetPipelineRunsQueryVariables, options?: C): Promise<GetPipelineRunsQuery> {
       return requester<GetPipelineRunsQuery, GetPipelineRunsQueryVariables>(GetPipelineRunsDocument, variables, options) as Promise<GetPipelineRunsQuery>;
+    },
+    GetDashboardRuns(variables?: GetDashboardRunsQueryVariables, options?: C): Promise<GetDashboardRunsQuery> {
+      return requester<GetDashboardRunsQuery, GetDashboardRunsQueryVariables>(GetDashboardRunsDocument, variables, options) as Promise<GetDashboardRunsQuery>;
     },
     GetPipelineRunsBySlug(variables: GetPipelineRunsBySlugQueryVariables, options?: C): Promise<GetPipelineRunsBySlugQuery> {
       return requester<GetPipelineRunsBySlugQuery, GetPipelineRunsBySlugQueryVariables>(GetPipelineRunsBySlugDocument, variables, options) as Promise<GetPipelineRunsBySlugQuery>;
@@ -9340,26 +15704,32 @@ export function getSdk<C>(requester: Requester<C>) {
     GetDispatchBlocks(variables?: GetDispatchBlocksQueryVariables, options?: C): Promise<GetDispatchBlocksQuery> {
       return requester<GetDispatchBlocksQuery, GetDispatchBlocksQueryVariables>(GetDispatchBlocksDocument, variables, options) as Promise<GetDispatchBlocksQuery>;
     },
-    GetPlans(variables?: GetPlansQueryVariables, options?: C): Promise<GetPlansQuery> {
-      return requester<GetPlansQuery, GetPlansQueryVariables>(GetPlansDocument, variables, options) as Promise<GetPlansQuery>;
+    GetShare(variables: GetShareQueryVariables, options?: C): Promise<GetShareQuery> {
+      return requester<GetShareQuery, GetShareQueryVariables>(GetShareDocument, variables, options) as Promise<GetShareQuery>;
     },
-    GetCreditPacks(variables?: GetCreditPacksQueryVariables, options?: C): Promise<GetCreditPacksQuery> {
-      return requester<GetCreditPacksQuery, GetCreditPacksQueryVariables>(GetCreditPacksDocument, variables, options) as Promise<GetCreditPacksQuery>;
+    OfficialShares(variables?: OfficialSharesQueryVariables, options?: C): Promise<OfficialSharesQuery> {
+      return requester<OfficialSharesQuery, OfficialSharesQueryVariables>(OfficialSharesDocument, variables, options) as Promise<OfficialSharesQuery>;
     },
-    GetLocalizedPrices(variables: GetLocalizedPricesQueryVariables, options?: C): Promise<GetLocalizedPricesQuery> {
-      return requester<GetLocalizedPricesQuery, GetLocalizedPricesQueryVariables>(GetLocalizedPricesDocument, variables, options) as Promise<GetLocalizedPricesQuery>;
+    GetMyStyleKits(variables?: GetMyStyleKitsQueryVariables, options?: C): Promise<GetMyStyleKitsQuery> {
+      return requester<GetMyStyleKitsQuery, GetMyStyleKitsQueryVariables>(GetMyStyleKitsDocument, variables, options) as Promise<GetMyStyleKitsQuery>;
     },
-    GetSubscription(variables?: GetSubscriptionQueryVariables, options?: C): Promise<GetSubscriptionQuery> {
-      return requester<GetSubscriptionQuery, GetSubscriptionQueryVariables>(GetSubscriptionDocument, variables, options) as Promise<GetSubscriptionQuery>;
+    GetAvailableStyleKits(variables?: GetAvailableStyleKitsQueryVariables, options?: C): Promise<GetAvailableStyleKitsQuery> {
+      return requester<GetAvailableStyleKitsQuery, GetAvailableStyleKitsQueryVariables>(GetAvailableStyleKitsDocument, variables, options) as Promise<GetAvailableStyleKitsQuery>;
     },
-    GetPendingSubscriptionPlanChange(variables?: GetPendingSubscriptionPlanChangeQueryVariables, options?: C): Promise<GetPendingSubscriptionPlanChangeQuery> {
-      return requester<GetPendingSubscriptionPlanChangeQuery, GetPendingSubscriptionPlanChangeQueryVariables>(GetPendingSubscriptionPlanChangeDocument, variables, options) as Promise<GetPendingSubscriptionPlanChangeQuery>;
+    GetBuiltinStylePresets(variables?: GetBuiltinStylePresetsQueryVariables, options?: C): Promise<GetBuiltinStylePresetsQuery> {
+      return requester<GetBuiltinStylePresetsQuery, GetBuiltinStylePresetsQueryVariables>(GetBuiltinStylePresetsDocument, variables, options) as Promise<GetBuiltinStylePresetsQuery>;
     },
-    ScheduleSubscriptionPlanChange(variables: ScheduleSubscriptionPlanChangeMutationVariables, options?: C): Promise<ScheduleSubscriptionPlanChangeMutation> {
-      return requester<ScheduleSubscriptionPlanChangeMutation, ScheduleSubscriptionPlanChangeMutationVariables>(ScheduleSubscriptionPlanChangeDocument, variables, options) as Promise<ScheduleSubscriptionPlanChangeMutation>;
+    GetStyleKitById(variables: GetStyleKitByIdQueryVariables, options?: C): Promise<GetStyleKitByIdQuery> {
+      return requester<GetStyleKitByIdQuery, GetStyleKitByIdQueryVariables>(GetStyleKitByIdDocument, variables, options) as Promise<GetStyleKitByIdQuery>;
     },
-    CancelSubscriptionPlanChange(variables?: CancelSubscriptionPlanChangeMutationVariables, options?: C): Promise<CancelSubscriptionPlanChangeMutation> {
-      return requester<CancelSubscriptionPlanChangeMutation, CancelSubscriptionPlanChangeMutationVariables>(CancelSubscriptionPlanChangeDocument, variables, options) as Promise<CancelSubscriptionPlanChangeMutation>;
+    CreateStyleKit(variables: CreateStyleKitMutationVariables, options?: C): Promise<CreateStyleKitMutation> {
+      return requester<CreateStyleKitMutation, CreateStyleKitMutationVariables>(CreateStyleKitDocument, variables, options) as Promise<CreateStyleKitMutation>;
+    },
+    UpdateStyleKit(variables: UpdateStyleKitMutationVariables, options?: C): Promise<UpdateStyleKitMutation> {
+      return requester<UpdateStyleKitMutation, UpdateStyleKitMutationVariables>(UpdateStyleKitDocument, variables, options) as Promise<UpdateStyleKitMutation>;
+    },
+    DeleteStyleKit(variables: DeleteStyleKitMutationVariables, options?: C): Promise<DeleteStyleKitMutation> {
+      return requester<DeleteStyleKitMutation, DeleteStyleKitMutationVariables>(DeleteStyleKitDocument, variables, options) as Promise<DeleteStyleKitMutation>;
     },
     WatchPipelineRun(variables: WatchPipelineRunSubscriptionVariables, options?: C): AsyncIterable<WatchPipelineRunSubscription> {
       return requester<WatchPipelineRunSubscription, WatchPipelineRunSubscriptionVariables>(WatchPipelineRunDocument, variables, options) as AsyncIterable<WatchPipelineRunSubscription>;

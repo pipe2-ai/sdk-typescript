@@ -47,14 +47,25 @@ export function createClient(
     );
 
     if (isSubscription) {
-      // Return an async iterable for subscriptions
-      const ws = getWsClient();
-      return (async function* () {
-        const iterator = ws.iterate<R>({ query, variables: vars as Record<string, unknown> });
-        for await (const result of iterator) {
-          if (result.data) yield result.data;
-        }
-      })() as AsyncIterable<R>;
+      return {
+        [Symbol.asyncIterator]() {
+          const iterator = getWsClient().iterate<R>({ query, variables: vars as Record<string, unknown> });
+          return {
+            async next() {
+              for (;;) {
+                const result = await iterator.next();
+                if (result.done) return { done: true, value: undefined };
+                if (result.value.data) return { done: false, value: result.value.data };
+              }
+            },
+            async return() {
+              // Dispose even if next() is waiting for an idle subscription.
+              await iterator.return?.();
+              return { done: true, value: undefined };
+            },
+          };
+        },
+      } as AsyncIterable<R>;
     }
 
     // Regular HTTP request for queries and mutations
