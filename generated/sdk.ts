@@ -235,10 +235,9 @@ export type Affiliate_Codes_Updates = {
   where: Affiliate_Codes_Bool_Exp;
 };
 
-/** The terms of the affiliate program. The row standard holds the rate every affiliate earns unless an admin gives them one of their own. */
+/** columns and relationships of "affiliate_terms" */
 export type Affiliate_Terms = {
   __typename?: 'affiliate_terms';
-  /** The share of the price of every pack a referred person buys, in percent. */
   commission_percent: Scalars['Int']['output'];
   slug: Scalars['String']['output'];
 };
@@ -276,7 +275,6 @@ export type Affiliate_Terms_Stream_Cursor_Input = {
 
 /** Initial value of the column from where the streaming should start */
 export type Affiliate_Terms_Stream_Cursor_Value_Input = {
-  /** The share of the price of every pack a referred person buys, in percent. */
   commission_percent?: InputMaybe<Scalars['Int']['input']>;
   slug?: InputMaybe<Scalars['String']['input']>;
 };
@@ -286,7 +284,7 @@ export type Affiliates = {
   __typename?: 'affiliates';
   /** An array relationship */
   codes: Array<Affiliate_Codes>;
-  /** The rate the affiliate earns, in percent of the price of every pack the people they brought buy - their own, or the standard one. */
+  /** A computed field, executes function "affiliate_commission_percent" */
   commission_percent?: Maybe<Scalars['Int']['output']>;
   created_at?: Maybe<Scalars['timestamptz']['output']>;
   id: Scalars['uuid']['output'];
@@ -487,7 +485,7 @@ export type Asset_Imports_Updates = {
   where: Asset_Imports_Bool_Exp;
 };
 
-/** The number of assets that carry each tag, per media type. */
+/** columns and relationships of "asset_tag_counts" */
 export type Asset_Tag_Counts = {
   __typename?: 'asset_tag_counts';
   asset_count?: Maybe<Scalars['Int']['output']>;
@@ -631,7 +629,7 @@ export type Asset_Tag_Counts_Variance_Fields = {
   asset_count?: Maybe<Scalars['Float']['output']>;
 };
 
-/** Tags attached to assets, searchable and filterable by media type. */
+/** columns and relationships of "asset_tags" */
 export type Asset_Tags = {
   __typename?: 'asset_tags';
   asset_id?: Maybe<Scalars['uuid']['output']>;
@@ -2293,11 +2291,10 @@ export type Conversations_Variance_Fields = {
   files?: Maybe<Scalars['bigint']['output']>;
 };
 
-/** ISO 3166-1 alpha-2, plus a literal '*' row meaning "any country". */
+/** columns and relationships of "countries" */
 export type Countries = {
   __typename?: 'countries';
   code: Scalars['String']['output'];
-  /** ISO-4217 code of the country's current legal tender (CLDR currencyData). DISPLAY ONLY — every rail still settles in USD, so this never touches the amount charged. */
   currency?: Maybe<Scalars['String']['output']>;
   name: Scalars['String']['output'];
 };
@@ -2340,7 +2337,6 @@ export type Countries_Stream_Cursor_Input = {
 /** Initial value of the column from where the streaming should start */
 export type Countries_Stream_Cursor_Value_Input = {
   code?: InputMaybe<Scalars['String']['input']>;
-  /** ISO-4217 code of the country's current legal tender (CLDR currencyData). DISPLAY ONLY — every rail still settles in USD, so this never touches the amount charged. */
   currency?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
 };
@@ -3048,7 +3044,7 @@ export type Executions_Visibility = {
   workflow_type_name: Scalars['String']['output'];
 };
 
-/** Daily USD reference rates used to calculate localized product prices. */
+/** columns and relationships of "fx_rates" */
 export type Fx_Rates = {
   __typename?: 'fx_rates';
   currency: Scalars['String']['output'];
@@ -3208,7 +3204,7 @@ export type Locales_Stream_Cursor_Value_Input = {
   sort_order?: InputMaybe<Scalars['Int']['input']>;
 };
 
-/** Indicative local display prices for the current public credit packs. Provider quotes remain authoritative for settlement. */
+/** columns and relationships of "localized_product_prices" */
 export type Localized_Product_Prices = {
   __typename?: 'localized_product_prices';
   converted_price?: Maybe<Scalars['numeric']['output']>;
@@ -4010,7 +4006,6 @@ export type Models = {
   /** An object relationship */
   provider_info: Providers;
   public_name?: Maybe<Scalars['String']['output']>;
-  /** Pipe2 editorial output-quality score. NULL means not yet assessed. */
   quality_score?: Maybe<Scalars['smallint']['output']>;
   slug: Scalars['String']['output'];
   sort_order: Scalars['Int']['output'];
@@ -4160,7 +4155,6 @@ export type Models_Stream_Cursor_Value_Input = {
   poster_url?: InputMaybe<Scalars['String']['input']>;
   provider?: InputMaybe<Scalars['String']['input']>;
   public_name?: InputMaybe<Scalars['String']['input']>;
-  /** Pipe2 editorial output-quality score. NULL means not yet assessed. */
   quality_score?: InputMaybe<Scalars['smallint']['input']>;
   slug?: InputMaybe<Scalars['String']['input']>;
   sort_order?: InputMaybe<Scalars['Int']['input']>;
@@ -4194,9 +4188,9 @@ export type Mutation_Root = {
   assistant_change_step_files: Assistant_Change_Step_Files_Output;
   /** Switch the model of one pending plan step (and its batch group), re-quote affected steps, and re-seal the plan without calling an LLM. */
   assistant_change_step_model: Assistant_Change_Step_Model_Output;
-  /** Approve or decline a high-cost edit storyboard checkpoint in chat to resume or stop EditAgentWorkflow. */
+  /** Approve or decline a high-cost edit storyboard checkpoint in chat to resume or stop the edit. */
   assistant_edit_checkpoint: Assistant_Edit_Checkpoint_Output;
-  /** Approve or decline additional credits requested mid-edit by EditAgentWorkflow. */
+  /** Approve or decline additional credits requested mid-edit. */
   assistant_edit_overage: Assistant_Edit_Overage_Output;
   /** Apply deterministic virtual-timeline patch operations directly to a project without an LLM round-trip. */
   assistant_patch_project: Assistant_Patch_Project_Output;
@@ -4290,10 +4284,8 @@ export type Mutation_Root = {
   insert_style_kits_one?: Maybe<Style_Kits>;
   /** Sign in with email and password */
   login: Auth_Result;
-  /** Revoke all Kratos sessions for the current user */
+  /** Sign out and revoke active sessions for the current user */
   logout: Logout_Output;
-  /** Create an account with email and password */
-  register: Auth_Result;
   /** Send an email link to confirm account deletion. No changes are made until the link is clicked. */
   request_account_deletion: Request_Account_Deletion_Output;
   /** Request an upload URL for a profile picture */
@@ -4368,6 +4360,10 @@ export type Mutation_Root = {
   update_style_kits_by_pk?: Maybe<Style_Kits>;
   /** update multiples rows of table: "style_kits" */
   update_style_kits_many?: Maybe<Array<Maybe<Style_Kits_Mutation_Response>>>;
+  /** update data of the table: "users" */
+  update_users?: Maybe<Users_Mutation_Response>;
+  /** update multiples rows of table: "users" */
+  update_users_many?: Maybe<Array<Maybe<Users_Mutation_Response>>>;
 };
 
 
@@ -4760,15 +4756,6 @@ export type Mutation_RootLoginArgs = {
 
 
 /** mutation root */
-export type Mutation_RootRegisterArgs = {
-  email: Scalars['String']['input'];
-  name: Scalars['String']['input'];
-  password: Scalars['String']['input'];
-  referral_code?: InputMaybe<Scalars['String']['input']>;
-};
-
-
-/** mutation root */
 export type Mutation_RootRequest_Avatar_UploadArgs = {
   content_type: Scalars['String']['input'];
   filename: Scalars['String']['input'];
@@ -5022,6 +5009,19 @@ export type Mutation_RootUpdate_Style_Kits_ManyArgs = {
   updates: Array<Style_Kits_Updates>;
 };
 
+
+/** mutation root */
+export type Mutation_RootUpdate_UsersArgs = {
+  _set?: InputMaybe<Users_Set_Input>;
+  where: Users_Bool_Exp;
+};
+
+
+/** mutation root */
+export type Mutation_RootUpdate_Users_ManyArgs = {
+  updates: Array<Users_Updates>;
+};
+
 /** columns and relationships of "notifications" */
 export type Notifications = {
   __typename?: 'notifications';
@@ -5204,6 +5204,8 @@ export type Payment_Output = {
   amount: Scalars['String']['output'];
   amount_paid_usdt?: Maybe<Scalars['Float']['output']>;
   asset?: Maybe<Scalars['String']['output']>;
+  /** Bonus credits a sale adds to this order on top of credits, at no extra cost. 0 or null when the order earns none. */
+  bonus_credits?: Maybe<Scalars['Int']['output']>;
   confirmations?: Maybe<Scalars['Int']['output']>;
   created_at?: Maybe<Scalars['String']['output']>;
   credits: Scalars['Float']['output'];
@@ -5308,7 +5310,6 @@ export type Payment_Providers = {
   __typename?: 'payment_providers';
   description?: Maybe<Scalars['String']['output']>;
   enabled: Scalars['Boolean']['output'];
-  /** Signed basis points applied to the base price: -300 = 3% discount, 1500 = 15% surcharge. */
   fee_bps: Scalars['Int']['output'];
   kind: Scalars['String']['output'];
   label: Scalars['String']['output'];
@@ -5376,7 +5377,6 @@ export type Payment_Providers_Stream_Cursor_Input = {
 export type Payment_Providers_Stream_Cursor_Value_Input = {
   description?: InputMaybe<Scalars['String']['input']>;
   enabled?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Signed basis points applied to the base price: -300 = 3% discount, 1500 = 15% surcharge. */
   fee_bps?: InputMaybe<Scalars['Int']['input']>;
   kind?: InputMaybe<Scalars['String']['input']>;
   label?: InputMaybe<Scalars['String']['input']>;
@@ -5976,14 +5976,14 @@ export type Pipeline_Runs = {
   error_message?: Maybe<Scalars['String']['output']>;
   id: Scalars['uuid']['output'];
   input: Scalars['jsonb']['output'];
-  /** Whether a run is of an internal pipeline: a step of a chat, which the chat shows, and no run of the person's own. */
+  /** A computed field, executes function "pipeline_run_internal" */
   internal?: Maybe<Scalars['Boolean']['output']>;
   output?: Maybe<Scalars['jsonb']['output']>;
   parent_run_id?: Maybe<Scalars['uuid']['output']>;
   /** An object relationship */
   pipeline: Pipelines;
   pipeline_id: Scalars['uuid']['output'];
-  /** The name of the pipeline a run ran, also after it left the catalogue; null for an internal pipeline. */
+  /** A computed field, executes function "pipeline_run_pipeline_name" */
   pipeline_name?: Maybe<Scalars['String']['output']>;
   plan_message_id?: Maybe<Scalars['uuid']['output']>;
   plan_step?: Maybe<Scalars['String']['output']>;
@@ -6110,7 +6110,7 @@ export type Pipeline_Runs_Max_Fields = {
   id?: Maybe<Scalars['uuid']['output']>;
   parent_run_id?: Maybe<Scalars['uuid']['output']>;
   pipeline_id?: Maybe<Scalars['uuid']['output']>;
-  /** The name of the pipeline a run ran, also after it left the catalogue; null for an internal pipeline. */
+  /** A computed field, executes function "pipeline_run_pipeline_name" */
   pipeline_name?: Maybe<Scalars['String']['output']>;
   plan_message_id?: Maybe<Scalars['uuid']['output']>;
   plan_step?: Maybe<Scalars['String']['output']>;
@@ -6134,7 +6134,7 @@ export type Pipeline_Runs_Min_Fields = {
   id?: Maybe<Scalars['uuid']['output']>;
   parent_run_id?: Maybe<Scalars['uuid']['output']>;
   pipeline_id?: Maybe<Scalars['uuid']['output']>;
-  /** The name of the pipeline a run ran, also after it left the catalogue; null for an internal pipeline. */
+  /** A computed field, executes function "pipeline_run_pipeline_name" */
   pipeline_name?: Maybe<Scalars['String']['output']>;
   plan_message_id?: Maybe<Scalars['uuid']['output']>;
   plan_step?: Maybe<Scalars['String']['output']>;
@@ -6521,7 +6521,6 @@ export type Pipelines = {
   cancellable: Scalars['Boolean']['output'];
   category: Scalars['String']['output'];
   description?: Maybe<Scalars['String']['output']>;
-  /** Structured metadata for AI orchestrators: best_for, avoid_for, limitations, output_characteristics, composability, quality_tips */
   hints: Scalars['jsonb']['output'];
   icon_url?: Maybe<Scalars['String']['output']>;
   id: Scalars['uuid']['output'];
@@ -6828,7 +6827,6 @@ export type Pipelines_Stream_Cursor_Value_Input = {
   cancellable?: InputMaybe<Scalars['Boolean']['input']>;
   category?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
-  /** Structured metadata for AI orchestrators: best_for, avoid_for, limitations, output_characteristics, composability, quality_tips */
   hints?: InputMaybe<Scalars['jsonb']['input']>;
   icon_url?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
@@ -6872,7 +6870,7 @@ export type Pipelines_Variance_Fields = {
   sort_order?: Maybe<Scalars['Float']['output']>;
 };
 
-/** An editing project: what the video pipelines decided for one edit, continued run after run, and a folder of its files. */
+/** columns and relationships of "projects" */
 export type Projects = {
   __typename?: 'projects';
   /** An object relationship */
@@ -6880,15 +6878,14 @@ export type Projects = {
   chat_id?: Maybe<Scalars['uuid']['output']>;
   created_at: Scalars['timestamptz']['output'];
   id: Scalars['uuid']['output'];
-  /** What the project's folder holds; it counts toward the owner's storage. */
   size_bytes: Scalars['bigint']['output'];
   updated_at: Scalars['timestamptz']['output'];
-  /** What you read of an editing project: its sources, each section (the sound effects among them) with its version, whether it is current, a line about it and its renders, the versions it kept and its size. */
+  /** A computed field, executes function "project_view" */
   view?: Maybe<Scalars['jsonb']['output']>;
 };
 
 
-/** An editing project: what the video pipelines decided for one edit, continued run after run, and a folder of its files. */
+/** columns and relationships of "projects" */
 export type ProjectsViewArgs = {
   path?: InputMaybe<Scalars['String']['input']>;
 };
@@ -6926,7 +6923,6 @@ export type Projects_Aggregate_FieldsCountArgs = {
 /** aggregate avg on columns */
 export type Projects_Avg_Fields = {
   __typename?: 'projects_avg_fields';
-  /** What the project's folder holds; it counts toward the owner's storage. */
   size_bytes?: Maybe<Scalars['Float']['output']>;
 };
 
@@ -6950,7 +6946,6 @@ export type Projects_Max_Fields = {
   chat_id?: Maybe<Scalars['uuid']['output']>;
   created_at?: Maybe<Scalars['timestamptz']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
-  /** What the project's folder holds; it counts toward the owner's storage. */
   size_bytes?: Maybe<Scalars['bigint']['output']>;
   updated_at?: Maybe<Scalars['timestamptz']['output']>;
 };
@@ -6961,7 +6956,6 @@ export type Projects_Min_Fields = {
   chat_id?: Maybe<Scalars['uuid']['output']>;
   created_at?: Maybe<Scalars['timestamptz']['output']>;
   id?: Maybe<Scalars['uuid']['output']>;
-  /** What the project's folder holds; it counts toward the owner's storage. */
   size_bytes?: Maybe<Scalars['bigint']['output']>;
   updated_at?: Maybe<Scalars['timestamptz']['output']>;
 };
@@ -7003,21 +6997,18 @@ export enum Projects_Select_Column {
 /** aggregate stddev on columns */
 export type Projects_Stddev_Fields = {
   __typename?: 'projects_stddev_fields';
-  /** What the project's folder holds; it counts toward the owner's storage. */
   size_bytes?: Maybe<Scalars['Float']['output']>;
 };
 
 /** aggregate stddev_pop on columns */
 export type Projects_Stddev_Pop_Fields = {
   __typename?: 'projects_stddev_pop_fields';
-  /** What the project's folder holds; it counts toward the owner's storage. */
   size_bytes?: Maybe<Scalars['Float']['output']>;
 };
 
 /** aggregate stddev_samp on columns */
 export type Projects_Stddev_Samp_Fields = {
   __typename?: 'projects_stddev_samp_fields';
-  /** What the project's folder holds; it counts toward the owner's storage. */
   size_bytes?: Maybe<Scalars['Float']['output']>;
 };
 
@@ -7034,7 +7025,6 @@ export type Projects_Stream_Cursor_Value_Input = {
   chat_id?: InputMaybe<Scalars['uuid']['input']>;
   created_at?: InputMaybe<Scalars['timestamptz']['input']>;
   id?: InputMaybe<Scalars['uuid']['input']>;
-  /** What the project's folder holds; it counts toward the owner's storage. */
   size_bytes?: InputMaybe<Scalars['bigint']['input']>;
   updated_at?: InputMaybe<Scalars['timestamptz']['input']>;
 };
@@ -7042,28 +7032,24 @@ export type Projects_Stream_Cursor_Value_Input = {
 /** aggregate sum on columns */
 export type Projects_Sum_Fields = {
   __typename?: 'projects_sum_fields';
-  /** What the project's folder holds; it counts toward the owner's storage. */
   size_bytes?: Maybe<Scalars['bigint']['output']>;
 };
 
 /** aggregate var_pop on columns */
 export type Projects_Var_Pop_Fields = {
   __typename?: 'projects_var_pop_fields';
-  /** What the project's folder holds; it counts toward the owner's storage. */
   size_bytes?: Maybe<Scalars['Float']['output']>;
 };
 
 /** aggregate var_samp on columns */
 export type Projects_Var_Samp_Fields = {
   __typename?: 'projects_var_samp_fields';
-  /** What the project's folder holds; it counts toward the owner's storage. */
   size_bytes?: Maybe<Scalars['Float']['output']>;
 };
 
 /** aggregate variance on columns */
 export type Projects_Variance_Fields = {
   __typename?: 'projects_variance_fields';
-  /** What the project's folder holds; it counts toward the owner's storage. */
   size_bytes?: Maybe<Scalars['Float']['output']>;
 };
 
@@ -7361,6 +7347,12 @@ export type Query_Root = {
   turns_aggregate: Turns_Aggregate;
   /** fetch data from the table: "turns" using primary key columns */
   turns_by_pk?: Maybe<Turns>;
+  /** fetch data from the table: "user_audit_events" */
+  user_audit_events: Array<User_Audit_Events>;
+  /** fetch aggregated fields from the table: "user_audit_events" */
+  user_audit_events_aggregate: User_Audit_Events_Aggregate;
+  /** fetch data from the table: "user_audit_events" using primary key columns */
+  user_audit_events_by_pk?: Maybe<User_Audit_Events>;
   /** fetch data from the table: "user_credit_balance_breakdown" */
   user_credit_balance_breakdown: Array<User_Credit_Balance_Breakdown>;
   /** fetch data from the table: "user_storage_quotas" */
@@ -8171,6 +8163,29 @@ export type Query_RootTurns_By_PkArgs = {
 };
 
 
+export type Query_RootUser_Audit_EventsArgs = {
+  distinct_on?: InputMaybe<Array<User_Audit_Events_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<User_Audit_Events_Order_By>>;
+  where?: InputMaybe<User_Audit_Events_Bool_Exp>;
+};
+
+
+export type Query_RootUser_Audit_Events_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<User_Audit_Events_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<User_Audit_Events_Order_By>>;
+  where?: InputMaybe<User_Audit_Events_Bool_Exp>;
+};
+
+
+export type Query_RootUser_Audit_Events_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
 export type Query_RootUser_Credit_Balance_BreakdownArgs = {
   distinct_on?: InputMaybe<Array<User_Credit_Balance_Breakdown_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -8871,20 +8886,17 @@ export type Smallint_Comparison_Exp = {
   _nin?: InputMaybe<Array<Scalars['smallint']['input']>>;
 };
 
-/** The steps of library storage: a person is on the largest step whose min_purchased_mc they have bought in the last 12 months. The step at 0 is everyone's. */
+/** columns and relationships of "storage_tiers" */
 export type Storage_Tiers = {
   __typename?: 'storage_tiers';
-  /** Library storage the step allows, in bytes. */
   max_storage_bytes: Scalars['bigint']['output'];
-  /** Largest single file allowed for each asset type, in bytes, keyed by type. */
   max_upload_bytes: Scalars['jsonb']['output'];
-  /** Credits bought in the last 12 months, in millicredits, from which the step holds. */
   min_purchased_mc: Scalars['bigint']['output'];
   slug: Scalars['String']['output'];
 };
 
 
-/** The steps of library storage: a person is on the largest step whose min_purchased_mc they have bought in the last 12 months. The step at 0 is everyone's. */
+/** columns and relationships of "storage_tiers" */
 export type Storage_TiersMax_Upload_BytesArgs = {
   path?: InputMaybe<Scalars['String']['input']>;
 };
@@ -8930,11 +8942,8 @@ export type Storage_Tiers_Stream_Cursor_Input = {
 
 /** Initial value of the column from where the streaming should start */
 export type Storage_Tiers_Stream_Cursor_Value_Input = {
-  /** Library storage the step allows, in bytes. */
   max_storage_bytes?: InputMaybe<Scalars['bigint']['input']>;
-  /** Largest single file allowed for each asset type, in bytes, keyed by type. */
   max_upload_bytes?: InputMaybe<Scalars['jsonb']['input']>;
-  /** Credits bought in the last 12 months, in millicredits, from which the step holds. */
   min_purchased_mc?: InputMaybe<Scalars['bigint']['input']>;
   slug?: InputMaybe<Scalars['String']['input']>;
 };
@@ -9674,6 +9683,14 @@ export type Subscription_Root = {
   turns_by_pk?: Maybe<Turns>;
   /** fetch data from the table in a streaming manner: "turns" */
   turns_stream: Array<Turns>;
+  /** fetch data from the table: "user_audit_events" */
+  user_audit_events: Array<User_Audit_Events>;
+  /** fetch aggregated fields from the table: "user_audit_events" */
+  user_audit_events_aggregate: User_Audit_Events_Aggregate;
+  /** fetch data from the table: "user_audit_events" using primary key columns */
+  user_audit_events_by_pk?: Maybe<User_Audit_Events>;
+  /** fetch data from the table in a streaming manner: "user_audit_events" */
+  user_audit_events_stream: Array<User_Audit_Events>;
   /** fetch data from the table: "user_credit_balance_breakdown" */
   user_credit_balance_breakdown: Array<User_Credit_Balance_Breakdown>;
   /** fetch data from the table in a streaming manner: "user_credit_balance_breakdown" */
@@ -10797,6 +10814,36 @@ export type Subscription_RootTurns_StreamArgs = {
 };
 
 
+export type Subscription_RootUser_Audit_EventsArgs = {
+  distinct_on?: InputMaybe<Array<User_Audit_Events_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<User_Audit_Events_Order_By>>;
+  where?: InputMaybe<User_Audit_Events_Bool_Exp>;
+};
+
+
+export type Subscription_RootUser_Audit_Events_AggregateArgs = {
+  distinct_on?: InputMaybe<Array<User_Audit_Events_Select_Column>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<User_Audit_Events_Order_By>>;
+  where?: InputMaybe<User_Audit_Events_Bool_Exp>;
+};
+
+
+export type Subscription_RootUser_Audit_Events_By_PkArgs = {
+  id: Scalars['uuid']['input'];
+};
+
+
+export type Subscription_RootUser_Audit_Events_StreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<User_Audit_Events_Stream_Cursor_Input>>;
+  where?: InputMaybe<User_Audit_Events_Bool_Exp>;
+};
+
+
 export type Subscription_RootUser_Credit_Balance_BreakdownArgs = {
   distinct_on?: InputMaybe<Array<User_Credit_Balance_Breakdown_Select_Column>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -11329,14 +11376,163 @@ export type Turns_Variance_Order_By = {
   reserved_mc?: InputMaybe<Order_By>;
 };
 
-/** The part of the caller's balance that expires: credits given back to retry a failed run, and any other grant with an expiry. */
+/** columns and relationships of "user_audit_events" */
+export type User_Audit_Events = {
+  __typename?: 'user_audit_events';
+  action: Scalars['String']['output'];
+  actor_id?: Maybe<Scalars['uuid']['output']>;
+  actor_kind: Scalars['String']['output'];
+  category: Scalars['String']['output'];
+  country_code?: Maybe<Scalars['String']['output']>;
+  created_at: Scalars['timestamptz']['output'];
+  id: Scalars['uuid']['output'];
+  ip_address?: Maybe<Scalars['String']['output']>;
+  metadata: Scalars['jsonb']['output'];
+  /** An object relationship */
+  user: Users;
+  user_agent?: Maybe<Scalars['String']['output']>;
+};
+
+
+/** columns and relationships of "user_audit_events" */
+export type User_Audit_EventsMetadataArgs = {
+  path?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregated selection of "user_audit_events" */
+export type User_Audit_Events_Aggregate = {
+  __typename?: 'user_audit_events_aggregate';
+  aggregate?: Maybe<User_Audit_Events_Aggregate_Fields>;
+  nodes: Array<User_Audit_Events>;
+};
+
+/** aggregate fields of "user_audit_events" */
+export type User_Audit_Events_Aggregate_Fields = {
+  __typename?: 'user_audit_events_aggregate_fields';
+  count: Scalars['Int']['output'];
+  max?: Maybe<User_Audit_Events_Max_Fields>;
+  min?: Maybe<User_Audit_Events_Min_Fields>;
+};
+
+
+/** aggregate fields of "user_audit_events" */
+export type User_Audit_Events_Aggregate_FieldsCountArgs = {
+  columns?: InputMaybe<Array<User_Audit_Events_Select_Column>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** Boolean expression to filter rows from the table "user_audit_events". All fields are combined with a logical 'AND'. */
+export type User_Audit_Events_Bool_Exp = {
+  _and?: InputMaybe<Array<User_Audit_Events_Bool_Exp>>;
+  _not?: InputMaybe<User_Audit_Events_Bool_Exp>;
+  _or?: InputMaybe<Array<User_Audit_Events_Bool_Exp>>;
+  action?: InputMaybe<String_Comparison_Exp>;
+  actor_id?: InputMaybe<Uuid_Comparison_Exp>;
+  actor_kind?: InputMaybe<String_Comparison_Exp>;
+  category?: InputMaybe<String_Comparison_Exp>;
+  country_code?: InputMaybe<String_Comparison_Exp>;
+  created_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+  id?: InputMaybe<Uuid_Comparison_Exp>;
+  ip_address?: InputMaybe<String_Comparison_Exp>;
+  metadata?: InputMaybe<Jsonb_Comparison_Exp>;
+  user?: InputMaybe<Users_Bool_Exp>;
+  user_agent?: InputMaybe<String_Comparison_Exp>;
+};
+
+/** aggregate max on columns */
+export type User_Audit_Events_Max_Fields = {
+  __typename?: 'user_audit_events_max_fields';
+  action?: Maybe<Scalars['String']['output']>;
+  actor_id?: Maybe<Scalars['uuid']['output']>;
+  actor_kind?: Maybe<Scalars['String']['output']>;
+  category?: Maybe<Scalars['String']['output']>;
+  country_code?: Maybe<Scalars['String']['output']>;
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  ip_address?: Maybe<Scalars['String']['output']>;
+  user_agent?: Maybe<Scalars['String']['output']>;
+};
+
+/** aggregate min on columns */
+export type User_Audit_Events_Min_Fields = {
+  __typename?: 'user_audit_events_min_fields';
+  action?: Maybe<Scalars['String']['output']>;
+  actor_id?: Maybe<Scalars['uuid']['output']>;
+  actor_kind?: Maybe<Scalars['String']['output']>;
+  category?: Maybe<Scalars['String']['output']>;
+  country_code?: Maybe<Scalars['String']['output']>;
+  created_at?: Maybe<Scalars['timestamptz']['output']>;
+  id?: Maybe<Scalars['uuid']['output']>;
+  ip_address?: Maybe<Scalars['String']['output']>;
+  user_agent?: Maybe<Scalars['String']['output']>;
+};
+
+/** Ordering options when selecting data from "user_audit_events". */
+export type User_Audit_Events_Order_By = {
+  action?: InputMaybe<Order_By>;
+  actor_id?: InputMaybe<Order_By>;
+  actor_kind?: InputMaybe<Order_By>;
+  category?: InputMaybe<Order_By>;
+  country_code?: InputMaybe<Order_By>;
+  created_at?: InputMaybe<Order_By>;
+  id?: InputMaybe<Order_By>;
+  ip_address?: InputMaybe<Order_By>;
+  metadata?: InputMaybe<Order_By>;
+  user?: InputMaybe<Users_Order_By>;
+  user_agent?: InputMaybe<Order_By>;
+};
+
+/** select columns of table "user_audit_events" */
+export enum User_Audit_Events_Select_Column {
+  /** column name */
+  Action = 'action',
+  /** column name */
+  ActorId = 'actor_id',
+  /** column name */
+  ActorKind = 'actor_kind',
+  /** column name */
+  Category = 'category',
+  /** column name */
+  CountryCode = 'country_code',
+  /** column name */
+  CreatedAt = 'created_at',
+  /** column name */
+  Id = 'id',
+  /** column name */
+  IpAddress = 'ip_address',
+  /** column name */
+  Metadata = 'metadata',
+  /** column name */
+  UserAgent = 'user_agent'
+}
+
+/** Streaming cursor of the table "user_audit_events" */
+export type User_Audit_Events_Stream_Cursor_Input = {
+  /** Stream column input with initial value */
+  initial_value: User_Audit_Events_Stream_Cursor_Value_Input;
+  /** cursor ordering */
+  ordering?: InputMaybe<Cursor_Ordering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type User_Audit_Events_Stream_Cursor_Value_Input = {
+  action?: InputMaybe<Scalars['String']['input']>;
+  actor_id?: InputMaybe<Scalars['uuid']['input']>;
+  actor_kind?: InputMaybe<Scalars['String']['input']>;
+  category?: InputMaybe<Scalars['String']['input']>;
+  country_code?: InputMaybe<Scalars['String']['input']>;
+  created_at?: InputMaybe<Scalars['timestamptz']['input']>;
+  id?: InputMaybe<Scalars['uuid']['input']>;
+  ip_address?: InputMaybe<Scalars['String']['input']>;
+  metadata?: InputMaybe<Scalars['jsonb']['input']>;
+  user_agent?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** columns and relationships of "user_credit_balance_breakdown" */
 export type User_Credit_Balance_Breakdown = {
   __typename?: 'user_credit_balance_breakdown';
-  /** Credits on the balance that expire, in millicredits. */
   expiring_mc?: Maybe<Scalars['bigint']['output']>;
-  /** When the first of the expiring credits expires. Null when nothing expires. */
   next_expiry_at?: Maybe<Scalars['timestamptz']['output']>;
-  /** Credits given back to retry a failed run, not yet spent, in millicredits. */
   retry_mc?: Maybe<Scalars['bigint']['output']>;
   user_id?: Maybe<Scalars['uuid']['output']>;
 };
@@ -11382,41 +11578,29 @@ export type User_Credit_Balance_Breakdown_Stream_Cursor_Input = {
 
 /** Initial value of the column from where the streaming should start */
 export type User_Credit_Balance_Breakdown_Stream_Cursor_Value_Input = {
-  /** Credits on the balance that expire, in millicredits. */
   expiring_mc?: InputMaybe<Scalars['bigint']['input']>;
-  /** When the first of the expiring credits expires. Null when nothing expires. */
   next_expiry_at?: InputMaybe<Scalars['timestamptz']['input']>;
-  /** Credits given back to retry a failed run, not yet spent, in millicredits. */
   retry_mc?: InputMaybe<Scalars['bigint']['input']>;
   user_id?: InputMaybe<Scalars['uuid']['input']>;
 };
 
-/** The caller's upload limits: the step of library storage their credits bought in the last 12 months reach, plus any extra storage on the account. */
+/** columns and relationships of "user_storage_quotas" */
 export type User_Storage_Quotas = {
   __typename?: 'user_storage_quotas';
-  /** Extra library storage added to this account, in bytes. It stays whatever the step. */
   extra_storage_bytes?: Maybe<Scalars['bigint']['output']>;
-  /** Total library storage allowed, in bytes: tier_storage_bytes plus extra_storage_bytes. */
   max_storage_bytes?: Maybe<Scalars['bigint']['output']>;
-  /** Largest single file allowed for each asset type, in bytes, keyed by type. */
   max_upload_bytes?: Maybe<Scalars['jsonb']['output']>;
-  /** Credits bought in the last 12 months, in millicredits, from which the next step holds. Null on the largest step. */
   next_tier_purchased_mc?: Maybe<Scalars['bigint']['output']>;
-  /** Library storage of the next step, in bytes. Null on the largest step. */
   next_tier_storage_bytes?: Maybe<Scalars['bigint']['output']>;
-  /** Credits bought in the last 12 months, in millicredits. Free credits do not count. */
   purchased_mc?: Maybe<Scalars['bigint']['output']>;
-  /** Step of library storage the limits come from. */
   tier_slug?: Maybe<Scalars['String']['output']>;
-  /** Library storage of the step, in bytes. */
   tier_storage_bytes?: Maybe<Scalars['bigint']['output']>;
-  /** When the step ends if nothing more is bought. Null on the step everyone has. */
   tier_until?: Maybe<Scalars['timestamptz']['output']>;
   user_id?: Maybe<Scalars['uuid']['output']>;
 };
 
 
-/** The caller's upload limits: the step of library storage their credits bought in the last 12 months reach, plus any extra storage on the account. */
+/** columns and relationships of "user_storage_quotas" */
 export type User_Storage_QuotasMax_Upload_BytesArgs = {
   path?: InputMaybe<Scalars['String']['input']>;
 };
@@ -11486,23 +11670,14 @@ export type User_Storage_Quotas_Stream_Cursor_Input = {
 
 /** Initial value of the column from where the streaming should start */
 export type User_Storage_Quotas_Stream_Cursor_Value_Input = {
-  /** Extra library storage added to this account, in bytes. It stays whatever the step. */
   extra_storage_bytes?: InputMaybe<Scalars['bigint']['input']>;
-  /** Total library storage allowed, in bytes: tier_storage_bytes plus extra_storage_bytes. */
   max_storage_bytes?: InputMaybe<Scalars['bigint']['input']>;
-  /** Largest single file allowed for each asset type, in bytes, keyed by type. */
   max_upload_bytes?: InputMaybe<Scalars['jsonb']['input']>;
-  /** Credits bought in the last 12 months, in millicredits, from which the next step holds. Null on the largest step. */
   next_tier_purchased_mc?: InputMaybe<Scalars['bigint']['input']>;
-  /** Library storage of the next step, in bytes. Null on the largest step. */
   next_tier_storage_bytes?: InputMaybe<Scalars['bigint']['input']>;
-  /** Credits bought in the last 12 months, in millicredits. Free credits do not count. */
   purchased_mc?: InputMaybe<Scalars['bigint']['input']>;
-  /** Step of library storage the limits come from. */
   tier_slug?: InputMaybe<Scalars['String']['input']>;
-  /** Library storage of the step, in bytes. */
   tier_storage_bytes?: InputMaybe<Scalars['bigint']['input']>;
-  /** When the step ends if nothing more is bought. Null on the step everyone has. */
   tier_until?: InputMaybe<Scalars['timestamptz']['input']>;
   user_id?: InputMaybe<Scalars['uuid']['input']>;
 };
@@ -11510,6 +11685,9 @@ export type User_Storage_Quotas_Stream_Cursor_Value_Input = {
 /** columns and relationships of "users" */
 export type Users = {
   __typename?: 'users';
+  country?: Maybe<Scalars['String']['output']>;
+  country_source?: Maybe<Scalars['String']['output']>;
+  locale?: Maybe<Scalars['String']['output']>;
   updated_at: Scalars['timestamptz']['output'];
 };
 
@@ -11518,19 +11696,53 @@ export type Users_Bool_Exp = {
   _and?: InputMaybe<Array<Users_Bool_Exp>>;
   _not?: InputMaybe<Users_Bool_Exp>;
   _or?: InputMaybe<Array<Users_Bool_Exp>>;
+  country?: InputMaybe<String_Comparison_Exp>;
+  country_source?: InputMaybe<String_Comparison_Exp>;
+  locale?: InputMaybe<String_Comparison_Exp>;
   updated_at?: InputMaybe<Timestamptz_Comparison_Exp>;
+};
+
+/** response of any mutation on the table "users" */
+export type Users_Mutation_Response = {
+  __typename?: 'users_mutation_response';
+  /** number of rows affected by the mutation */
+  affected_rows: Scalars['Int']['output'];
+  /** data from the rows affected by the mutation */
+  returning: Array<Users>;
 };
 
 /** Ordering options when selecting data from "users". */
 export type Users_Order_By = {
+  country?: InputMaybe<Order_By>;
+  country_source?: InputMaybe<Order_By>;
+  locale?: InputMaybe<Order_By>;
   updated_at?: InputMaybe<Order_By>;
 };
 
 /** select columns of table "users" */
 export enum Users_Select_Column {
   /** column name */
+  Country = 'country',
+  /** column name */
+  CountrySource = 'country_source',
+  /** column name */
+  Locale = 'locale',
+  /** column name */
   UpdatedAt = 'updated_at'
 }
+
+/** input type for updating data in table "users" */
+export type Users_Set_Input = {
+  country?: InputMaybe<Scalars['String']['input']>;
+  locale?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Users_Updates = {
+  /** sets the columns of the filtered rows to the given values */
+  _set?: InputMaybe<Users_Set_Input>;
+  /** filter the rows which have to be updated */
+  where: Users_Bool_Exp;
+};
 
 /** Boolean expression to compare columns of type "uuid". All fields are combined with logical 'AND'. */
 export type Uuid_Array_Comparison_Exp = {
@@ -11562,10 +11774,9 @@ export type Uuid_Comparison_Exp = {
   _nin?: InputMaybe<Array<Scalars['uuid']['input']>>;
 };
 
-/** Credits given once to a new account. The row signup is the welcome grant every new account gets after it confirms its email. */
+/** columns and relationships of "welcome_grants" */
 export type Welcome_Grants = {
   __typename?: 'welcome_grants';
-  /** The grant, in millicredits. */
   credits_mc: Scalars['bigint']['output'];
   slug: Scalars['String']['output'];
 };
@@ -11603,7 +11814,6 @@ export type Welcome_Grants_Stream_Cursor_Input = {
 
 /** Initial value of the column from where the streaming should start */
 export type Welcome_Grants_Stream_Cursor_Value_Input = {
-  /** The grant, in millicredits. */
   credits_mc?: InputMaybe<Scalars['bigint']['input']>;
   slug?: InputMaybe<Scalars['String']['input']>;
 };
@@ -11637,6 +11847,25 @@ export type ChangeAvatarMutationVariables = Exact<{
 
 
 export type ChangeAvatarMutation = { __typename?: 'mutation_root', change_avatar: { __typename?: 'change_avatar_output', success: boolean, message: string, avatar_url: string } };
+
+export type WatchAccountRegionSubscriptionVariables = Exact<{ [key: string]: never; }>;
+
+
+export type WatchAccountRegionSubscription = { __typename?: 'subscription_root', users: Array<{ __typename?: 'users', country?: string | null, country_source?: string | null, locale?: string | null }> };
+
+export type SetAccountCountryMutationVariables = Exact<{
+  country: Scalars['String']['input'];
+}>;
+
+
+export type SetAccountCountryMutation = { __typename?: 'mutation_root', update_users?: { __typename?: 'users_mutation_response', affected_rows: number } | null };
+
+export type SetAccountLocaleMutationVariables = Exact<{
+  locale: Scalars['String']['input'];
+}>;
+
+
+export type SetAccountLocaleMutation = { __typename?: 'mutation_root', update_users?: { __typename?: 'users_mutation_response', affected_rows: number } | null };
 
 export type RequestAccountDeletionMutationVariables = Exact<{ [key: string]: never; }>;
 
@@ -11943,6 +12172,13 @@ export type GetLatestTurnQueryVariables = Exact<{
 
 
 export type GetLatestTurnQuery = { __typename?: 'query_root', turns: Array<{ __typename?: 'turns', id: any, status: string, stop_reason?: string | null, error?: string | null, charged_mc: any, created_at: any }> };
+
+export type GetFailedTurnsQueryVariables = Exact<{
+  ids: Array<Scalars['uuid']['input']> | Scalars['uuid']['input'];
+}>;
+
+
+export type GetFailedTurnsQuery = { __typename?: 'query_root', turns: Array<{ __typename?: 'turns', id: any, error?: string | null }> };
 
 export type WatchLatestTurnSubscriptionVariables = Exact<{
   conversation_id: Scalars['uuid']['input'];
@@ -12277,16 +12513,6 @@ export type LoginMutationVariables = Exact<{
 
 export type LoginMutation = { __typename?: 'mutation_root', login: { __typename?: 'auth_result', success: boolean, message: string, token?: string | null } };
 
-export type RegisterMutationVariables = Exact<{
-  email: Scalars['String']['input'];
-  password: Scalars['String']['input'];
-  name: Scalars['String']['input'];
-  referral_code?: InputMaybe<Scalars['String']['input']>;
-}>;
-
-
-export type RegisterMutation = { __typename?: 'mutation_root', register: { __typename?: 'auth_result', success: boolean, message: string, token?: string | null } };
-
 export type CreateAuthHandoffCodeMutationVariables = Exact<{
   redirect_uri: Scalars['String']['input'];
   code_challenge: Scalars['String']['input'];
@@ -12383,7 +12609,7 @@ export type CreatePaymentMutationVariables = Exact<{
 }>;
 
 
-export type CreatePaymentMutation = { __typename?: 'mutation_root', create_payment: { __typename?: 'payment_output', success: boolean, payment_id: string, deposit_address?: string | null, expected_usdt?: number | null, credits: number, network?: string | null, currency_id?: string | null, expires_at: string, provider: string, status: string, asset?: string | null, amount: string, remaining_amount?: string | null, payment_uri?: string | null, qr_code_data_url?: string | null, top_up_payment_uri?: string | null, top_up_qr_code_data_url?: string | null, required_confirmations?: number | null, confirmations?: number | null, amount_paid_usdt?: number | null, granted_at?: string | null, tx_hash?: string | null, currency?: string | null, detail?: string | null } };
+export type CreatePaymentMutation = { __typename?: 'mutation_root', create_payment: { __typename?: 'payment_output', success: boolean, payment_id: string, deposit_address?: string | null, expected_usdt?: number | null, credits: number, bonus_credits?: number | null, network?: string | null, currency_id?: string | null, expires_at: string, provider: string, status: string, asset?: string | null, amount: string, remaining_amount?: string | null, payment_uri?: string | null, qr_code_data_url?: string | null, top_up_payment_uri?: string | null, top_up_qr_code_data_url?: string | null, required_confirmations?: number | null, confirmations?: number | null, amount_paid_usdt?: number | null, granted_at?: string | null, tx_hash?: string | null, currency?: string | null, detail?: string | null } };
 
 export type GetExpiringCreditsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -12403,7 +12629,7 @@ export type GetPaymentQueryVariables = Exact<{
 }>;
 
 
-export type GetPaymentQuery = { __typename?: 'query_root', get_payment_status: { __typename?: 'payment_output', success: boolean, payment_id: string, provider: string, status: string, credits: number, expected_usdt?: number | null, amount_paid_usdt?: number | null, deposit_address?: string | null, currency_id?: string | null, network?: string | null, expires_at: string, granted_at?: string | null, tx_hash?: string | null, asset?: string | null, amount: string, remaining_amount?: string | null, payment_uri?: string | null, qr_code_data_url?: string | null, top_up_payment_uri?: string | null, top_up_qr_code_data_url?: string | null, required_confirmations?: number | null, confirmations?: number | null, currency?: string | null, detail?: string | null } };
+export type GetPaymentQuery = { __typename?: 'query_root', get_payment_status: { __typename?: 'payment_output', success: boolean, payment_id: string, provider: string, status: string, credits: number, bonus_credits?: number | null, expected_usdt?: number | null, amount_paid_usdt?: number | null, deposit_address?: string | null, currency_id?: string | null, network?: string | null, expires_at: string, granted_at?: string | null, tx_hash?: string | null, asset?: string | null, amount: string, remaining_amount?: string | null, payment_uri?: string | null, qr_code_data_url?: string | null, top_up_payment_uri?: string | null, top_up_qr_code_data_url?: string | null, required_confirmations?: number | null, confirmations?: number | null, currency?: string | null, detail?: string | null } };
 
 export type GetPaymentsQueryVariables = Exact<{
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -12726,6 +12952,16 @@ export type GetCurrentUserQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type GetCurrentUserQuery = { __typename?: 'query_root', current_user: { __typename?: 'current_user_output', id: string, email: string, name: string, email_verified: boolean, avatar_url?: string | null, deletion_scheduled_at?: string | null, deletion_effective_at?: string | null } };
 
+export type GetMyAuditEventsQueryVariables = Exact<{
+  where?: InputMaybe<User_Audit_Events_Bool_Exp>;
+  order_by?: InputMaybe<Array<User_Audit_Events_Order_By> | User_Audit_Events_Order_By>;
+  limit: Scalars['Int']['input'];
+  offset: Scalars['Int']['input'];
+}>;
+
+
+export type GetMyAuditEventsQuery = { __typename?: 'query_root', user_audit_events: Array<{ __typename?: 'user_audit_events', id: any, category: string, action: string, actor_kind: string, actor_id?: any | null, ip_address?: string | null, country_code?: string | null, user_agent?: string | null, metadata: any, created_at: any }>, user_audit_events_aggregate: { __typename?: 'user_audit_events_aggregate', aggregate?: { __typename?: 'user_audit_events_aggregate_fields', count: number } | null } };
+
 export const ChatMessageFragmentDoc = gql`
     fragment ChatMessage on messages {
   id
@@ -12809,6 +13045,29 @@ export const ChangeAvatarDocument = gql`
     success
     message
     avatar_url
+  }
+}
+    `;
+export const WatchAccountRegionDocument = gql`
+    subscription WatchAccountRegion {
+  users(limit: 1) {
+    country
+    country_source
+    locale
+  }
+}
+    `;
+export const SetAccountCountryDocument = gql`
+    mutation SetAccountCountry($country: String!) {
+  update_users(where: {}, _set: {country: $country}) {
+    affected_rows
+  }
+}
+    `;
+export const SetAccountLocaleDocument = gql`
+    mutation SetAccountLocale($locale: String!) {
+  update_users(where: {}, _set: {locale: $locale}) {
+    affected_rows
   }
 }
     `;
@@ -13332,6 +13591,14 @@ export const GetLatestTurnDocument = gql`
   }
 }
     ${ChatTurnStateFragmentDoc}`;
+export const GetFailedTurnsDocument = gql`
+    query GetFailedTurns($ids: [uuid!]!) {
+  turns(where: {id: {_in: $ids}, status: {_eq: "failed"}}) {
+    id
+    error
+  }
+}
+    `;
 export const WatchLatestTurnDocument = gql`
     subscription WatchLatestTurn($conversation_id: uuid!) {
   turns(
@@ -13871,20 +14138,6 @@ export const LoginDocument = gql`
   }
 }
     `;
-export const RegisterDocument = gql`
-    mutation Register($email: String!, $password: String!, $name: String!, $referral_code: String) {
-  register(
-    email: $email
-    password: $password
-    name: $name
-    referral_code: $referral_code
-  ) {
-    success
-    message
-    token
-  }
-}
-    `;
 export const CreateAuthHandoffCodeDocument = gql`
     mutation CreateAuthHandoffCode($redirect_uri: String!, $code_challenge: String!) {
   create_auth_handoff_code(
@@ -14039,6 +14292,7 @@ export const CreatePaymentDocument = gql`
     deposit_address
     expected_usdt
     credits
+    bonus_credits
     network
     currency_id
     expires_at
@@ -14093,6 +14347,7 @@ export const GetPaymentDocument = gql`
     provider
     status
     credits
+    bonus_credits
     expected_usdt
     amount_paid_usdt
     deposit_address
@@ -15308,6 +15563,32 @@ export const GetCurrentUserDocument = gql`
   }
 }
     `;
+export const GetMyAuditEventsDocument = gql`
+    query GetMyAuditEvents($where: user_audit_events_bool_exp, $order_by: [user_audit_events_order_by!], $limit: Int!, $offset: Int!) {
+  user_audit_events(
+    where: $where
+    order_by: $order_by
+    limit: $limit
+    offset: $offset
+  ) {
+    id
+    category
+    action
+    actor_kind
+    actor_id
+    ip_address
+    country_code
+    user_agent
+    metadata
+    created_at
+  }
+  user_audit_events_aggregate(where: $where) {
+    aggregate {
+      count
+    }
+  }
+}
+    `;
 export type Requester<C = {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) => Promise<R> | AsyncIterable<R>
 export function getSdk<C>(requester: Requester<C>) {
   return {
@@ -15322,6 +15603,15 @@ export function getSdk<C>(requester: Requester<C>) {
     },
     ChangeAvatar(variables: ChangeAvatarMutationVariables, options?: C): Promise<ChangeAvatarMutation> {
       return requester<ChangeAvatarMutation, ChangeAvatarMutationVariables>(ChangeAvatarDocument, variables, options) as Promise<ChangeAvatarMutation>;
+    },
+    WatchAccountRegion(variables?: WatchAccountRegionSubscriptionVariables, options?: C): AsyncIterable<WatchAccountRegionSubscription> {
+      return requester<WatchAccountRegionSubscription, WatchAccountRegionSubscriptionVariables>(WatchAccountRegionDocument, variables, options) as AsyncIterable<WatchAccountRegionSubscription>;
+    },
+    SetAccountCountry(variables: SetAccountCountryMutationVariables, options?: C): Promise<SetAccountCountryMutation> {
+      return requester<SetAccountCountryMutation, SetAccountCountryMutationVariables>(SetAccountCountryDocument, variables, options) as Promise<SetAccountCountryMutation>;
+    },
+    SetAccountLocale(variables: SetAccountLocaleMutationVariables, options?: C): Promise<SetAccountLocaleMutation> {
+      return requester<SetAccountLocaleMutation, SetAccountLocaleMutationVariables>(SetAccountLocaleDocument, variables, options) as Promise<SetAccountLocaleMutation>;
     },
     RequestAccountDeletion(variables?: RequestAccountDeletionMutationVariables, options?: C): Promise<RequestAccountDeletionMutation> {
       return requester<RequestAccountDeletionMutation, RequestAccountDeletionMutationVariables>(RequestAccountDeletionDocument, variables, options) as Promise<RequestAccountDeletionMutation>;
@@ -15445,6 +15735,9 @@ export function getSdk<C>(requester: Requester<C>) {
     },
     GetLatestTurn(variables: GetLatestTurnQueryVariables, options?: C): Promise<GetLatestTurnQuery> {
       return requester<GetLatestTurnQuery, GetLatestTurnQueryVariables>(GetLatestTurnDocument, variables, options) as Promise<GetLatestTurnQuery>;
+    },
+    GetFailedTurns(variables: GetFailedTurnsQueryVariables, options?: C): Promise<GetFailedTurnsQuery> {
+      return requester<GetFailedTurnsQuery, GetFailedTurnsQueryVariables>(GetFailedTurnsDocument, variables, options) as Promise<GetFailedTurnsQuery>;
     },
     WatchLatestTurn(variables: WatchLatestTurnSubscriptionVariables, options?: C): AsyncIterable<WatchLatestTurnSubscription> {
       return requester<WatchLatestTurnSubscription, WatchLatestTurnSubscriptionVariables>(WatchLatestTurnDocument, variables, options) as AsyncIterable<WatchLatestTurnSubscription>;
@@ -15571,9 +15864,6 @@ export function getSdk<C>(requester: Requester<C>) {
     },
     Login(variables: LoginMutationVariables, options?: C): Promise<LoginMutation> {
       return requester<LoginMutation, LoginMutationVariables>(LoginDocument, variables, options) as Promise<LoginMutation>;
-    },
-    Register(variables: RegisterMutationVariables, options?: C): Promise<RegisterMutation> {
-      return requester<RegisterMutation, RegisterMutationVariables>(RegisterDocument, variables, options) as Promise<RegisterMutation>;
     },
     CreateAuthHandoffCode(variables: CreateAuthHandoffCodeMutationVariables, options?: C): Promise<CreateAuthHandoffCodeMutation> {
       return requester<CreateAuthHandoffCodeMutation, CreateAuthHandoffCodeMutationVariables>(CreateAuthHandoffCodeDocument, variables, options) as Promise<CreateAuthHandoffCodeMutation>;
@@ -15760,6 +16050,9 @@ export function getSdk<C>(requester: Requester<C>) {
     },
     GetCurrentUser(variables?: GetCurrentUserQueryVariables, options?: C): Promise<GetCurrentUserQuery> {
       return requester<GetCurrentUserQuery, GetCurrentUserQueryVariables>(GetCurrentUserDocument, variables, options) as Promise<GetCurrentUserQuery>;
+    },
+    GetMyAuditEvents(variables: GetMyAuditEventsQueryVariables, options?: C): Promise<GetMyAuditEventsQuery> {
+      return requester<GetMyAuditEventsQuery, GetMyAuditEventsQueryVariables>(GetMyAuditEventsDocument, variables, options) as Promise<GetMyAuditEventsQuery>;
     }
   };
 }
