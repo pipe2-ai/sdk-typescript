@@ -1,6 +1,6 @@
 {
   "name": "@pipe2-ai/sdk",
-  "version": "2026.12.1",
+  "version": "2026.12.2",
   "description": "Typed TypeScript SDK for the Pipe2.ai AI Video Editor & media API — edit video, run captions, dubbing, and video/image/audio models, and track results.",
   "homepage": "https://pipe2.ai",
   "repository": {
